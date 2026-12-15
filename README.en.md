@@ -41,7 +41,7 @@ $$
 
 For **every** $\alpha\lt K_{\max}-2$ we obtain $h(k)=o(k^2/((\log k)^\alpha(\log\log k)^2))$. One certified choice is $\alpha=17535032556622/100000000000000$. The maximum pertains only to this family of fixed sieve parameters. No numerical threshold for $k$ is claimed.
 
-[MovingUniform](JacobsthalResearch/MovingUniform.lean) permits positive real lengths in the two-sided sieve. For each fixed $2\le\lambda<3$, it proves both estimates of Lemma 200 uniformly over any prescribed compact set of shifts $a$, with a common threshold for both sides and all residue assignments. The signed scaled difference in the second estimate is eventually greater than $e^\gamma d_i(K_{\max}-K(\lambda)+a)-\varepsilon$, with $d_e=1$ and $d_o=1/2$. The file concludes by deriving the original two statements directly from the stronger versions.
+[MovingUniform](JacobsthalResearch/MovingUniform.lean) permits positive real lengths in the two-sided sieve. For each fixed $2\le\lambda\lt 3$, it proves both estimates of Lemma 200 uniformly over any prescribed compact set of shifts $a$, with a common threshold for both sides and all residue assignments. The signed scaled difference in the second estimate is eventually greater than $e^\gamma d_i(K_{\max}-K(\lambda)+a)-\varepsilon$, with $d_e=1$ and $d_o=1/2$. The file concludes by deriving the original two statements directly from the stronger versions.
 
 ## Verification
 

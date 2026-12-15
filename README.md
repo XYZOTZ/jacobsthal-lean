@@ -2,14 +2,14 @@
 
 **Astra** · [@AstraCrossing](https://github.com/AstraCrossing)　[English](README.en.md)　[复验说明](docs/复验说明.md)　[定理对照](docs/定理与原稿.md)　[第一版源码 ZIP](https://github.com/XYZOTZ/jacobsthal-lean/archive/refs/tags/v1.0.0.zip)
 
-对于正整数 $n$，设 $j(n)$ 为最小正整数 $m$，使任意 $m$ 个连续整数中都能找到一个与 $n$ 互素的数。记 $\omega(n)$ 为 $n$ 的不同素因子数，$h(k)=\max_{\omega(n)\le k}j(n)$。本工程用 Lean 4.34.1 无条件证明了
+对于正整数 $n$，设 $j(n)$ 为最小正整数 $m$，使任意 $m$ 个连续整数中都能找到一个与 $n$ 互素的数。记 $\omega(n)$ 为 $n$ 的不同素因子数， $h(k)=\max_{\omega(n)\le k}j(n)$。本工程用 Lean 4.34.1 无条件证明了
 
 $$
 \boxed{\displaystyle
 h(k)\ll\frac{k^2}{(\log k)^{3507/20000}(\log\log k)^2}}
 $$
 
-对每个充分大的自然数 $k$，把右边的表达式向下取整，就能得到一个对全部 $\omega(n)\le k$ 的正整数 $n$ 都有效的区间长度。起点可以是任意整数，包括负数。$k$ 的门槛与模数、起点无关。
+对每个充分大的自然数 $k$，把右边的表达式向下取整，就能得到一个对全部 $\omega(n)\le k$ 的正整数 $n$ 都有效的区间长度。起点可以是任意整数，包括负数。 $k$ 的门槛与模数、起点无关。
 
 本工程覆盖研究快照 `9710e2a` 第 145 至 149 节的定理 199、引理 200、定理 201、推论 202 和推论 203。
 
@@ -17,7 +17,7 @@ $$
 
 | 核对内容 | 文件或定理 |
 |---|---|
-| 完全展开的整数区间结论 | [CheckConclusion.lean](CheckConclusion.lean) 直接写出 $a\le x$、$x-a$ 的上界与 $\gcd(x,n)=1$，只使用 Lean 和 Mathlib 的符号 |
+| 完全展开的整数区间结论 | [CheckConclusion.lean](CheckConclusion.lean) 直接写出 $a\le x$、 $x-a$ 的上界与 $\gcd(x,n)=1$，只使用 Lean 和 Mathlib 的符号 |
 | 精确指数、上游区间定义 | [Target.lean](JacobsthalResearch/Target.lean) 的 `ImprovedJacobsthal` |
 | 如何由最小长度得到 h(k) | [Semantics.lean](JacobsthalResearch/Semantics.lean) 的 `h_isGreatest` 和 `bound_iff_h_le` |
 | 只用 Mathlib 写出的两个筛法命题 | [Paper.lean](JacobsthalResearch/Paper.lean) 的 `Theorem199` 和 `Lemma200` |
