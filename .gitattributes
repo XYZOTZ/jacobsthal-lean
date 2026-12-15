@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.patch whitespace=-blank-at-eol,-blank-at-eof
+docs/*.html linguist-generated=true
+docs/proof-*.json linguist-generated=true
+docs/modules.json linguist-generated=true
+docs/summary.json linguist-generated=true
+logs/** linguist-generated=true
+pins/openai/** linguist-vendored=true

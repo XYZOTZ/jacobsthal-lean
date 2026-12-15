@@ -1,0 +1,10 @@
+2026-12-15T11:59:55Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+LEAN_NUM_THREADS=4
+               total        used        free      shared  buff/cache   available
+Mem:            50Gi       1.7Gi        36Gi        14Mi        13Gi        49Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         226G   29G  198G  13% /
+本工程尚无编译文件

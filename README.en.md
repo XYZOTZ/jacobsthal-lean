@@ -1,6 +1,6 @@
 # Improving the quadratic bound for Jacobsthal’s function
 
-**Astra** · [@AstraCrossing](https://github.com/AstraCrossing)　[中文](README.md)　[Lean statements](JacobsthalResearch/Paper.lean)　[Audit](AuditPaper.lean)
+**Astra** · [@AstraCrossing](https://github.com/AstraCrossing)　[中文](README.md)　[Lean statements](JacobsthalResearch/Paper.lean)　[Audit](AuditPaper.lean)　[Version 1.0.0 source ZIP](https://github.com/XYZOTZ/jacobsthal-lean/archive/refs/tags/v1.0.0.zip)
 
 For $n\ge 1$, let $j(n)$ be the least positive length such that every interval of that many consecutive integers contains an integer coprime to $n$. Write $h(k)=\max_{\omega(n)\le k}j(n)$, where $\omega(n)$ counts distinct prime factors. The Lean development proves
 
@@ -9,6 +9,8 @@ $$
 $$
 
 The bound is unconditional. The interval may start at any integer, including a negative one. The choice of length for a given sufficiently large $k$ is uniform in the modulus and the starting point. The exponent is a rational number cast to the reals.
+
+[CheckConclusion.lean](CheckConclusion.lean) states the result using only standard Lean and Mathlib symbols. It exhibits an integer $x\ge a$ with $\gcd(x,n)=1$ and $x-a$ strictly below the displayed right-hand side, with constant 1, for every sufficiently large $k$.
 
 [Target.lean](JacobsthalResearch/Target.lean) uses the original `IsJacobsthalBound` from OpenAI's Jacobsthal development. [Semantics.lean](JacobsthalResearch/Semantics.lean) proves existence and attainment of both extrema, and proves that `IsJacobsthalBound k m` is equivalent to $h(k)\le m$. [Results.lean](JacobsthalResearch/Results.lean) gives the expanded interval statement, the asymptotic statement, and the conjunction of Theorem 199, Lemma 200 and the main Jacobsthal bound.
 
@@ -37,11 +39,13 @@ $$
 2.17535032556622<K_{\max}<2.17535032556623 .
 $$
 
-For **every** $\alpha<K_{\max}-2$ we obtain $h(k)=o(k^2/((\log k)^\alpha(\log\log k)^2))$. One certified choice is $\alpha=17535032556622/100000000000000$. The maximum pertains only to this family of fixed sieve parameters. No numerical threshold for $k$ is claimed.
+For **every** $\alpha\lt K_{\max}-2$ we obtain $h(k)=o(k^2/((\log k)^\alpha(\log\log k)^2))$. One certified choice is $\alpha=17535032556622/100000000000000$. The maximum pertains only to this family of fixed sieve parameters. No numerical threshold for $k$ is claimed.
 
 [MovingUniform](JacobsthalResearch/MovingUniform.lean) permits positive real lengths in the two-sided sieve. For each fixed $2\le\lambda<3$, it proves both estimates of Lemma 200 uniformly over any prescribed compact set of shifts $a$, with a common threshold for both sides and all residue assignments. The signed scaled difference in the second estimate is eventually greater than $e^\gamma d_i(K_{\max}-K(\lambda)+a)-\varepsilon$, with $d_e=1$ and $d_o=1/2$. The file concludes by deriving the original two statements directly from the stronger versions.
 
 ## Verification
+
+The source archive includes an [offline theorem index](docs/定理索引.html). Open the downloaded HTML file in a browser, then search by Lean name or equation number. The interface is in Chinese. It includes statements, proof sources, axiom dependencies and links between declarations.
 
 Use Linux x86-64, Bash, Git, Python 3.11 or later and the pinned Lean 4.34.1 release. Run these commands at the repository root. The build targets only Jacobsthal modules and their dependencies.
 
@@ -54,6 +58,7 @@ python3 scripts/check_sources.py
 lake build +CheckBaseline
 lake env lean -DautoImplicit=false CheckBaseline.lean
 bash scripts/verify_general.sh
+lake env lean -DautoImplicit=false CheckConclusion.lean
 lake env leanchecker -v --fresh JacobsthalResearch.MovingUniform
 ```
 
@@ -73,4 +78,4 @@ The audit allows only `propext`, `Classical.choice` and `Quot.sound`. [Inspectio
 
 ## Provenance
 
-The base is OpenAI's [Jacobsthal development](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Jacobsthal) at `d8a83e95f2784780115951f4e26343f0de305676`. See the [upstream license](pins/openai/LICENSE) and [modification notice](NOTICE.md). This independent formalization covers the stated bounds and their consequences.
+This work builds on OpenAI's [*A quadratic bound for Jacobsthal’s function*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf) (September 25, 2026) and its [Lean development](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Jacobsthal) at `d8a83e95f2784780115951f4e26343f0de305676`. See the [upstream license](pins/openai/LICENSE) and [modification notice](NOTICE.md). This independent formalization covers the stated bounds and their consequences.

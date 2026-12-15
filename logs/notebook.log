@@ -1,0 +1,21 @@
+准备固定依赖  返回码 0  1.4 秒  python3 scripts/prepare.py
+下载数学库缓存  返回码 0  27.6 秒  lake exe cache get Mathlib
+核对依赖源码  返回码 0  2.3 秒  python3 scripts/check_sources.py
+最小构建  返回码 0  35.0 秒  lake build +CheckBaseline
+基础命题  返回码 0  11.3 秒  lake env lean -DautoImplicit=false CheckBaseline.lean
+双向筛法  返回码 0  2230.2 秒  bash scripts/rebuild_general.sh
+补充结论  返回码 0  68.5 秒  bash scripts/rebuild_supplement.sh
+定量下界  返回码 0  21.9 秒  bash scripts/rebuild_remainder.sh
+一致性与实数长度  返回码 0  44.1 秒  bash scripts/rebuild_moving.sh
+核对完整打印  返回码 0  0.2 秒  python3 scripts/compare_audits.py --current-general
+逐项核对  返回码 0  24.0 秒  bash scripts/inventory.sh General
+导出类型  返回码 0  48.9 秒  bash scripts/describe.sh
+整理依赖  返回码 0  1.7 秒  python3 scripts/catalogue.py General
+生成索引  返回码 0  1.3 秒  python3 scripts/reader.py --out /content/jacobsthal-verification-v1/本次复验/定理索引.html
+准备固定依赖  返回码 0  1.4 秒  python3 scripts/prepare.py
+下载数学库缓存  返回码 0  10.4 秒  lake exe cache get Mathlib
+核对依赖源码  返回码 0  2.5 秒  python3 scripts/check_sources.py
+最小构建  返回码 0  6.5 秒  lake build +CheckBaseline
+基础命题  返回码 0  7.7 秒  lake env lean -DautoImplicit=false CheckBaseline.lean
+整数区间  返回码 0  8.2 秒  lake env lean -DautoImplicit=false -o .lake/build/lib/lean/CheckConclusion.olean CheckConclusion.lean
+整数区间内核  返回码 0  11.5 秒  lake env leanchecker -v CheckConclusion

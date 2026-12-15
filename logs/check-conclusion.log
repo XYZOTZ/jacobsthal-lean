@@ -1,0 +1,31 @@
+theorem Review.integer_interval : ∃ k₀,
+  ∀ (k : ℕ),
+    k₀ ≤ k →
+      ∀ (n : ℕ),
+        0 < n →
+          n.primeFactors.card ≤ k →
+            ∀ (a : ℤ),
+              ∃ x,
+                a ≤ x ∧
+                  ↑(x - a) < ↑k ^ 2 / (Real.log ↑k ^ ↑(3507 / 20000) * Real.log (Real.log ↑k) ^ 2) ∧ x.gcd ↑n = 1 :=
+Exists.casesOn (Filter.eventually_atTop.mp JacobsthalResearch.Paper.explicit_intervals) fun k₀ h =>
+  Exists.intro k₀ fun k hk n hn hp a =>
+    Exists.casesOn (h k hk n hn hp a) fun i h =>
+      And.casesOn h fun hi hc =>
+        Exists.intro (a + ↑i)
+          ⟨le_add_of_nonneg_right (Int.natCast_nonneg i),
+            ⟨Eq.mpr
+                (id
+                  (congrArg (fun _a => ↑_a < ↑k ^ 2 / (Real.log ↑k ^ ↑(3507 / 20000) * Real.log (Real.log ↑k) ^ 2))
+                    (add_sub_cancel_left a ↑i)))
+                (Eq.mpr
+                  (id
+                    (congrArg (fun _a => _a < ↑k ^ 2 / (Real.log ↑k ^ ↑(3507 / 20000) * Real.log (Real.log ↑k) ^ 2))
+                      (Int.cast_natCast i)))
+                  (have hv := Nat.floor_pos.mp (LE.le.trans_lt (Nat.zero_le i) hi);
+                  LT.lt.trans_le (Nat.cast_lt.mpr hi) (Nat.floor_le (LE.le.trans zero_le_one hv)))),
+              id (Eq.mpr (id (congrArg (fun _a => (a + ↑i).natAbs.gcd _a = 1) (Int.natAbs_natCast n))) hc)⟩⟩
+'Review.integer_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+公理检查通过，共 1 项独立陈述
+replaying CheckConclusion
+Independent statement replay passed

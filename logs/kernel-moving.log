@@ -1,0 +1,12 @@
+Tue Dec 15 02:30:43 PM UTC 2026
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+               total        used        free      shared  buff/cache   available
+Mem:            50Gi       2.6Gi        37Gi        14Mi        11Gi        48Gi
+Swap:             0B          0B          0B
+replaying JacobsthalResearch.MovingUniform with --fresh
+
+real	53m34.052s
+user	51m32.541s
+sys	0m50.403s
+Lean kernel replay passed
+Tue Dec 15 03:24:18 PM UTC 2026
