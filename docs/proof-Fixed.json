@@ -1,0 +1,100 @@
+{
+  "environment": {
+    "declarations": 17261,
+    "modulesWithDeclarations": 834,
+    "theorems": 14431,
+    "namedBySource": {
+      "上游原模块": 7345,
+      "上游模块的推广版本": 2401,
+      "本工程模块": 238
+    },
+    "edges": 84995,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "targets": {
+    "declarations": 11280,
+    "modulesWithDeclarations": 734,
+    "theorems": 9340,
+    "namedBySource": {
+      "上游原模块": 5024,
+      "上游模块的推广版本": 1824,
+      "本工程模块": 217
+    },
+    "edges": 60688,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "byName": {
+    "JacobsthalResearch.improved_jacobsthal": {
+      "declarations": 11254,
+      "modulesWithDeclarations": 730,
+      "theorems": 9319,
+      "namedBySource": {
+        "上游原模块": 5018,
+        "上游模块的推广版本": 1824,
+        "本工程模块": 206
+      },
+      "edges": 60624,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.jacobsthal_isBigO": {
+      "declarations": 11275,
+      "modulesWithDeclarations": 733,
+      "theorems": 9336,
+      "namedBySource": {
+        "上游原模块": 5024,
+        "上游模块的推广版本": 1824,
+        "本工程模块": 213
+      },
+      "edges": 60671,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.all_integer_intervals": {
+      "declarations": 11255,
+      "modulesWithDeclarations": 731,
+      "theorems": 9320,
+      "namedBySource": {
+        "上游原模块": 5018,
+        "上游模块的推广版本": 1824,
+        "本工程模块": 207
+      },
+      "edges": 60627,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.coverage_217535": {
+      "declarations": 11223,
+      "modulesWithDeclarations": 727,
+      "theorems": 9294,
+      "namedBySource": {
+        "上游原模块": 5001,
+        "上游模块的推广版本": 1824,
+        "本工程模块": 200
+      },
+      "edges": 60529,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

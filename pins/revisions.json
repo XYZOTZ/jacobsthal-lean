@@ -1,0 +1,18 @@
+{
+  "manuscript": {
+    "commit": "9710e2a",
+    "sections": [
+      145,
+      146,
+      147,
+      148,
+      149
+    ]
+  },
+  "openai": {
+    "url": "https://github.com/openai/math.git",
+    "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+    "commitDate": "2026-12-14",
+    "path": "lean/OAI/NumberTheory/Jacobsthal"
+  }
+}

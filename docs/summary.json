@@ -1,0 +1,220 @@
+{
+  "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+  "modules": 819,
+  "lines": 152494,
+  "edges": 1117,
+  "groups": {
+    "Analysis": 49,
+    "Conclusions": 17,
+    "Estimates": 197,
+    "Harmonic": 27,
+    "Main": 1,
+    "Model": 1,
+    "Partitions": 91,
+    "Paths": 82,
+    "Primes": 78,
+    "Probability": 74,
+    "Renewal": 30,
+    "Siegel": 105,
+    "Sieve": 67
+  },
+  "outsideMain": [],
+  "nonMathlibImports": [
+    "AbsorptionCutoff.Supercritical.RenewalApprox",
+    "PrimeNumberTheoremAnd.Erdos970.Consequences",
+    "PrimeNumberTheoremAnd.Erdos970.HadamardSupport",
+    "PrimeNumberTheoremAnd.Erdos970.MertensClassical",
+    "StrongPNT.Erdos970.PNT5_Strong"
+  ],
+  "minimal": {
+    "count": 4,
+    "depth": 3,
+    "external": [
+      "Mathlib"
+    ]
+  },
+  "entryPoints": {
+    "Main": {
+      "count": 819,
+      "depth": 160,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Model": {
+      "count": 1,
+      "depth": 1,
+      "external": [
+        "Mathlib"
+      ]
+    },
+    "Conclusions.IteratedLogModel": {
+      "count": 2,
+      "depth": 2,
+      "external": [
+        "Mathlib"
+      ]
+    },
+    "Conclusions.JacobsthalFinite": {
+      "count": 3,
+      "depth": 3,
+      "external": [
+        "Mathlib"
+      ]
+    },
+    "Conclusions.IteratedLogBound": {
+      "count": 817,
+      "depth": 159,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Conclusions.IteratedLogBudget": {
+      "count": 336,
+      "depth": 113,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Conclusions.IteratedLogScales": {
+      "count": 335,
+      "depth": 112,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Conclusions.SourceRootCompletion": {
+      "count": 802,
+      "depth": 158,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Conclusions.JacobsthalFromRootLower": {
+      "count": 337,
+      "depth": 112,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Estimates.SourceRootErrorLower": {
+      "count": 798,
+      "depth": 157,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Paths.SourceStoppedCorrection": {
+      "count": 607,
+      "depth": 126,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Estimates.RootCutoffSurvivors": {
+      "count": 112,
+      "depth": 26,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Sieve.ResidueCountDifference": {
+      "count": 54,
+      "depth": 28,
+      "external": [
+        "Mathlib"
+      ]
+    },
+    "Primes.LargePrimeDeletion": {
+      "count": 40,
+      "depth": 20,
+      "external": [
+        "Mathlib"
+      ]
+    },
+    "Estimates.OnePairCost": {
+      "count": 33,
+      "depth": 18,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib"
+      ]
+    },
+    "Estimates.BoundaryRadialCoefficient": {
+      "count": 41,
+      "depth": 22,
+      "external": [
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Estimates.SourceRootReference": {
+      "count": 342,
+      "depth": 115,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Analysis.SourceCompactErrorMass": {
+      "count": 794,
+      "depth": 156,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Paths.StoppedErrorReduction": {
+      "count": 632,
+      "depth": 137,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    },
+    "Partitions.SourceCanonicalKeyGeometry": {
+      "count": 606,
+      "depth": 125,
+      "external": [
+        "AbsorptionCutoff",
+        "Mathlib",
+        "PrimeNumberTheoremAnd",
+        "StrongPNT"
+      ]
+    }
+  }
+}

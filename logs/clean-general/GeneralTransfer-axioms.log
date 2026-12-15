@@ -1,0 +1,10 @@
+'JacobsthalResearch.Sieve.critical_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.critical_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.critical_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.critical_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.critical_of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.cover_of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.h_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.corollary203' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.h_power_01753501' depends on axioms: [propext, Classical.choice, Quot.sound]
+公理检查通过，共 9 项声明

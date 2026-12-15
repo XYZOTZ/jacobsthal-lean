@@ -1,0 +1,2474 @@
+--- a/Analysis/CanonicalBadCompact.lean
++++ b/Analysis/CanonicalBadCompact.lean
+@@ -18,12 +18,14 @@
+ open RegeneratingInverseBands ArrivalKernelGeometry ContinuousKilledBins
+ open Erdos970Dependency.MarkedVisits
+ 
++variable {a : ℕ}
++
+ theorem canonical_bad_compact_subset {r R b₀ b₁ : ℝ}
+     (hr : 0 < r) (hb₀ : 0 < b₀) (hb₁ : 0 < b₁) (hR : R < 6*b₀)
+     (E : Set CostState) (s : State) (N : ℕ) :
+     ∀ᵐ h ∂finitePathMeasure s N,
+       killHist E N h ∈ badCompactPath (Real.log r) R b₀ b₁ N →
+-        h ∈ closedNoHitEvent 1 N r b₀ b₁ 1 := by
++        h ∈ closedNoHitEvent a N r b₀ b₁ 1 := by
+   have hCosts : ∀ᵐ h ∂finitePathMeasure s N, h ∈ increasingCosts 0 N :=
+     rawExtension_increasingCosts 0 N (fun _ => (s,0))
+   filter_upwards [canonical_all_marks_slack hr hb₀ hb₁ s N,hCosts] with h hMarks hCost
+@@ -34,10 +36,10 @@
+     rw [hz] at hcompact
+     have horig := (live_coordinate_original E N j.1 (Finset.mem_Iic.mp j.2) h z hz).1
+     have hgapj : gapValue (Real.log r) (h j) ≤ R := by rw [horig]; exact hcompact
+-    have hNoHit : h ∉ anyPairHit 1 N (Real.log (r/b₁)) (Real.log (b₁/(10*b₀))) := by
++    have hNoHit : h ∉ anyPairHit a N (Real.log (r/b₁)) (Real.log (b₁/(10*b₀))) := by
+       rintro ⟨k,hk,hHit⟩
+-      have hslack := hMarks 1 k hk hHit
+-      let m : Finset.Iic N := ⟨1+2*k+1,Finset.mem_Iic.mpr hk⟩
++      have hslack := hMarks a k hk hHit
++      let m : Finset.Iic N := ⟨a+2*k+1,Finset.mem_Iic.mpr hk⟩
+       by_cases hmj : m.1 ≤ j.1
+       · have hp := live_prefix_preserved E N j.1 (Finset.mem_Iic.mp j.2) h z hz m.1 hmj
+         have hn := hNo m hmj
+@@ -59,7 +61,7 @@
+     (hr : 0 < r) (hb₀ : 0 < b₀) (hb₁ : 0 < b₁) (hR : R < 6*b₀)
+     {E : Set CostState} (hE : MeasurableSet E) (s : State) (N : ℕ) :
+     ((finitePathMeasure s N).map (killHist E N)) (badCompactPath (Real.log r) R b₀ b₁ N) ≤
+-      finitePathMeasure s N (closedNoHitEvent 1 N r b₀ b₁ 1) := by
++      finitePathMeasure s N (closedNoHitEvent a N r b₀ b₁ 1) := by
+   rw [Measure.map_apply (killHist_measurable hE N) (badCompactPath_measurable _ _ _ _ _)]
+   exact measure_mono_ae (canonical_bad_compact_subset hr hb₀ hb₁ hR E s N)
+ 
+@@ -68,7 +70,7 @@
+     (ell S : ℝ) (s : State) (N : ℕ) :
+     pathKernel (continuousChain (Real.log r) ell S) N (fun _ => Sum.inl (s,0))
+       (badCompactPath (Real.log r) R b₀ b₁ N) ≤
+-        finitePathMeasure s N (closedNoHitEvent 1 N r b₀ b₁ 1) := by
++        finitePathMeasure s N (closedNoHitEvent a N r b₀ b₁ 1) := by
+   rw [← canonical_killing_image s N (Real.log r) ell S]
+   exact canonical_bad_compact_mass hr hb₀ hb₁ hR (LowStateHorizon.lowDomain_measurable _ _ _) s N
+ 
+--- a/Analysis/CompactCorrectionLimit.lean
++++ b/Analysis/CompactCorrectionLimit.lean
+@@ -33,7 +33,7 @@
+     (hcons : Consistent start) (hcut : start.cutoff=B) :
+     |continuousBoundaryCorrection w ell start-compactCorrection K w ell start| ≤
+       C*(∑ ps ∈ uncappedPrefixes w ell start,prefixWeight ps*tailListReward c K w start ps) := by
+-  obtain ⟨hs,hr,_hBgap,_hsize⟩ := source_node_bounds (by linarith : 0 < B) start hi h199 h23 hcons hcut
++  obtain ⟨hs,hr,_hBgap,_hsize⟩ := source_node_bounds (by linarith : 0 < B) start (NumberTheoryLean.SourceNodeCoordinates.valid_near_two h199) h199 h23 hcons hcut
+   rw [continuousBoundaryCorrection_eq_state_reward w ell start hi,compactCorrection,← Finset.sum_sub_distrib]
+   apply (Finset.abs_sum_le_sum_abs _ _).trans
+   rw [Finset.mul_sum]
+@@ -70,7 +70,7 @@
+   have hBT' : BT ≤ B := (le_max_left _ _).trans hB
+   have hB4 : 4 ≤ B := ((le_max_left _ _).trans (le_max_right _ _)).trans hB
+   have hellB : ell ≤ B := ((le_max_right _ _).trans (le_max_right _ _)).trans hB
+-  have ht := hT M₀ le_rfl B w hBT' hw ell (by linarith) hellB hcomp start hi h199 h23 hcons hcut
++  have ht := hT M₀ le_rfl B w hBT' hw ell (by linarith) hellB hcomp start (NumberTheoryLean.SourceNodeCoordinates.valid_near_two h199) h199 h23 hcons hcut
+   have he := compact_correction_error (K := K) (w := w) hA hB4 hell hellB start hi h199 h23 hcons hcut
+   have heB := mul_le_mul_of_nonneg_left he (sq_nonneg B)
+   have htC := mul_le_mul_of_nonneg_left ht hC.le
+@@ -95,7 +95,7 @@
+     (hd : 0 < d) (heps : 0 < eps) :
+     ∃ B₀ w₀ : ℝ,0 < B₀ ∧ 1 < w₀ ∧ ∀ B w : ℝ,B₀ ≤ B → w₀ ≤ w →
+       Real.log B ≤ d*Real.log w → ∀ start : Node,
+-        start.side=.even → 199/100 ≤ start.ratio → start.ratio ≤ 23/10 →
++        Valid start.side start.ratio → 199/100 ≤ start.ratio → start.ratio ≤ 23/10 →
+         Consistent start → start.cutoff=B →
+         |(start.gap^2/weight start.side start.ratio)*compactCorrection K w ell start-
+           invariantAverage (arrivalTest ell (compactAnomalyTest K))| ≤ eps := by
+--- a/Analysis/ContinuousCorrectionLimit.lean
++++ b/Analysis/ContinuousCorrectionLimit.lean
+@@ -210,12 +210,12 @@
+   have hwF' : wF ≤ w := (le_max_right _ _).trans hw
+   have hBpos : 0 < B := hBT.trans_le hBT'
+   have ht := hT B w hBT' hwT' hcomp start hi h199 h23 hcons hcut
+-  have hf := hF B w hBF' hwF' hcomp start hi h199 h23 hcons hcut
++  have hf := hF B w hBF' hwF' hcomp start (valid_near_two h199) h199 h23 hcons hcut
+   have hk : |invariantAverage (arrivalTest 2 (compactAnomalyTest K))-2*signedCoefficientI/costMass| < eps/3 := by
+     simpa only [Metric.mem_ball,Real.dist_eq] using hKmin K hKK
+   have hs : Valid start.side start.ratio := by rw [hi]; change 198/100 ≤ start.ratio; linarith
+   have hn : 0 ≤ start.gap^2/weight start.side start.ratio := div_nonneg (sq_nonneg _) (weight_pos hs).le
+-  have hscale := node_scale_upper hBpos start hi h199 h23 hcons hcut
++  have hscale := node_scale_upper hBpos start hs h199 h23 hcons hcut
+   have herr : |(start.gap^2/weight start.side start.ratio)*
+       (continuousBoundaryCorrection w 2 start-compactCorrection K w 2 start)| ≤ eps/3 := by
+     rw [abs_mul,abs_of_nonneg hn]
+--- a/Analysis/LiteralCompactRemoval.lean
++++ b/Analysis/LiteralCompactRemoval.lean
+@@ -53,7 +53,7 @@
+     {K : ℝ} (hsupport : ∀ i : Side,∀ r s : ℝ,K < r → H i (r,s)=0) :
+     ∃ C w₀ : ℝ,0 ≤ C ∧ 1 < w₀ ∧ ∀ᶠ B : ℝ in atTop,∀ w : ℝ,w₀ ≤ w →
+       ∀ ell : ℝ,1 ≤ ell → ell ≤ B → ∀ start : Node,
+-        start.side=.even → 199/100 ≤ start.ratio → start.ratio ≤ 23/10 →
++        Valid start.side start.ratio → 199/100 ≤ start.ratio → start.ratio ≤ 23/10 →
+         Consistent start → start.cutoff=B →
+         |uncappedFamilyValue H w ell start-familyValue H w ell ((Real.log B)^2) start| ≤ C/B := by
+   obtain ⟨A,hA,hbound⟩ := phase_compact_bound hH hcompact
+--- a/Analysis/PaperContinuousCorrection.lean
++++ b/Analysis/PaperContinuousCorrection.lean
+@@ -1,91 +1 @@
+ import JacobsthalGeneral.Estimates.CorrectionFloorRemainder
+-
+-namespace OAI
+-open scoped JacobsthalResearch.ArithmeticGate
+-variable [ag : JacobsthalResearch.ArithmeticGate]
+-open JacobsthalResearch (refinedChild refinedPath refined_append refinedPrefixes polynomial refined_recurrence)
+-variable [sc : JacobsthalResearch.Window]
+-
+-namespace Erdos970
+-open scoped _root_.Erdos970
+-
+-section
+-
+-open _root_.Set _root_.Filter _root_.MeasureTheory
+-open scoped Topology
+-namespace ErdosCorrectionLimit
+-open ErdosContinuousAnomaly ErdosBoundaryIntegral
+-open NumberTheoryLean.FinitePathGeometry NumberTheoryLean.PrimeHistories
+-open NumberTheoryLean.PrimeBinMembership NumberTheoryLean.DerivativeWeights
+-open NumberTheoryLean.JacobsthalSourceScale
+-open Erdos970Dependency.InvariantCostBound
+-
+-noncomputable def paperStart (a : ℝ) (e : ℝ → ℝ) (closed : Bool) (L : ℝ) : Node where
+-  side := .even
+-  gap := paperGap a e L
+-  ratio := paperGap a e L/sourceB L
+-  cutoff := sourceB L
+-  closed := closed
+-
+-theorem paper_start_eventually (a : ℝ) (closed : Bool) {e : ℝ → ℝ} (he : Tendsto e atTop (𝓝 0)) :
+-    ∀ᶠ L : ℝ in atTop,
+-      0 < sourceB L ∧ 1 < sourceW L ∧
+-      Real.log (sourceB L) ≤ 2*Real.log (sourceW L) ∧
+-      199/100 ≤ (paperStart a e closed L).ratio ∧ (paperStart a e closed L).ratio ≤ 23/10 ∧
+-      0 < (paperStart a e closed L).gap ∧ Consistent (paperStart a e closed L) := by
+-  have hr := (paper_ratio_tendsto a he).eventually
+-    (Ioo_mem_nhds (by norm_num : (199:ℝ)/100 < 2) (by norm_num : (2:ℝ) < 23/10))
+-  filter_upwards [source_scale_eventually,hr] with L hs hr
+-  have hB : 0 < sourceB L := hs.2.1
+-  have hg : 0 < paperGap a e L := by
+-    have hh := (lt_div_iff₀ hB).mp hr.1
+-    nlinarith
+-  refine ⟨hB,hs.1,hs.2.2.2.2,hr.1.le,hr.2.le,hg,?_⟩
+-  change sourceB L=paperGap a e L/(paperGap a e L/sourceB L)
+-  field_simp
+-
+-theorem paper_normalized_correction_tendsto (a : ℝ) (closed : Bool) {e : ℝ → ℝ}
+-    (he : Tendsto e atTop (𝓝 0)) :
+-    Tendsto (fun L => ((paperStart a e closed L).gap^2/weight .even (paperStart a e closed L).ratio)*
+-      continuousBoundaryCorrection (sourceW L) 2 (paperStart a e closed L)) atTop
+-      (𝓝 (2*signedCoefficientI/costMass)) := by
+-  apply Metric.tendsto_nhds.mpr
+-  intro eps heps
+-  obtain ⟨B₀,w₀,_hB₀,_hw₀,h⟩ := full_continuous_correction_limit 2 (eps/2) (by norm_num) (by linarith)
+-  filter_upwards [paper_start_eventually a closed he,
+-    sourceB_tendsto.eventually (eventually_ge_atTop B₀),
+-    sourceW_tendsto.eventually (eventually_ge_atTop w₀)] with L hs hB hw
+-  have hh := h (sourceB L) (sourceW L) hB hw hs.2.2.1
+-    (paperStart a e closed L) rfl hs.2.2.2.1 hs.2.2.2.2.1 hs.2.2.2.2.2.2 rfl
+-  rw [Real.dist_eq]
+-  exact hh.trans_lt (by linarith)
+-
+-theorem paper_continuous_correction_tendsto (a : ℝ) (closed : Bool) {e : ℝ → ℝ}
+-    (he : Tendsto e atTop (𝓝 0)) :
+-    Tendsto (fun L => (sourceB L)^2*continuousBoundaryCorrection (sourceW L) 2 (paperStart a e closed L))
+-      atTop (𝓝 (Real.exp Real.eulerMascheroniConstant*(2*signedCoefficientI/costMass))) := by
+-  have ht := (paper_prefactor_tendsto a he).mul (paper_normalized_correction_tendsto a closed he)
+-  apply ht.congr'
+-  filter_upwards [paper_start_eventually a closed he] with L hs
+-  have hg : paperGap a e L ≠ 0 := hs.2.2.2.2.2.1.ne'
+-  have hp : phiEven (paperGap a e L/sourceB L) ≠ 0 :=
+-    (phiEven_pos (by have hh := hs.2.2.2.1; change 199/100 ≤ paperGap a e L/sourceB L at hh; linarith)).ne'
+-  change (sourceB L)^2*phiEven (paperGap a e L/sourceB L)/(paperGap a e L)^2*
+-    ((paperGap a e L)^2/phiEven (paperGap a e L/sourceB L)*
+-      continuousBoundaryCorrection (sourceW L) 2 (paperStart a e closed L))=_
+-  field_simp
+-
+-theorem paper_z_continuous_correction_tendsto (a : ℝ) (closed : Bool) {e : ℝ → ℝ}
+-    (he : Tendsto e atTop (𝓝 0)) :
+-    Tendsto (fun z => (sourceB (Real.log z))^2*
+-      continuousBoundaryCorrection (sourceW (Real.log z)) 2 (paperStart a e closed (Real.log z))) atTop
+-      (𝓝 (Real.exp Real.eulerMascheroniConstant*(2*signedCoefficientI/costMass))) := by
+-  exact (paper_continuous_correction_tendsto a closed he).comp Real.tendsto_log_atTop
+-
+-end ErdosCorrectionLimit
+-
+-end
+-
+-end Erdos970
+-
+-end OAI
+--- a/Analysis/RetainedNormalizedReward.lean
++++ b/Analysis/RetainedNormalizedReward.lean
+@@ -38,8 +38,7 @@
+   have hp0 : 0 ≤ weight start.side start.ratio := (weight_pos hs).le
+   have hW : 0 ≤ weight .even (199/100) := (weight_pos (by norm_num [Valid])).le
+   have hinit : weight start.side start.ratio ≤ weight .even (199/100) := by
+-    rw [hi]
+-    exact NumberTheoryLean.TwoStepDensityBounds.weight_antitone (by norm_num [Valid]) (hi ▸ hs) h199
++    exact NumberTheoryLean.PrimeCompactWeights.source_weight_le hs h199
+   have hc : (1+epsilon w)^h.primes.length ≤ 2 := by
+     have hh := (history_correction hlogB hcomp hell hr hs hB hsize h).2
+     linarith
+--- a/Analysis/SourceCompactErrorMass.lean
++++ b/Analysis/SourceCompactErrorMass.lean
+@@ -128,7 +128,7 @@
+ open scoped Topology
+ attribute [local instance] Classical.propDecidable
+ 
+-theorem source_compact_error_mass (hC₂ : 2 ≤ sc.C) (K eps budget aStar Cmin : ℝ)
++theorem source_compact_error_mass (K eps budget aStar Cmin : ℝ)
+     (hK : 3 ≤ K) (heps : 0 < eps) (hbudget : 0 < budget) (ha : 0 < aStar) (ha1 : aStar ≤ 1) :
+     ∃ Clen Cs xi₀ : ℝ,1 ≤ Clen ∧ 0 < Cs ∧ Cmin ≤ Cs ∧ 0 < xi₀ ∧ xi₀ ≤ 1 ∧
+     ∀ eta : ℝ,0 < eta → eta < 1/2 → ∀ xi : ℝ,∀ hxi : 0 < xi,xi ≤ xi₀ →
+@@ -174,11 +174,8 @@
+   refine ⟨rho,hrho,?_⟩
+   intro Kstop hKstop
+   filter_upwards [hGlobal Kstop hKstop,hFactory xi hxi hxF,
+-    Real.tendsto_log_atTop.eventually_ge_atTop 1] with top hGlobal hFactory hl
+-  have hYcap : sourceY top ≤ ⌊top^((21:ℝ)/10)⌋₊ := by
+-    apply Nat.floor_mono
+-    apply div_le_div_of_nonneg_left (sq_nonneg _) (by positivity)
+-    simpa using Real.rpow_le_rpow_of_exponent_le hl hC₂
++    eventually_ge_atTop (0:ℝ)] with top hGlobal hFactory hl
++  have hYcap : sourceY top ≤ ⌊top^((21:ℝ)/10)⌋₊ := Nat.le_floor (sc.upper hl)
+   obtain ⟨hw,htop,hGlobal⟩ := hGlobal
+   obtain ⟨_hwF,_htopF,hFactory⟩ := hFactory
+   refine ⟨hw,htop,?_⟩
+--- a/Analysis/SourceReferenceLimit.lean
++++ b/Analysis/SourceReferenceLimit.lean
+@@ -1,39 +1,2 @@
+ import JacobsthalGeneral.Estimates.SourceParentBenchmark
+ import JacobsthalGeneral.Estimates.SourceReferenceRemainders
+-
+-namespace OAI
+-open scoped JacobsthalResearch.ArithmeticGate
+-variable [ag : JacobsthalResearch.ArithmeticGate]
+-open JacobsthalResearch (refinedChild refinedPath refined_append refinedPrefixes polynomial refined_recurrence)
+-variable [sc : JacobsthalResearch.Window]
+-
+-namespace Erdos970
+-open scoped _root_.Erdos970
+-
+-section
+-
+-open _root_.Filter
+-open scoped Topology
+-namespace ErdosSourceReferenceMargin
+-open ErdosCorrectionLimit ErdosContinuousAnomaly ErdosBoundaryIntegral
+-open NumberTheoryLean.ReferenceSourceDecomposition NumberTheoryLean.ReferenceLocalResidual
+-open Erdos970Dependency.InvariantCostBound
+-
+-theorem root_sourceReference_tendsto (a : ℝ) :
+-    Tendsto (fun z => (ErdosInverseBoxHeight.sourceB z)^2*
+-      sourceReference (ErdosInverseBoxHeight.sourceW z) (sourceRootNode a z)) atTop
+-      (𝓝 (Real.exp Real.eulerMascheroniConstant*((ag.u-a-sc.C)+2*signedCoefficientI/costMass))) := by
+-  have hh := (((root_source_remainder_tendsto a).add (root_anomaly_replacement_tendsto a)).add
+-    (root_nodeBenchmark_tendsto a)).add (floored_source_correction_tendsto a)
+-  convert! hh using 1
+-  · funext z
+-    ring
+-  · ring_nf
+-
+-end ErdosSourceReferenceMargin
+-
+-end
+-
+-end Erdos970
+-
+-end OAI
+--- a/Analysis/UncappedCompactMass.lean
++++ b/Analysis/UncappedCompactMass.lean
+@@ -73,8 +73,7 @@
+     · exact (hbounds _).1
+   have hwpos := weight_pos hs
+   have hwupper : weight start.side start.ratio ≤ W := by
+-    rw [hi]
+-    exact TwoStepDensityBounds.weight_antitone (by norm_num [Valid]) (by rwa [hi] at hs) h199
++    exact PrimeCompactWeights.source_weight_le hs h199
+   have hsq : B^2 ≤ start.gap^2 := by nlinarith
+   calc
+     B^2*compactPrefixMass K w ell start ≤ B^2*Z := mul_le_mul_of_nonneg_left hdom (sq_nonneg B)
+--- a/Conclusions/SourceRootCompletion.lean
++++ b/Conclusions/SourceRootCompletion.lean
+@@ -15,11 +15,11 @@
+ open _root_.Filter NumberTheoryLean NumberTheoryLean.PrimeHistories NumberTheoryLean.ReferenceAdmission
+   NumberTheoryLean.SourceRootErrorLower NumberTheoryLean.StoppedCountVertex
+   NumberTheoryLean.StoppedCountAdapters NumberTheoryLean.LogarithmicBinPartition
+-  NumberTheoryLean.LargePrimeDeletion
++  NumberTheoryLean.LargePrimeDeletion NumberTheoryLean.FlatStoppedIdentity
+   ErdosInverseBoxHeight ErdosCorrectionLimit
+ 
+ 
+-theorem scaled_survivor_error (hC₂ : 2 ≤ sc.C) (ε : ℝ) (hε : 0 < ε) :
++theorem scaled_survivor_error (ε : ℝ) (hε : 0 < ε) :
+     ∀ᶠ top : ℝ in atTop, ∀ a : ℕ → ℕ,
+     let w := sourceW top
+     let B := sourceB top
+@@ -28,11 +28,11 @@
+     let z := sourceRootNode sc.a top
+     let P := sourcePrimeSet w top
+     let v := rootVertex z ∅ P ((Y:ℝ)*V0)
+-    B^2*polynomial w P z.side z.gap - ε ≤
+-      (B^2/((Y:ℝ)*V0))*countSurvivors Y (cutoffPrimes ⌊w⌋₊) a v := by
++    sideSign z.side * (B^2*polynomial w P z.side z.gap) - ε ≤
++      sideSign z.side * ((B^2/((Y:ℝ)*V0))*countSurvivors Y (cutoffPrimes ⌊w⌋₊) a v) := by
+   obtain ⟨eta0,heta0,heta01,hCorrection⟩ := source_stopped_correction
+   obtain ⟨Clen,Cs,xi0,hClen,hCs,_hCsMin,hxi0,hxi01,hError⟩ :=
+-    source_root_lower_with_stopped_correction hC₂ ε 1 hε
++    source_root_lower_with_stopped_correction ε 1 hε
+   have hClenPos : 0 < Clen := by linarith
+   obtain ⟨K,hK,hCorrection⟩ := hCorrection Cs hCs.le
+   let eta : ℝ := eta0/2
+--- a/Estimates/CandidateExceptionMass.lean
++++ b/Estimates/CandidateExceptionMass.lean
+@@ -176,6 +176,8 @@
+   have hua := (mem_uncappedPrefixes hw z ps).mp hu
+   obtain ⟨S,_hS,ha⟩ := (uncapped_iff_exists_ceiling w 1 z ps).mp hua
+   have hBp : 0 < B := by linarith
++  have hu₂ := ag.h₂
++  have hu₇ := ag.h₇
+   let H := Kstar+ag.u-a
+   have hH : 0 < H := by dsimp [H]; linarith
+   have htheta : H/B ≤ 1/2 := by apply (div_le_iff₀ hBp).mpr; dsimp [H]; linarith
+--- a/Estimates/CanonicalCrossingTail.lean
++++ b/Estimates/CanonicalCrossingTail.lean
+@@ -28,13 +28,34 @@
+   · exact hj.1.le
+   · exact hj.2
+ 
++open RegenerationBandBounds FullOccupationCovariance OccupationDecomposition
++open Erdos970Dependency.StateKernelInvariance
++open scoped Topology ENNReal
++
+ theorem canonical_crossing_tail (eps : ℝ) (heps : 0 < eps) :
+-    ∃ T : ℝ,3 ≤ T ∧ ∀ v H : ℝ,∀ s : EvenState,199/100 ≤ s.1 → s.1 ≤ 23/10 → ∀ N : ℕ,
+-      finitePathMeasure (.inl s) N (arrivalOccurrence (crossingHighEvent v H T) N) ≤ ENNReal.ofReal eps := by
+-  obtain ⟨T,hT,hTail⟩ := exists_canonical_visit_threshold crossingWidth eps heps
++    ∃ T : ℝ,3 ≤ T ∧ ∀ v H : ℝ,∀ s : State,199/100 ≤ stateRatio s → stateRatio s ≤ 23/10 → ∀ N : ℕ,
++      finitePathMeasure s N (arrivalOccurrence (crossingHighEvent v H T) N) ≤ ENNReal.ofReal eps := by
++  obtain ⟨C,hC,hreg⟩ := regeneration_uniform_band crossingWidth
++  have ht : Tendsto (fun T : ℝ => C*stateMeasure (highStates T)) atTop (𝓝 0) := by
++    simpa only [mul_zero] using ENNReal.Tendsto.const_mul stateMeasure_tail_tendsto (Or.inr hC.ne)
++  obtain ⟨T,hT,he,ho⟩ := ((eventually_ge_atTop (3:ℝ)).and
++    ((uniform_canonical_visit_tail crossingWidth eps heps).and
++      (ht.eventually_le_const (ENNReal.ofReal_pos.mpr heps)))).exists
+   refine ⟨T,hT,?_⟩
+   intro v H s h199 h23 N
+-  exact (measure_mono (crossing_arrival_subset v H T N)).trans (hTail T le_rfl (crossingCenter v H) s h199 h23 N)
++  refine (measure_mono (crossing_arrival_subset v H T N)).trans ?_
++  cases s with
++  | inl s => exact he _ s h199 h23 N
++  | inr s =>
++    change s.1 ≤ 23/10 at h23
++    refine (positiveVisit_le_fullOccupation (.inr s) N (highBand_measurable _ _ _)).trans ?_
++    have heq : fullOccupation (.inr s,0) =
++        fullOccupation (PairedCostGrouping.embedOdd (RegenerationTails.regenerationState,0)) :=
++      fullOccupation_regeneration s (by linarith) 0
++    rw [heq]
++    apply le_trans _ ho
++    simpa only [highBand_integral,highReward_integral] using
++      hreg (highReward T) (highReward_measurable T) (crossingCenter v H)
+ end NumberTheoryLean.CanonicalCrossingTail
+ 
+ 
+--- a/Estimates/CorrectionFloorRemainder.lean
++++ b/Estimates/CorrectionFloorRemainder.lean
+@@ -21,7 +21,7 @@
+ 
+ noncomputable def sourceW (z : ℝ) : ℝ := Real.log z/(Real.log (Real.log z))^2
+ noncomputable def sourceB (z : ℝ) : ℝ := Real.log z/Real.log (sourceW z)
+-noncomputable def sourceY (z : ℝ) : ℕ := JacobsthalResearch.criticalLength sc.C z
++noncomputable def sourceY (z : ℝ) : ℕ := sc.Y z
+ 
+ theorem source_B_bounds : ∀ᶠ z : ℝ in atTop,
+     Real.exp 1 ≤ sourceW z ∧ 1 ≤ sourceB z ∧ sourceB z ≤ Real.log z := by
+@@ -58,15 +58,10 @@
+   · exact (one_le_div (by linarith : 0 < Real.log (sourceW z))).mpr hlogle
+   · exact div_le_self hL0.le hlogW
+ 
+-theorem sourceY_le_square {z : ℝ} (hL : 1 ≤ Real.log z) : (sourceY z : ℝ) ≤ z^2 := by
+-  have hden : 1 ≤ (Real.log z)^sc.C := Real.one_le_rpow hL sc.hC.le
+-  exact (Nat.floor_le (div_nonneg (sq_nonneg z) (zero_le_one.trans hden))).trans
+-    (div_le_self (sq_nonneg z) hden)
+-
+-theorem source_cofactor_le_square {z p q : ℝ} (hL : 1 ≤ Real.log z)
+-    (hp : 1 ≤ p) (hq : 0 ≤ q) (hpq : p*q ≤ (sourceY z : ℝ)) : q ≤ z^2 := by
++theorem source_cofactor_upper {z p q : ℝ} (hz : 0 ≤ z)
++    (hp : 1 ≤ p) (hq : 0 ≤ q) (hpq : p*q ≤ (sourceY z : ℝ)) : q ≤ z^((21:ℝ)/10) := by
+   have hmul : q ≤ p*q := by nlinarith [mul_le_mul_of_nonneg_right hp hq]
+-  exact hmul.trans (hpq.trans (sourceY_le_square hL))
++  exact hmul.trans (hpq.trans (sc.upper hz))
+ 
+ end ErdosInverseBoxHeight
+ 
+@@ -100,7 +95,7 @@
+ 
+ theorem source_Y_three_halves :
+     ∀ᶠ z : ℝ in atTop, z^((3 : ℝ)/2) ≤ (sourceY z : ℝ) :=
+-  JacobsthalResearch.critical_three_halves sc.hC
++  (JacobsthalResearch.length_bounds sc.growth).mono (fun _ h => h.1)
+ 
+ end ErdosSourceLineBudget
+ 
+@@ -371,67 +366,10 @@
+     Tendsto (fun L => sourcePrefactor (s L)) atTop (𝓝 (Real.exp Real.eulerMascheroniConstant)) := by
+   simpa only [sourcePrefactor_two] using! sourcePrefactor_continuousAt.tendsto.comp hs
+ 
+-noncomputable def paperGap (a : ℝ) (e : ℝ → ℝ) (L : ℝ) : ℝ :=
+-  2*sourceB L-a+ag.u-sc.C*Real.log L/Real.log (sourceW L)+e L
+-
+-theorem paper_ratio_tendsto (a : ℝ) {e : ℝ → ℝ} (he : Tendsto e atTop (𝓝 0)) :
+-    Tendsto (fun L => paperGap a e L/sourceB L) atTop (𝓝 2) := by
+-  have hn : Tendsto (fun L : ℝ => (-a+ag.u+e L)/sourceB L) atTop (𝓝 0) :=
+-    ((tendsto_const_nhds.add he).div_atTop sourceB_tendsto)
+-  have hl : Tendsto (fun L : ℝ => Real.log L/L) atTop (𝓝 0) :=
+-    Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
+-  have ht : Tendsto (fun L : ℝ => 2+(-a+ag.u+e L)/sourceB L-sc.C*(Real.log L/L)) atTop (𝓝 2) := by
+-    simpa only [add_zero,mul_zero,sub_zero] using (tendsto_const_nhds.add hn).sub (hl.const_mul sc.C)
+-  apply ht.congr'
+-  filter_upwards [source_scale_eventually,eventually_gt_atTop (0:ℝ)] with L hs hL
+-  have hw : Real.log (sourceW L) ≠ 0 := (Real.log_pos hs.1).ne'
+-  unfold paperGap sourceB
+-  field_simp
+-  ring
+-
+-theorem paper_prefactor_tendsto (a : ℝ) {e : ℝ → ℝ} (he : Tendsto e atTop (𝓝 0)) :
+-    Tendsto (fun L => (sourceB L)^2*phiEven (paperGap a e L/sourceB L)/(paperGap a e L)^2)
+-      atTop (𝓝 (Real.exp Real.eulerMascheroniConstant)) := by
+-  have ht := sourcePrefactor_limit (paper_ratio_tendsto a he)
+-  apply ht.congr'
+-  filter_upwards [source_scale_eventually] with L hs
+-  unfold sourcePrefactor
+-  field_simp
+-
+ end ErdosCorrectionLimit
+ 
+ end
+ 
+-section
+-
+-open _root_.Filter
+-open scoped Topology
+-namespace ErdosCorrectionLimit
+-open NumberTheoryLean.JacobsthalSourceScale
+-
+-noncomputable def floorRemainder (L : ℝ) : ℝ :=
+-  (Real.log (⌊JacobsthalResearch.rawLength sc.C L⌋₊ : ℝ)-(2*L-sc.C*Real.log L))/Real.log (sourceW L)
+-
+-theorem floorRemainder_tendsto : Tendsto floorRemainder atTop (𝓝 0) :=
+-  (JacobsthalResearch.log_floor_limit sc.C).div_atTop (Real.tendsto_log_atTop.comp sourceW_tendsto)
+-
+-theorem sourceY_exp (L : ℝ) :
+-    ErdosInverseBoxHeight.sourceY (Real.exp L)=⌊JacobsthalResearch.rawLength sc.C L⌋₊ :=
+-  JacobsthalResearch.critical_exp sc.C L
+-
+-theorem paperGap_floor_eq (a : ℝ) {L : ℝ} (hW : 1 < sourceW L) :
+-    paperGap a floorRemainder L=
+-      Real.log (ErdosInverseBoxHeight.sourceY (Real.exp L):ℝ)/Real.log (sourceW L)-a+ag.u := by
+-  rw [sourceY_exp]
+-  have hw0 : Real.log (sourceW L) ≠ 0 := (Real.log_pos hW).ne'
+-  unfold paperGap floorRemainder sourceB
+-  field_simp
+-  ring
+-
+-end ErdosCorrectionLimit
+-
+-end
+-
+ end Erdos970
+ 
+ end OAI
+--- a/Estimates/CorrectionUniformTruncation.lean
++++ b/Estimates/CorrectionUniformTruncation.lean
+@@ -42,7 +42,7 @@
+   have hBT' : BT ≤ B := (le_max_left _ _).trans hB
+   have hB4 : 4 ≤ B := ((le_max_left _ _).trans (le_max_right _ _)).trans hB
+   have hellB : ell ≤ B := ((le_max_right _ _).trans (le_max_right _ _)).trans hB
+-  have ht := hT M (by dsimp [M]; omega) B w hBT' hw ell (by linarith) hellB hcomp start hi h199 h23 hcons hcut
++  have ht := hT M (by dsimp [M]; omega) B w hBT' hw ell (by linarith) hellB hcomp start (NumberTheoryLean.SourceNodeCoordinates.valid_near_two h199) h199 h23 hcons hcut
+   have he := compact_correction_error (K := K) (w := w) hA hB4 hell hellB start hi h199 h23 hcons hcut
+   have heB := mul_le_mul_of_nonneg_left he (sq_nonneg B)
+   have htC := mul_le_mul_of_nonneg_left ht hC.le
+--- a/Estimates/EvenThresholdVolume.lean
++++ b/Estimates/EvenThresholdVolume.lean
+@@ -15,6 +15,7 @@
+ theorem cover_width_bound {R d : ℝ} (hR : 4 < R) (hd0 : 0 ≤ d) (hd1 : d ≤ 1) :
+     0 ≤ firstUpper R d-2 ∧ 0 ≤ secondUpper R d-secondLower R ∧
+       (firstUpper R d-2)+(secondUpper R d-secondLower R) ≤ 36*d/R := by
++  have hu := ag.h₇
+   have hR0 : 0 < R := by linarith
+   have hA : 0 < R-ag.u := by linarith
+   have hB : 0 < R-ag.u-d := by linarith
+--- a/Estimates/LargeGapCountErrors.lean
++++ b/Estimates/LargeGapCountErrors.lean
+@@ -195,32 +195,67 @@
+   have hh := neg_abs_le ((-1:ℝ)^k*x)
+   simpa only [abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul] using hh
+ 
++open StoppedEvaluation
++
++theorem oriented_stopped_bound (w : ℝ) (Y : ℕ) (small : Finset ℕ) (a : ℕ → ℕ)
++    (stop : List ℕ → Prop) (n : ℕ) (v : Vertex) (hn : v.available.card ≤ n) :
++    sideSign v.node.side * referenceValue w v +
++      (∑ ps ∈ expanded w stop n v, sideSign v.node.side * (-1:ℝ)^ps.length *
++        (countMass Y small a (after w v ps)-(after w v ps).scale)) +
++      (∑ ps ∈ stopped w stop n v,
++        (countSurvivors Y small a (after w v ps)-referenceValue w (after w v ps))) ≤
++      sideSign v.node.side * countSurvivors Y small a v := by
++  have hb := StoppedCountLowerBound.actual_stopped_bounds w Y small a stop n v hn
++  have hu : sideSign v.node.side * stoppedCount w Y small a stop n v ≤
++      sideSign v.node.side * countSurvivors Y small a v := by
++    cases hi : v.node.side with
++    | even => simpa [sideSign] using hb.1 hi
++    | odd => simpa [sideSign] using hb.2 hi
++  have he := congrArg (fun x => sideSign v.node.side * x)
++    (stopped_count_reference_difference w Y small a stop n v hn)
++  rw [flat_evaluate w stop (fun z => countMass Y small a z-z.scale) (fun _ => 0),
++    flat_evaluate w stop (fun _ => 0) (fun z => countSurvivors Y small a z-referenceValue w z)] at he
++  simp only [mul_zero, Finset.sum_const_zero, add_zero, zero_add, mul_add, Finset.mul_sum,
++    ← mul_assoc] at he
++  have hs : ∀ ps ∈ stopped w stop n v, sideSign v.node.side * (-1:ℝ)^ps.length = 1 := by
++    intro ps hps
++    rw [← sideSign_after, stopped_lower w stop n v hps, sideSign]
++  have hs' := Finset.sum_congr (rfl : stopped w stop n v = stopped w stop n v) (fun ps hp =>
++    congrArg (fun x => x * (countSurvivors Y small a (after w v ps)-referenceValue w (after w v ps)))
++      (hs ps hp))
++  simp only [one_mul] at hs'
++  rw [hs'] at he
++  linarith only [hu, he]
++
+ theorem literal_count_error_ledger (w : ℝ) (Y : ℕ) (small P : Finset ℕ) (residue : ℕ → ℕ)
+     (z : Node) (V0 : ℝ) (stop : List ℕ → Prop) (hi : Valid z.side z.ratio) (hP : ∀ p∈P,p.Prime) :
+-    ((Y:ℝ)*V0)*polynomial w P z.side z.gap +
++    sideSign z.side * (((Y:ℝ)*V0)*polynomial w P z.side z.gap) +
+       (∑ ps∈stopped w stop P.card (rootVertex z ∅ P ((Y:ℝ)*V0)),
+         (countSurvivors Y small residue (after w (rootVertex z ∅ P ((Y:ℝ)*V0)) ps)-
+           referenceValue w (after w (rootVertex z ∅ P ((Y:ℝ)*V0)) ps))) -
+       (∑ ps∈expanded w stop P.card (rootVertex z ∅ P ((Y:ℝ)*V0)),
+         |(modulusCount Y small residue ps.prod:ℝ)-((Y:ℝ)/(ps.prod:ℝ))*V0|) ≤
+-      countSurvivors Y small residue (rootVertex z ∅ P ((Y:ℝ)*V0)) := by
++      sideSign z.side * countSurvivors Y small residue (rootVertex z ∅ P ((Y:ℝ)*V0)) := by
+   let v := rootVertex z ∅ P ((Y:ℝ)*V0)
+-  have hRaw := actual_reference_error_lower_bound w Y small residue stop P.card v le_rfl hi
++  have hRaw := oriented_stopped_bound w Y small residue stop P.card v le_rfl
+   have hErr : -(∑ ps∈expanded w stop P.card v,
+       |(modulusCount Y small residue ps.prod:ℝ)-((Y:ℝ)/(ps.prod:ℝ))*V0|) ≤
+-      ∑ ps∈expanded w stop P.card v,(-1:ℝ)^ps.length*(countMass Y small residue (after w v ps)-(after w v ps).scale) := by
++      ∑ ps∈expanded w stop P.card v,sideSign z.side * (-1:ℝ)^ps.length*(countMass Y small residue (after w v ps)-(after w v ps).scale) := by
+     rw [← Finset.sum_neg_distrib]
+     apply Finset.sum_le_sum
+     intro ps hps
+     rw [trace_mass_eq_modulusCount w Y small P residue z ((Y:ℝ)*V0) stop P.card hP (Or.inl hps),after_scale_product]
+     change -|(modulusCount Y small residue ps.prod:ℝ)-((Y:ℝ)/(ps.prod:ℝ))*V0| ≤
+-      (-1:ℝ)^ps.length*((modulusCount Y small residue ps.prod:ℝ)-((Y:ℝ)*V0)/(ps.prod:ℝ))
++      sideSign z.side * (-1:ℝ)^ps.length*((modulusCount Y small residue ps.prod:ℝ)-((Y:ℝ)*V0)/(ps.prod:ℝ))
+     have he : ((Y:ℝ)*V0)/(ps.prod:ℝ)=((Y:ℝ)/(ps.prod:ℝ))*V0 := by ring
+     rw [he]
+-    exact negative_abs_le_signed ps.length _
+-  change ((Y:ℝ)*V0)*polynomial w P z.side z.gap+_+_ ≤ _ at hRaw
+-  change ((Y:ℝ)*V0)*polynomial w P z.side z.gap+_-_ ≤ _
+-  linarith
++    have hd : |sideSign z.side| = 1 := by cases z.side <;> norm_num [sideSign]
++    have hh := neg_abs_le (sideSign z.side * (-1:ℝ)^ps.length *
++      ((modulusCount Y small residue ps.prod:ℝ)-((Y:ℝ)/(ps.prod:ℝ))*V0))
++    simpa only [abs_mul, hd, abs_pow, abs_neg, abs_one, one_pow, one_mul] using hh
++  change sideSign z.side * (((Y:ℝ)*V0)*polynomial w P z.side z.gap)+_+_ ≤ _ at hRaw
++  dsimp only [v, rootVertex] at hErr hRaw ⊢
++  linarith only [hErr,hRaw]
+ 
+ theorem expanded_reference_subset (w : ℝ) (P : Finset ℕ) (z : Node) (V : ℝ) (stop : List ℕ → Prop) (n : ℕ) :
+     expanded w stop n (rootVertex z ∅ P V) ⊆ refinedPrefixes w P z.side z.gap := by
+@@ -301,7 +336,7 @@
+     intro ps hps
+     have hh := hEnvelope B w top hB ((le_max_left _ _).trans hw₀) htop Y hY z hroot hi h199 hz hcut hclosed hpower residue ps (hF hps)
+     have hfloor := (source_reference_transport hw htop z hs hz hg hclosed hcap ps (hF hps)).2
+-    have he : Real.exp (-(1/192:ℝ)*(terminal w z ps).gap) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith)
++    have he : Real.exp (-(1/192:ℝ)*(terminal w z ps).gap) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [ag.h₂])
+     exact hh.trans ((mul_le_mul_of_nonneg_left he hC.le).trans_eq (mul_one C))
+   rw [finite_count_error_weight B Y _ residue _ hY hV F hp]
+   have hsum : (∑ ps∈F,prefixWeight ps*|wordCountError Y (LargePrimeDeletion.cutoffPrimes ⌊w⌋₊) residue
+--- a/Estimates/LiteralSourceList.lean
++++ b/Estimates/LiteralSourceList.lean
+@@ -32,7 +32,7 @@
+   have hSq : 0 ≤ Sq := hq.le.trans hqSq
+   have hR : 0 ≤ R := (Real.rpow_nonneg (by linarith [hH.1] : 0 ≤ z) α).trans hRlo
+   have hxi0 : 0 ≤ xi := heta.le.trans hxi
+-  have hqz : q ≤ z^2 := source_cofactor_le_square hL hp hq.le hpq
++  have hqz : q ≤ z^((21:ℝ)/10) := source_cofactor_upper (by linarith [hH.1] : 0 ≤ z) hp hq.le hpq
+   have hheight := hH.2 Sq R (sourceB z) xi q hSq hR hB.2.1 hB.2.2
+     hxi0 hxi1 hq hqz hinfl hRhi
+   apply hbin.2 R xi Sq (sourceZ z) a hRlo hxi hxi1 hSq
+--- a/Estimates/MovingLocalReference.lean
++++ b/Estimates/MovingLocalReference.lean
+@@ -584,7 +584,7 @@
+   have hwp : wP ≤ w := (le_max_left _ _).trans hw
+   have hwm : wM ≤ w := (le_max_right _ _).trans hw
+   have hBpos : 0 < B := by linarith
+-  obtain ⟨hs,hr,_hgap,_hsize⟩ := source_node_bounds hBpos start hi h199 h23 hcons hcut
++  obtain ⟨hs,hr,_hgap,_hsize⟩ := source_node_bounds hBpos start (valid_near_two h199) h199 h23 hcons hcut
+   have hcap0 : 2 < start.cutoff := by rw [hcut]; linarith
+   have hE := primeError_pos c w 2
+   have hL : 0 ≤ 1+Real.log B := by have h := Real.log_nonneg (show 1 ≤ B by linarith); linarith
+@@ -662,7 +662,7 @@
+   have hB4 : 4 ≤ B := (le_max_right _ _).trans hB
+   have hBpos : 0 < B := by linarith
+   have hw1 : 1 < w := hwB.trans_le hwB'
+-  obtain ⟨hs,hr,_hsize1,_hsize2⟩ := source_node_bounds hBpos start hi h199 h23 hcons hcut
++  obtain ⟨hs,hr,_hsize1,_hsize2⟩ := source_node_bounds hBpos start (valid_near_two h199) h199 h23 hcons hcut
+   have hbnd := hBoundary B w hBB' hwB' hcomp start hi h199 h23 hcons hcut
+   have hres := (signed_residual_le_absolute w start).trans (hResidual w hwR' B hB4 start hi h199 h23 hcons hcut)
+   have hdecomp := actual_reference_decomposition hw1 hs hr hcons (by rw [hcut]; linarith)
+--- a/Estimates/ReferenceIsolatedExclusion.lean
++++ b/Estimates/ReferenceIsolatedExclusion.lean
+@@ -204,7 +204,7 @@
+     ∃ C : ℝ,0 < C ∧ ∀ eps : ℝ,0 < eps → ∃ B₀ w₀ : ℝ,0 < B₀ ∧ 1 < w₀ ∧
+     ∀ B w : ℝ,B₀ ≤ B → w₀ ≤ w → ∀ ell : ℝ,∀ start : Node,∀ _hs : Valid start.side start.ratio,
+       1 ≤ ell → ell ≤ B → Real.log B ≤ D*Real.log w →
+-      start.side=.even → 199/100 ≤ start.ratio → start.ratio ≤ 23/10 → Consistent start → start.cutoff=B →
++      Valid start.side start.ratio → 199/100 ≤ start.ratio → start.ratio ≤ 23/10 → Consistent start → start.cutoff=B →
+       ∀ delta : ℝ,0 ≤ delta → delta ≤ 1 → ∀ E : Set (List ℕ),
+       (∀ ps ∈ uncappedPrefixes w ell start,ps ∈ E →
+         (terminal w start ps).gap ≤ R ∧ hasNearThresholdPrefix w delta start ps) →
+@@ -281,7 +281,7 @@
+ theorem uniform_reference_clearance_failure_mass (R : ℝ) (hR : 3 ≤ R) (D : ℝ) (hD : 0 < D) :
+     ∃ C : ℝ,0 < C ∧ ∀ eps : ℝ,0 < eps → ∃ B₀ w₀ : ℝ,3 ≤ B₀ ∧ 1 < w₀ ∧
+     ∀ B w top : ℝ,B₀ ≤ B → w₀ ≤ w → w < top → Real.log B ≤ D*Real.log w →
+-      ∀ z : Node,z.side=.even → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
++      ∀ z : Node,Valid z.side z.ratio → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
+       Consistent z → z.cutoff=B → z.closed=true → w^B=top →
+       ∀ Delta : ℝ,0 ≤ Delta → 10*Delta ≤ 1 → ∀ F : Finset (List ℕ),
+       F ⊆ refinedPrefixes w (sourcePrimeSet w top) z.side z.gap →
+@@ -295,7 +295,7 @@
+   intro B w top hB hw htop hcomp z hi h199 h23 hz hcut hclosed hcap Delta hDel hsmall F hF hBad
+   have hB3 : 3 ≤ B := (le_max_right _ _).trans hB
+   have hw1 : 1 < w := hw₀.trans_le hw
+-  have hs : Valid z.side z.ratio := by rw [hi]; change 198/100 ≤ z.ratio; linarith
++  have hs : Valid z.side z.ratio := hi
+   have hg := source_strong_state hB3 z hi h199 hz hcut
+   have hcap' : w^z.cutoff=top := by rwa [hcut]
+   have hsub : F ⊆ uncappedPrefixes w 1 z :=
+@@ -335,7 +335,7 @@
+     ∃ B₀ w₀ : ℝ,3 ≤ B₀ ∧ 1 < w₀ ∧
+     ∀ B w top : ℝ,B₀ ≤ B → w₀ ≤ w → ∀ hw : 1 < w,∀ htop : w < top,
+       ∀ xi : ℝ,∀ hxi : 0 < xi,xi ≤ 1 → Real.log B ≤ D*Real.log w →
+-      ∀ z : Node,z.side=.even → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
++      ∀ z : Node,Valid z.side z.ratio → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
+       Consistent z → z.cutoff=B → z.closed=true → w^B=top →
+       ∀ F : Finset (List ℕ),F ⊆ refinedPrefixes w (sourcePrimeSet w top) z.side z.gap →
+       (∀ ps ∈ F,(terminal w z ps).gap ≤ R ∧ (searchRepeatedWord hw htop hxi ps ∨
+@@ -345,7 +345,7 @@
+   refine ⟨max BC 3,WC,le_max_right _ _,hWC,?_⟩
+   intro B w top hB hw₀ hw htop xi hxi hxi1 hcomp z hi h199 h23 hz hcut hclosed hcap F hF hBad
+   have hB3 : 3 ≤ B := (le_max_right _ _).trans hB
+-  have hs : Valid z.side z.ratio := by rw [hi]; change 198/100 ≤ z.ratio; linarith
++  have hs : Valid z.side z.ratio := hi
+   have hg := source_strong_state hB3 z hi h199 hz hcut
+   have hcap' : w^z.cutoff=top := by rwa [hcut]
+   have hsub : F ⊆ uncappedPrefixes w 1 z :=
+@@ -378,7 +378,7 @@
+       ∃ B₀ w₀ : ℝ,3 ≤ B₀ ∧ 1 < w₀ ∧
+       ∀ B w top : ℝ,B₀ ≤ B → w₀ ≤ w → ∀ hw : 1 < w,∀ htop : w < top,
+       ∀ xi : ℝ,∀ hxi : 0 < xi,xi ≤ 1 → 20*Clen*xi ≤ 1 → Real.log B ≤ D*Real.log w →
+-      ∀ z : Node,z.side=.even → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
++      ∀ z : Node,Valid z.side z.ratio → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
+       PrimeBinMembership.Consistent z → z.cutoff=B → z.closed=true → w^B=top →
+       ∀ F : Finset (List ℕ),F ⊆ refinedPrefixes w (sourcePrimeSet w top) z.side z.gap →
+       (∀ ps ∈ F,(terminal w z ps).gap ≤ R) →
+@@ -440,7 +440,7 @@
+     ∃ alpha B₀ w₀ : ℝ,0 < alpha ∧ alpha ≤ theta ∧ 3 ≤ B₀ ∧ 1 < w₀ ∧
+     ∀ B w top : ℝ,B₀ ≤ B → w₀ ≤ w → ∀ hw : 1 < w,∀ htop : w < top,
+       ∀ xi : ℝ,∀ hxi : 0 < xi,xi ≤ 1 → Real.log B ≤ D*Real.log w →
+-      ∀ z : Node,z.side=.even → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
++      ∀ z : Node,Valid z.side z.ratio → 199/100 ≤ z.ratio → z.ratio ≤ 23/10 →
+       Consistent z → z.cutoff=B → z.closed=true → w^B=top →
+       ∀ F : Finset (List ℕ),F ⊆ refinedPrefixes w (sourcePrimeSet w top) z.side z.gap →
+       (∀ ps ∈ F,(terminal w z ps).gap ≤ R ∧ noIsolatedWord hw htop hxi B alpha (4*theta) ps) →
+@@ -449,7 +449,7 @@
+   refine ⟨alpha,max BC 3,WC,ha,hath,le_max_right _ _,hWC,?_⟩
+   intro B w top hB hw₀ hw htop xi hxi hxi1 hcomp z hi h199 h23 hz hcut hclosed hcap F hF hBad
+   have hB3 : 3 ≤ B := (le_max_right _ _).trans hB
+-  have hs : Valid z.side z.ratio := by rw [hi]; change 198/100 ≤ z.ratio; linarith
++  have hs : Valid z.side z.ratio := hi
+   have hg := source_strong_state hB3 z hi h199 hz hcut
+   have hcap' : w^z.cutoff=top := by rwa [hcut]
+   have hsub : F ⊆ uncappedPrefixes w 1 z :=
+--- a/Estimates/ReferenceSourceDecomposition.lean
++++ b/Estimates/ReferenceSourceDecomposition.lean
+@@ -70,7 +70,7 @@
+     (hc : Consistent start) (hcut : start.cutoff=B) {ps : List ℕ}
+     (hp : uncappedAllowed w ell start ps) :
+     BoundaryDomain (terminal w start ps).side (terminal w start ps).gap := by
+-  obtain ⟨hs,_hr,hBgap,_hsize⟩ := source_node_bounds (by linarith : 0 < B) start hi h199 h23 hc hcut
++  obtain ⟨hs,_hr,hBgap,_hsize⟩ := source_node_bounds (by linarith : 0 < B) start (valid_near_two h199) h199 h23 hc hcut
+   have hgap := node_gap_eq hs hc hcut
+   cases ps with
+   | nil => simpa only [terminal_nil,hi,BoundaryDomain] using hB.trans hBgap
+@@ -92,6 +92,19 @@
+       nlinarith
+     simpa only [terminal_cons] using boundary_domain_preserved (z := step w start p) hell hdom (by rw [hside]; intro h; cases h) htail
+ 
++theorem root_boundary_domain {B w ell : ℝ} (hB : 4 ≤ B) (hell : 2 ≤ ell)
++    (start : Node) (hi : Valid start.side start.ratio) (h199 : 199/100 ≤ start.ratio)
++    (h23 : start.ratio ≤ 23/10) (hc : Consistent start) (hcut : start.cutoff=B) {ps : List ℕ}
++    (hp : uncappedAllowed w ell start ps) :
++    BoundaryDomain (terminal w start ps).side (terminal w start ps).gap := by
++  cases he : start.side with
++  | even => exact source_boundary_domain hB hell start he h199 h23 hc hcut hp
++  | odd =>
++    have hg := (source_node_bounds (by linarith : 0 < B) start hi h199 h23 hc hcut).2.2.1
++    apply boundary_domain_preserved hell _ _ hp
++    · rw [he]; change 2 ≤ start.gap; linarith
++    · rw [he]; intro h; cases h
++
+ theorem boundary_gap_ge_two {i : Side} {r : ℝ} (h : BoundaryDomain i r) : 2 ≤ r := by
+   cases i <;> simp only [BoundaryDomain] at h <;> linarith
+ 
+@@ -128,7 +141,7 @@
+   have hB4 : 4 ≤ B := (le_max_right _ _).trans hB
+   have hwP' : wP ≤ w := (le_max_left _ _).trans hw
+   have hwA' : wA ≤ w := (le_max_right _ _).trans hw
+-  apply hOccupation B w hBP' hwP' hcomp start hi h199 h23 hcons hcut A hA.le
++  apply hOccupation B w hBP' hwP' hcomp start (SourceNodeCoordinates.valid_near_two h199) h199 h23 hcons hcut A hA.le
+     (fun ps => (-1:ℝ)^ps.length*anomaly w (terminal w start ps).side (terminal w start ps).gap)
+   intro ps hp
+   have hpA : uncappedAllowed w ell start ps := (Finset.mem_filter.mp hp).2
+--- a/Estimates/ScaledOriginalTail.lean
++++ b/Estimates/ScaledOriginalTail.lean
+@@ -19,14 +19,60 @@
+ open SuccessfulTailTransport ExponentialMesh HorizonMeshSmallness UniformBudgetRate LowStateHorizon
+ open RegeneratingInverseBands CostPrefixTransport
+ 
+-theorem even_source_cost_state {start : Node} (hs : Valid start.side start.ratio)
+-    (hi : Valid start.side start.ratio) :
+-    ∃ s : EvenState,s.1 = start.ratio ∧ FlaggedSourceStart.sourceCostState hs = (.inl s,0) := by
+-  cases start with
+-  | mk i s r cap closed =>
+-    change i = .even at hi
+-    subst i
+-    exact ⟨⟨s,hs⟩,rfl,rfl⟩
++open InvariantInverseWeights EvenInverseBands WeightedGapTail
++open OccupationDecomposition FullOccupationCovariance PairedCostGrouping RegenerationTails
++
++theorem odd_inverse_phi_band : ∃ C : ℝ≥0∞, C < ∞ ∧ ∀ s : OddState,
++    s.1 ≤ 23/10 → ∀ v R ell : ℝ, 0 < R → 1 ≤ ell →
++      (∫⁻ z, inverseArrivalBand v R ell z ∂inclusiveOccupation (.inr s, 0)) ≤
++        C * ENNReal.ofReal (R+1) := by
++  obtain ⟨B,hB,hf⟩ := regeneration_inverse_arrival_band
++  let D := (ENNReal.ofReal BuchstabBridge.sieveA)⁻¹
++  have hD : D < ∞ := lt_top_iff_ne_top.mpr
++    (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_pos.mpr BuchstabBridge.sieveA_pos).ne')
++  refine ⟨D + B, ENNReal.add_lt_top.mpr ⟨hD, hB⟩, ?_⟩
++  intro s hs v R ell hR hell
++  have hw : stateWeight (.inr s) = BuchstabBridge.sieveA :=
++    DerivativeWeights.phiOdd_initial (by linarith : s.1 ≤ 3)
++  have hb := fullOccupation_regeneration s (by linarith) 0
++  rw [inclusiveOccupation, _root_.add_apply, lintegral_add_measure, Kernel.id_apply,
++    lintegral_dirac' (.inr s, 0) (inverseArrivalBand_measurable v R ell)]
++  have hz := inverseArrivalBand_le_weight v R ell (.inr s,0)
++  change _ ≤ (ENNReal.ofReal (stateWeight (.inr s)))⁻¹ at hz
++  rw [hw] at hz
++  calc
++    _ ≤ D + B * ENNReal.ofReal R := add_le_add hz (by
++      change (∫⁻ z, inverseArrivalBand v R ell z ∂fullOccupation (embedOdd (s,0))) ≤ _
++      rw [hb]
++      exact hf v R ell hR hell)
++    _ ≤ (D + B * ENNReal.ofReal R) + (D * ENNReal.ofReal R + B) := le_add_of_nonneg_right zero_le
++    _ = (D + B) * ENNReal.ofReal (R + 1) := by
++      rw [ENNReal.ofReal_add hR.le (by norm_num : (0:ℝ) ≤ 1), ENNReal.ofReal_one]
++      ring
++
++theorem both_exponential_reward_tail {c : ℝ} (hc : 0 < c) :
++    ∃ b : ℕ → ℝ≥0∞, Tendsto b atTop (𝓝 0) ∧ ∀ N : ℕ, ∀ s : State,
++      (199/100:ℝ) ≤ stateRatio s → stateRatio s ≤ 23/10 → ∀ v ell : ℝ, 1 ≤ ell →
++      (∫⁻ z, WeightedGapTail.tailReward c v ell N z ∂inclusiveOccupation (s, 0)) ≤ b N := by
++  obtain ⟨C,hC,hb⟩ := source_inverse_phi_band
++  obtain ⟨D,hD,ho⟩ := odd_inverse_phi_band
++  refine ⟨tailBudget (C+D) c, tailBudget_tendsto_zero
++    (ENNReal.add_lt_top.mpr ⟨hC,hD⟩).ne hc, ?_⟩
++  intro N s hsL hsU v ell hell
++  apply weighted_tail_of_inverse_bands _ v ell _ hc N
++  intro R hR
++  cases s with
++  | inl s =>
++      exact (hb s hsL hsU v R ell hR hell).trans
++        (mul_le_mul (le_add_of_nonneg_right zero_le) le_rfl zero_le zero_le)
++  | inr s =>
++      exact (ho s hsU v R ell hR hell).trans
++        (mul_le_mul (le_add_of_nonneg_left zero_le) le_rfl zero_le zero_le)
++
++theorem root_cost_state {start : Node} (hs : Valid start.side start.ratio) :
++    ∃ s : State, stateRatio s = start.ratio ∧ stateSide s = start.side ∧
++      FlaggedSourceStart.sourceCostState hs = (s,0) :=
++  ⟨_, FlaggedSourceStart.typedState_ratio _ _ hs, FlaggedSourceStart.typedState_side _ _ hs, rfl⟩
+ 
+ theorem source_successful_tail (κ d c : ℝ) (hκ : 0 < κ) (hd : 0 < d) (hc : 0 < c) :
+     ∃ b : ℕ → ℝ≥0∞,Tendsto b atTop (𝓝 0) ∧ ∃ w₀ : ℝ,1 < w₀ ∧
+@@ -38,7 +84,7 @@
+         ∀ M : ℕ,(∑ n ∈ range N,∫⁻ q,cleanReward c (3*((M:ℝ)+1)) q
+           ∂CouplingData.sourceLaw w ell S start hs (mesh κ w) (n+1)) ≤ b M := by
+   obtain ⟨L,hL,htransport⟩ := actual_clean_tail_transport
+-  obtain ⟨b,hb,hband⟩ := EvenInverseBands.source_exponential_reward_tail (show 0 < c/3 by linarith)
++  obtain ⟨b,hb,hband⟩ := both_exponential_reward_tail (show 0 < c/3 by linarith)
+   refine ⟨fun M => ENNReal.ofReal 27*b M,?_,?_⟩
+   · simpa only [mul_zero] using ENNReal.Tendsto.const_mul (a:=ENNReal.ofReal 27) hb (Or.inr ENNReal.ofReal_ne_top)
+   let A := 5*d^3
+@@ -61,7 +107,7 @@
+   have hnum := hwe.1 S hS0 hscale.1 N hscale.2
+   have hsum := htransport w ell S start hnorm hell hS0 hscale.1 hr hs hsS hS3
+     (mesh κ w) (mesh_pos κ w) N hnum.2.1 hnum.2.2.1 M c hc
+-  obtain ⟨s,hsv,hcost⟩ := even_source_cost_state hs hi
++  obtain ⟨s,hsv,_,hcost⟩ := root_cost_state hs
+   have htail := hband M s (by simpa only [hsv] using h199) (by simpa only [hsv] using h23)
+     (Real.log start.gap) ell hell
+   rw [hcost] at hsum
+@@ -251,8 +297,7 @@
+   have hφg := weight_pos (terminal_valid hs h.admissible)
+   have hφ0 : 0 < weight .even (199/100) := weight_pos (by norm_num [Valid])
+   have hinit : weight start.side start.ratio ≤ weight .even (199/100) := by
+-    rw [hi]
+-    exact TwoStepDensityBounds.weight_antitone (by norm_num [Valid]) (hi ▸ hs) h199
++    exact PrimeCompactWeights.source_weight_le hs h199
+   have hrat : B/start.gap ≤ 1 := (div_le_one hr).mpr hsize
+   have hrat0 : 0 ≤ B/start.gap := div_nonneg hB hr.le
+   have hrat2 : (B/start.gap)^2 ≤ 1 := by nlinarith
+--- a/Estimates/SourceCenteredGap.lean
++++ b/Estimates/SourceCenteredGap.lean
+@@ -22,40 +22,11 @@
+   Real.log (ErdosInverseBoxHeight.sourceY z : ℝ)/Real.log (ErdosInverseBoxHeight.sourceW z)-a+ag.u
+ 
+ noncomputable def sourceRootNode (a z : ℝ) : Node where
+-  side := .even
++  side := sc.i
+   gap := sourceRootGap a z
+   ratio := sourceRootGap a z/ErdosInverseBoxHeight.sourceB z
+   cutoff := ErdosInverseBoxHeight.sourceB z
+   closed := true
+-
+-theorem sourceRoot_eq_paper (a : ℝ) {z : ℝ} (hz : 1 < z) (hW : 1 < sourceW (Real.log z)) :
+-    sourceRootNode a z=paperStart a floorRemainder true (Real.log z) := by
+-  have hg := paperGap_floor_eq a (L := Real.log z) hW
+-  rw [Real.exp_log (by linarith : 0 < z)] at hg
+-  change paperGap a floorRemainder (Real.log z)=sourceRootGap a z at hg
+-  unfold sourceRootNode paperStart
+-  rw [hg]
+-  rfl
+-
+-theorem floored_source_prefactor_tendsto (a : ℝ) :
+-    Tendsto (fun z => (ErdosInverseBoxHeight.sourceB z)^2*
+-      phiEven (sourceRootNode a z).ratio/(sourceRootNode a z).gap^2) atTop
+-      (𝓝 (Real.exp Real.eulerMascheroniConstant)) := by
+-  have ht := (paper_prefactor_tendsto a floorRemainder_tendsto).comp Real.tendsto_log_atTop
+-  apply ht.congr'
+-  filter_upwards [Real.tendsto_log_atTop.eventually source_scale_eventually,eventually_gt_atTop (1:ℝ)] with z hs hz
+-  rw [sourceRoot_eq_paper a hz hs.1]
+-  rfl
+-
+-theorem floored_source_correction_tendsto (a : ℝ) :
+-    Tendsto (fun z => (ErdosInverseBoxHeight.sourceB z)^2*
+-      continuousBoundaryCorrection (ErdosInverseBoxHeight.sourceW z) 2 (sourceRootNode a z)) atTop
+-      (𝓝 (Real.exp Real.eulerMascheroniConstant*(2*signedCoefficientI/costMass))) := by
+-  have ht := paper_z_continuous_correction_tendsto a true floorRemainder_tendsto
+-  apply ht.congr'
+-  filter_upwards [Real.tendsto_log_atTop.eventually source_scale_eventually,eventually_gt_atTop (1:ℝ)] with z hs hz
+-  rw [sourceRoot_eq_paper a hz hs.1]
+-  rfl
+ 
+ end ErdosCorrectionLimit
+ 
+@@ -88,47 +59,42 @@
+   have hh := log_sourceW_div_log_tendsto.inv₀ (by norm_num : (1:ℝ)≠0)
+   simpa only [inv_one,inv_div] using! hh
+ 
+-theorem centered_paper_gap_tendsto (a : ℝ) :
+-    Tendsto (fun L => paperGap a floorRemainder L-2*sourceB L) atTop (𝓝 (ag.u-a-sc.C)) := by
+-  have hc : Tendsto (fun _ : ℝ => -a+ag.u) atTop (𝓝 (-a+ag.u)) := tendsto_const_nhds
+-  have hh := (hc.sub (log_div_log_sourceW_tendsto.const_mul sc.C)).add floorRemainder_tendsto
+-  convert! hh using 1
+-  · funext L
+-    unfold paperGap
+-    ring
+-  · ring_nf
+-
+ theorem rootW_tendsto : Tendsto ErdosInverseBoxHeight.sourceW atTop atTop := by
+   exact sourceW_tendsto.comp Real.tendsto_log_atTop
+ 
+ theorem rootB_tendsto : Tendsto ErdosInverseBoxHeight.sourceB atTop atTop := by
+   exact sourceB_tendsto.comp Real.tendsto_log_atTop
+ 
++theorem actual_root_ratio_tendsto (a : ℝ) :
++    Tendsto (fun z => (sourceRootNode a z).ratio) atTop (𝓝 2) := by
++  have he : Tendsto (fun _ : ℝ => ag.u - a) atTop (𝓝 (ag.u - a)) := tendsto_const_nhds
++  have ht := sc.growth.add (he.div_atTop rootB_tendsto)
++  rw [add_zero] at ht
++  apply ht.congr'
++  filter_upwards [rootW_tendsto.eventually_gt_atTop 1, eventually_gt_atTop (1:ℝ)] with z hw hz
++  have hL := Real.log_pos hz
++  have hwL := Real.log_pos hw
++  unfold sourceRootNode sourceRootGap ErdosInverseBoxHeight.sourceY ErdosInverseBoxHeight.sourceB
++  dsimp only
++  field_simp
++  ring
++
+ theorem actual_root_eventually (a : ℝ) : ∀ᶠ z : ℝ in atTop,
+     0 < ErdosInverseBoxHeight.sourceB z ∧ 1 < ErdosInverseBoxHeight.sourceW z ∧
+     Real.log (ErdosInverseBoxHeight.sourceB z) ≤ 2*Real.log (ErdosInverseBoxHeight.sourceW z) ∧
+     199/100 ≤ (sourceRootNode a z).ratio ∧ (sourceRootNode a z).ratio ≤ 23/10 ∧
+     0 < (sourceRootNode a z).gap ∧ Consistent (sourceRootNode a z) := by
+-  filter_upwards [Real.tendsto_log_atTop.eventually (paper_start_eventually a true floorRemainder_tendsto),
+-    Real.tendsto_log_atTop.eventually source_scale_eventually,eventually_gt_atTop (1:ℝ)] with z hp hs hz
+-  simp only [sourceRoot_eq_paper a hz hs.1]
+-  exact hp
+-
+-theorem actual_root_ratio_tendsto (a : ℝ) :
+-    Tendsto (fun z => (sourceRootNode a z).ratio) atTop (𝓝 2) := by
+-  have hh := (paper_ratio_tendsto a floorRemainder_tendsto).comp Real.tendsto_log_atTop
+-  apply hh.congr'
+-  filter_upwards [Real.tendsto_log_atTop.eventually source_scale_eventually,eventually_gt_atTop (1:ℝ)] with z hs hz
+-  rw [sourceRoot_eq_paper a hz hs.1]
+-  rfl
+-
+-theorem actual_root_centered_gap_tendsto (a : ℝ) :
+-    Tendsto (fun z => (sourceRootNode a z).gap-2*ErdosInverseBoxHeight.sourceB z) atTop (𝓝 (ag.u-a-sc.C)) := by
+-  have hh := (centered_paper_gap_tendsto a).comp Real.tendsto_log_atTop
+-  apply hh.congr'
+-  filter_upwards [Real.tendsto_log_atTop.eventually source_scale_eventually,eventually_gt_atTop (1:ℝ)] with z hs hz
+-  rw [sourceRoot_eq_paper a hz hs.1]
+-  rfl
++  filter_upwards [Real.tendsto_log_atTop.eventually source_scale_eventually,
++    (tendsto_order.mp (actual_root_ratio_tendsto a)).1 (199/100) (by norm_num),
++    (tendsto_order.mp (actual_root_ratio_tendsto a)).2 (23/10) (by norm_num),
++    rootB_tendsto.eventually_gt_atTop 0] with z h hl hu hB
++  have hr : 0 < (sourceRootNode a z).ratio := by linarith
++  have he : (sourceRootNode a z).gap = ErdosInverseBoxHeight.sourceB z * (sourceRootNode a z).ratio := by
++    change _ = _ * (_ / _)
++    rw [mul_div_cancel₀ _ hB.ne']
++    rfl
++  refine ⟨hB,h.1,h.2.2.2.2,hl.le,hu.le,he.trans_gt (mul_pos hB hr),?_⟩
++  exact (eq_div_iff hr.ne').mpr he.symm
+ 
+ end ErdosSourceReferenceMargin
+ 
+--- a/Estimates/SourceLowRemoval.lean
++++ b/Estimates/SourceLowRemoval.lean
+@@ -18,42 +18,39 @@
+ open RegeneratingInverseBands InvariantInverseWeights ArrivalKernelGeometry
+ open ContinuousCompactHighError OriginalHarmonicOccupation AdmittedHarmonicPaths LowStateHorizon
+ 
+-noncomputable def scaleConstant : ℝ := (23/10:ℝ)^2/phiEven (23/10)
++noncomputable def scaleConstant : ℝ := (23/10:ℝ)^2*SourceParentBin.initialConstant
+ 
+-theorem scaleConstant_pos : 0 < scaleConstant := by
+-  unfold scaleConstant
+-  exact div_pos (by norm_num) (phiEven_pos (by norm_num))
++theorem scaleConstant_pos : 0 < scaleConstant :=
++  mul_pos (by norm_num) SourceParentBin.initialConstant_pos
+ 
+-theorem source_scale_upper {v B : ℝ} (hB : 0 < B) (s : EvenState) (hs : s.1 ≤ 23/10)
+-    (hcut : currentExponent v (.inl s,0) = B) :
+-    (Real.exp v)^2/stateWeight (.inl s) ≤ scaleConstant*B^2 ∧ gapValue v (.inl s,0) ≤ (23/10:ℝ)*B := by
+-  have hs0 : 0 < s.1 := by linarith [s.2]
+-  have he : Real.exp v = B*s.1 := by
+-    change Real.exp (v-0)/s.1 = B at hcut
++theorem source_scale_upper {v B : ℝ} (hB : 0 < B) (s : State) (hs : stateRatio s ≤ 23/10)
++    (hcut : currentExponent v (s,0) = B) :
++    (Real.exp v)^2/stateWeight s ≤ scaleConstant*B^2 ∧ gapValue v (s,0) ≤ (23/10:ℝ)*B := by
++  have hs0 := valid_pos (stateRatio_valid s)
++  have he : Real.exp v = B*stateRatio s := by
++    change Real.exp (v-0)/stateRatio s = B at hcut
+     rw [sub_zero] at hcut
+     exact (div_eq_iff hs0.ne').mp hcut
+   have hupper : Real.exp v ≤ (23/10:ℝ)*B := by rw [he]; nlinarith
+   have hsq : (Real.exp v)^2 ≤ (23/10:ℝ)^2*B^2 := by nlinarith [Real.exp_pos v]
+-  have hφ : 0 < phiEven s.1 := phiEven_pos (by linarith [s.2])
+-  have hφend : 0 < phiEven (23/10) := phiEven_pos (by norm_num)
+-  have hmono : phiEven (23/10) ≤ phiEven s.1 :=
+-    TwoStepDensityBounds.weight_antitone (i:=.even) s.2 (by norm_num [Valid]) hs
+-  have hinv := one_div_le_one_div_of_le hφend hmono
++  have hinv := SourceParentBin.ratio_inverse_le (stateRatio_valid s) hs
++  rw [← SuccessfulRewardComparison.stateWeight_eq] at hinv
++  have hφ := stateWeight_pos s
+   refine ⟨?_,?_⟩
+-  · change (Real.exp v)^2/phiEven s.1 ≤ _
+-    calc
+-      _ = (Real.exp v)^2*(1/phiEven s.1) := by ring
+-      _ ≤ ((23/10:ℝ)^2*B^2)*(1/phiEven (23/10)) := mul_le_mul hsq hinv (by positivity) (by positivity)
++  · calc
++      _ = (Real.exp v)^2*(1/stateWeight s) := by ring
++      _ ≤ ((23/10:ℝ)^2*B^2)*SourceParentBin.initialConstant :=
++        mul_le_mul hsq hinv (by positivity) (by positivity)
+       _ = _ := by unfold scaleConstant; ring
+   · simpa only [gapValue,sub_zero] using hupper
+ 
+ theorem source_low_removal {H : Side → ℝ×ℝ → ℝ}
+     (hH : ∀ i,Continuous (H i)) (hcompact : ∀ i,HasCompactSupport (H i))
+     {K : ℝ} (hsupport : ∀ i : Side,∀ r s : ℝ,K < r → H i (r,s)=0) :
+-    ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ B : ℝ in atTop,∀ v ell : ℝ,∀ s : EvenState,
+-      (199/100:ℝ) ≤ s.1 → s.1 ≤ 23/10 → 1 ≤ ell → ell ≤ B → currentExponent v (.inl s,0)=B →
+-      |(∫ z,inverseReward v H z ∂occupation (admittedTilted v ell) (.inl s,0))-
+-        (∫ z,inverseReward v H z ∂occupation (lowKernel costKernel v ell ((Real.log B)^2)) (.inl s,0))| ≤ C/B := by
++    ∃ C : ℝ,0 ≤ C ∧ ∀ᶠ B : ℝ in atTop,∀ v ell : ℝ,∀ s : State,
++      (199/100:ℝ) ≤ stateRatio s → stateRatio s ≤ 23/10 → 1 ≤ ell → ell ≤ B → currentExponent v (s,0)=B →
++      |(∫ z,inverseReward v H z ∂occupation (admittedTilted v ell) (s,0))-
++        (∫ z,inverseReward v H z ∂occupation (lowKernel costKernel v ell ((Real.log B)^2)) (s,0))| ≤ C/B := by
+   obtain ⟨A,hA,herror⟩ := compact_high_error_bound hH hcompact hsupport
+   refine ⟨scaleConstant*A,mul_nonneg scaleConstant_pos.le hA,?_⟩
+   filter_upwards [AdmittedHighRemoval.low_gap_high_removal K 3,
+@@ -62,11 +59,11 @@
+   have hB : 0 < B := (Real.exp_pos 2).trans_le hBexp
+   have hlogB : 2 ≤ Real.log B := by simpa only [Real.log_exp] using Real.log_le_log (Real.exp_pos 2) hBexp
+   have hS : 0 < (Real.log B)^2 := by nlinarith
+-  have hsS : stateRatio (.inl s) ≤ (Real.log B)^2 := by change s.1 ≤ _; nlinarith
++  have hsS : stateRatio s ≤ (Real.log B)^2 := by change stateRatio s ≤ _; nlinarith
+   have hscale := source_scale_upper hB s hsU hcut
+-  have herr := herror v ell ((Real.log B)^2) B hell hS hB (.inl s) hsS hscale.2
+-  have hhigh := hrem v ell (.inl s,0) hell hellB hcut
+-  have hsourceScale : ENNReal.ofReal ((Real.exp v)^2/stateWeight (.inl s)) ≤
++  have herr := herror v ell ((Real.log B)^2) B hell hS hB s hsS hscale.2
++  have hhigh := hrem v ell (s,0) hell hellB hcut
++  have hsourceScale : ENNReal.ofReal ((Real.exp v)^2/stateWeight s) ≤
+       ENNReal.ofReal (scaleConstant*B^2) := ENNReal.ofReal_le_ofReal hscale.1
+   have hscaled := mul_le_mul hsourceScale (le_refl (ENNReal.ofReal A)) zero_le zero_le
+   have hbound := herr.trans (mul_le_mul hscaled hhigh zero_le zero_le)
+--- a/Estimates/SourceParentBenchmark.lean
++++ b/Estimates/SourceParentBenchmark.lean
+@@ -51,34 +51,6 @@
+       (𝓝 (Real.exp Real.eulerMascheroniConstant)) := by
+   simpa only [startingSlope_two] using! startingSlope_continuousAt.tendsto.comp (actual_root_ratio_tendsto a)
+ 
+-theorem root_parentBenchmark_tendsto (a : ℝ) :
+-    Tendsto (fun z => ErdosInverseBoxHeight.sourceB z*parentBenchmark .even (sourceRootNode a z).ratio) atTop
+-      (𝓝 ((ag.u-a-sc.C)*Real.exp Real.eulerMascheroniConstant)) := by
+-  have hh := (root_startingSlope_tendsto a).mul (actual_root_centered_gap_tendsto a)
+-  rw [show Real.exp Real.eulerMascheroniConstant*(ag.u-a-sc.C)=(ag.u-a-sc.C)*Real.exp Real.eulerMascheroniConstant by ring] at hh
+-  apply hh.congr'
+-  filter_upwards [actual_root_eventually a] with z hs
+-  have hr4 : (sourceRootNode a z).ratio ≤ 4 := by linarith [hs.2.2.2.2.1]
+-  rw [parent_even_eq_starting hr4,starting_extension_factor]
+-  have hratio : (sourceRootNode a z).ratio=(sourceRootNode a z).gap/ErdosInverseBoxHeight.sourceB z := rfl
+-  rw [hratio]
+-  have hB0 : ErdosInverseBoxHeight.sourceB z ≠ 0 := hs.1.ne'
+-  field_simp
+-
+-theorem root_nodeBenchmark_tendsto (a : ℝ) :
+-    Tendsto (fun z => (ErdosInverseBoxHeight.sourceB z)^2*
+-      nodeBenchmark (ErdosInverseBoxHeight.sourceW z) (sourceRootNode a z)) atTop
+-      (𝓝 ((ag.u-a-sc.C)*Real.exp Real.eulerMascheroniConstant)) := by
+-  have hh := (root_referenceProduct_tendsto true).mul (root_parentBenchmark_tendsto a)
+-  simp only [one_mul] at hh
+-  apply hh.congr'
+-  filter_upwards with z
+-  change ErdosInverseBoxHeight.sourceB z*referenceProduct (ErdosInverseBoxHeight.sourceW z)
+-      (ErdosInverseBoxHeight.sourceB z) true*(ErdosInverseBoxHeight.sourceB z*parentBenchmark .even (sourceRootNode a z).ratio)=
+-    (ErdosInverseBoxHeight.sourceB z)^2*(referenceProduct (ErdosInverseBoxHeight.sourceW z)
+-      (ErdosInverseBoxHeight.sourceB z) true*parentBenchmark .even (sourceRootNode a z).ratio)
+-  ring
+-
+ end ErdosSourceReferenceMargin
+ 
+ end
+--- a/Estimates/SourceReferenceRemainders.lean
++++ b/Estimates/SourceReferenceRemainders.lean
+@@ -591,35 +591,6 @@
+ open NumberTheoryLean.ReferenceSourceDecomposition NumberTheoryLean.ReferenceLocalResidual
+ open NumberTheoryLean.UniformBoundaryCorrection NumberTheoryLean.GlobalReferenceApproximation
+ 
+-theorem root_source_remainder_tendsto (a : ℝ) :
+-    Tendsto (fun z => (ErdosInverseBoxHeight.sourceB z)^2*
+-      (sourceReference (ErdosInverseBoxHeight.sourceW z) (sourceRootNode a z)-
+-        nodeBenchmark (ErdosInverseBoxHeight.sourceW z) (sourceRootNode a z)-
+-        boundaryCorrection (ErdosInverseBoxHeight.sourceW z) 2 (sourceRootNode a z))) atTop (𝓝 0) := by
+-  apply Metric.tendsto_nhds.mpr
+-  intro eps heps
+-  obtain ⟨B₀,w₀,_hB₀,_hw₀,h⟩ := global_reference_remainder 2 (eps/2) (by norm_num) (by linarith)
+-  filter_upwards [actual_root_eventually a,rootB_tendsto.eventually (eventually_ge_atTop B₀),
+-    rootW_tendsto.eventually (eventually_ge_atTop w₀)] with z hs hB hw
+-  have hh := h (ErdosInverseBoxHeight.sourceB z) (ErdosInverseBoxHeight.sourceW z) hB hw hs.2.2.1
+-    (sourceRootNode a z) rfl hs.2.2.2.1 hs.2.2.2.2.1 hs.2.2.2.2.2.2 rfl
+-  rw [Real.dist_eq,sub_zero,abs_mul,abs_of_nonneg (sq_nonneg _)]
+-  exact hh.trans_lt (by linarith)
+-
+-theorem root_anomaly_replacement_tendsto (a : ℝ) :
+-    Tendsto (fun z => (ErdosInverseBoxHeight.sourceB z)^2*
+-      (boundaryCorrection (ErdosInverseBoxHeight.sourceW z) 2 (sourceRootNode a z)-
+-        continuousBoundaryCorrection (ErdosInverseBoxHeight.sourceW z) 2 (sourceRootNode a z))) atTop (𝓝 0) := by
+-  apply Metric.tendsto_nhds.mpr
+-  intro eps heps
+-  obtain ⟨B₀,w₀,_hB₀,_hw₀,h⟩ := actual_anomaly_replacement 2 2 (eps/2) le_rfl (by norm_num) (by linarith)
+-  filter_upwards [actual_root_eventually a,rootB_tendsto.eventually (eventually_ge_atTop B₀),
+-    rootW_tendsto.eventually (eventually_ge_atTop w₀)] with z hs hB hw
+-  have hh := h (ErdosInverseBoxHeight.sourceB z) (ErdosInverseBoxHeight.sourceW z) hB hw hs.2.2.1
+-    (sourceRootNode a z) rfl hs.2.2.2.1 hs.2.2.2.2.1 hs.2.2.2.2.2.2 rfl
+-  rw [Real.dist_eq,sub_zero,abs_mul,abs_of_nonneg (sq_nonneg _)]
+-  exact hh.trans_lt (by linarith)
+-
+ end ErdosSourceReferenceMargin
+ 
+ 
+--- a/Estimates/SourceRootErrorLower.lean
++++ b/Estimates/SourceRootErrorLower.lean
+@@ -13,7 +13,7 @@
+ 
+ namespace NumberTheoryLean.SourceRootErrorLower
+ open _root_.Filter ReferenceAdmission FinitePathGeometry PrimeHistories PrimeBinMembership SourceStopPredicate
+-open SourceRootReference SourceCompactErrorMass StoppedErrorReduction CountErrorClassification
++open FlatStoppedIdentity SourceNodeCoordinates SourceRootReference SourceCompactErrorMass StoppedErrorReduction CountErrorClassification
+ open StoppedCountVertex StoppedCountAdapters StoppedVertexHistory StoppedTraceSets
+ open LogarithmicBinScale LogarithmicBinEndpoints LogarithmicBinLabels LogarithmicBinPartition
+ open ErdosInverseBoxHeight ErdosCorrectionLimit ErdosSourceReferenceMargin
+@@ -21,7 +21,7 @@
+ open scoped Topology
+ attribute [local instance] Classical.propDecidable
+ 
+-theorem source_root_lower_with_stopped_correction (hC₂ : 2 ≤ sc.C) (c_L Cmin : ℝ) (hc_L : 0 < c_L) :
++theorem source_root_lower_with_stopped_correction (c_L Cmin : ℝ) (hc_L : 0 < c_L) :
+     ∃ Clen Cs xi₀ : ℝ,1 ≤ Clen ∧ 0 < Cs ∧ Cmin ≤ Cs ∧ 0 < xi₀ ∧ xi₀ ≤ 1 ∧
+     ∀ eta : ℝ,0 < eta → eta < 1/2 → ∀ xi : ℝ,∀ hxi : 0 < xi,xi ≤ xi₀ →
+     ∃ rho : ℝ,10 < rho ∧ ∀ Kstop : ℝ,0 < Kstop →
+@@ -37,9 +37,9 @@
+       let v := rootVertex z ∅ P ((Y:ℝ)*V0)
+       let stop := stopCandidate Y w Cs eta Clen B xi (Kstop*(Real.log w)^2) (rho*Kstop*(Real.log w)^2)
+         (lower w top xi) (width w top xi) (label (zero_lt_one.trans hw) htop hxi) a z
+-      B^2*polynomial w P z.side z.gap - c_L + (B^2/((Y:ℝ)*V0))*
++      sideSign z.side * (B^2*polynomial w P z.side z.gap) - c_L + (B^2/((Y:ℝ)*V0))*
+         (∑ ps∈stopped w stop P.card v,(countSurvivors Y small a (after w v ps)-referenceValue w (after w v ps))) ≤
+-        (B^2/((Y:ℝ)*V0))*countSurvivors Y small a v := by
++        sideSign z.side * ((B^2/((Y:ℝ)*V0))*countSurvivors Y small a v) := by
+   have heighth : 0 < c_L/8 := by positivity
+   obtain ⟨Cbad,K,hCbad,hK,hError⟩ := stopped_error_reduction sc.a 2 (c_L/8) sc.ha (by norm_num) heighth
+   obtain ⟨Csmall,B₀,W,hCsmall,hB₀,hW,hError⟩ := hError K (le_refl _)
+@@ -48,7 +48,7 @@
+   have heps : 0 < eps := by dsimp [eps]; positivity
+   have hbudget : 0 < budget := by dsimp [budget]; positivity
+   obtain ⟨Clen,Cs,xi₀,hClen,hCs,hCsMin,hxi₀,hxi₀1,hCompact⟩ :=
+-    source_compact_error_mass hC₂ K eps budget sc.a Cmin hK heps hbudget sc.ha sc.ha1
++    source_compact_error_mass K eps budget sc.a Cmin hK heps hbudget sc.ha sc.ha1
+   refine ⟨Clen,Cs,xi₀,hClen,hCs,hCsMin,hxi₀,hxi₀1,?_⟩
+   intro eta heta0 heta xi hxi hx
+   obtain ⟨rho,hrho,hCompact⟩ := hCompact eta heta0 heta xi hxi hx
+@@ -79,8 +79,8 @@
+   have hBpos : 0 < B := lt_of_lt_of_le (by norm_num : (0:ℝ)<3) (hB₀.trans hB)
+   have hRoot : z.gap=Real.log (Y:ℝ)/Real.log w-sc.a+ag.u := rfl
+   have hErr := hError B w top hB ((le_max_left _ _).trans hwBound) htop hcomp Y hY z hRoot
+-    rfl h199 h23 hcons rfl rfl hpower a eps heps.le stop
+-  have hBad := hCompact z a rfl h199 h23 hcons rfl rfl hRoot
++    (valid_near_two h199) h199 h23 hcons rfl rfl hpower a eps heps.le stop
++  have hBad := hCompact z a (valid_near_two h199) h199 h23 hcons rfl rfl hRoot
+   dsimp only at hErr hBad
+   have hSmallPay : Csmall*eps=c_L/8 := by dsimp [eps]; field_simp [hCsmall.ne']
+   have hBadPay : Cbad*budget=c_L/8 := by dsimp [budget]; field_simp [hCbad.ne']
+--- a/Estimates/SourceRootReference.lean
++++ b/Estimates/SourceRootReference.lean
+@@ -442,7 +442,7 @@
+     Real.log (sourceB top) ≤ 2*Real.log (sourceW top) ∧
+     199/100 ≤ (sourceRootNode sc.a top).ratio ∧ (sourceRootNode sc.a top).ratio ≤ 23/10 ∧
+     Consistent (sourceRootNode sc.a top) ∧ (sourceW top)^(sourceB top)=top := by
+-  filter_upwards [JacobsthalResearch.critical_three_halves sc.hC,actual_root_eventually sc.a,rootB_tendsto.eventually_ge_atTop 3,
++  filter_upwards [ErdosSourceLineBudget.source_Y_three_halves,actual_root_eventually sc.a,rootB_tendsto.eventually_ge_atTop 3,
+     Real.tendsto_log_atTop.eventually JacobsthalSourceScale.sourceW_bounds_eventually,eventually_gt_atTop (1:ℝ)]
+     with top hlen hroot hB hW ht1
+   obtain ⟨_hBpos,hw,hcomp,h199,h23,_hgap,hcons⟩ := hroot
+--- a/Estimates/SourceSquareScale.lean
++++ b/Estimates/SourceSquareScale.lean
+@@ -42,7 +42,7 @@
+   refine ⟨hz,hL,?_⟩
+   intro Sq R p q xi hp hq hpq hSqratio hinfl hR hRhi hxi0 hxi1
+   have hSq : 0 ≤ Sq := hq.le.trans ((one_le_div hq).mp hSqratio)
+-  have hqz := source_cofactor_le_square hL hp hq.le hpq
++  have hqz := source_cofactor_upper (by linarith : 0 ≤ z) hp hq.le hpq
+   have hh := hheight.2 Sq R (sourceB z) xi q hSq (zero_le_one.trans hR)
+     hB.2.1 hB.2.2 hxi0 hxi1 hq hqz hinfl hRhi
+   exact square_scale_of_root_height hSq hR hL hh
+--- a/Estimates/StrongSourceFamilies.lean
++++ b/Estimates/StrongSourceFamilies.lean
+@@ -50,7 +50,7 @@
+     apply Finset.sum_congr rfl
+     intro ps hp
+     have hlo := (source_reference_transport hw htop z hs hz hg hclosed hcap ps (hF hp)).2
+-    rw [ite_eq_left ⟨by linarith,hK ps hp⟩,mul_one]
++    rw [ite_eq_left ⟨ag.h₂.trans hlo,hK ps hp⟩,mul_one]
+   rw [he]
+   exact Finset.sum_le_sum_of_subset_of_nonneg hsub (fun ps _ _ => by
+     split_ifs
+--- a/Estimates/TwoSidedThresholdStability.lean
++++ b/Estimates/TwoSidedThresholdStability.lean
+@@ -48,6 +48,7 @@
+     (hR : 0 < R) (hQ : 0 < Q) (ht : 2 ≤ t) (hu : 2 ≤ u)
+     (hclose : |t-u| ≤ h) (hgap : |1/R-1/Q| ≤ G) :
+     |normalizedSlack R t-normalizedSlack Q u| ≤ 3*h+ag.u*G := by
++  have ha : 0 ≤ ag.u := by linarith [ag.h₂]
+   have ht0 : 0 < t+1 := by linarith
+   have hu0 : 0 < u+1 := by linarith
+   have hh0 : 0 ≤ h := (abs_nonneg _).trans hclose
+@@ -71,10 +72,10 @@
+     rw [he]
+     calc
+       _ ≤ |-2*(1/(t+1)-1/(u+1))|+|ag.u*(1/R-1/Q)| := abs_sub _ _
+-      _ = 2*|1/(t+1)-1/(u+1)|+ag.u*|1/R-1/Q| := by rw [abs_mul,abs_mul]; norm_num
+-      _ ≤ _ := by linarith
++      _ = 2*|1/(t+1)-1/(u+1)|+ag.u*|1/R-1/Q| := by rw [abs_mul,abs_mul,abs_of_nonneg ha]; norm_num
++      _ ≤ _ := by linarith [mul_le_mul_of_nonneg_left hgap ha]
+   rw [normalizedSlack_eq_min hR ht0,normalizedSlack_eq_min hQ hu0]
+-  exact (abs_min_sub_min_le_max _ _ _ _).trans (max_le (by linarith) (by linarith))
++  exact (abs_min_sub_min_le_max _ _ _ _).trans (max_le (by linarith [mul_nonneg ha hG0]) (by linarith))
+ 
+ theorem coupled_near_to_thick {R Q t u d h D : ℝ}
+     (hQ : 0 < Q) (hu : 2 ≤ u) (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
+@@ -101,7 +102,7 @@
+   refine ⟨hQ3,hu,by linarith [(abs_le.mp hclose).1,hpar.2],?_⟩
+   have hh := abs_add_le (normalizedSlack Q u-normalizedSlack R t) (normalizedSlack R t)
+   rw [sub_add_cancel,abs_sub_comm (normalizedSlack Q u)] at hh
+-  linarith
++  linarith [mul_le_mul_of_nonneg_right ag.h₇ hG0]
+ end NumberTheoryLean.TwoSidedThresholdStability
+ 
+ end
+--- a/Harmonic/CompactAnomalyTest.lean
++++ b/Harmonic/CompactAnomalyTest.lean
+@@ -48,7 +48,7 @@
+   have hwO' : wO ≤ w := (le_max_left _ _).trans hw
+   have hwA' : wA ≤ w := (le_max_right _ _).trans hw
+   rw [boundaryCorrection_difference]
+-  have hs := hoccupation B w hBO' hwO' hcomp start hi h199 h23 hcons hcut
++  have hs := hoccupation B w hBO' hwO' hcomp start (NumberTheoryLean.SourceNodeCoordinates.valid_near_two h199) h199 h23 hcons hcut
+     (eps/C) (div_pos heps hC).le
+     (fun ps => (-1:ℝ)^ps.length*
+       (anomaly w (terminal w start ps).side (terminal w start ps).gap-
+--- a/Partitions/BoxHeightBudget.lean
++++ b/Partitions/BoxHeightBudget.lean
+@@ -17,7 +17,7 @@
+ 
+ theorem small_power_height {z Sq R Z : ℝ} (hz : 4 ≤ z)
+     (hSq : 0 ≤ Sq) (hR : 0 ≤ R) (hZ : 0 ≤ Z)
+-    (hSqz : Sq ≤ z^((21:ℝ)/10)) (hRz : R ≤ z^((1:ℝ)/100))
++    (hSqz : Sq ≤ z^((22:ℝ)/10)) (hRz : R ≤ z^((1:ℝ)/100))
+     (hZz : Z ≤ z^((1:ℝ)/100)) : 2*Sq*R^2*Z^20 ≤ z^3 := by
+   have hz0 : 0 ≤ z := by linarith
+   have hzpos : 0 < z := by linarith
+@@ -33,34 +33,34 @@
+       _ ≤ (z^((1:ℝ)/100))^20 := by gcongr
+       _ = _ := by rw [← Real.rpow_mul_natCast hz0]; norm_num
+   calc
+-    _ ≤ z^((1:ℝ)/2)*z^((21:ℝ)/10)*z^((2:ℝ)/100)*z^((20:ℝ)/100) := by gcongr
+-    _ = z^((141:ℝ)/50) := by
++    _ ≤ z^((1:ℝ)/2)*z^((22:ℝ)/10)*z^((2:ℝ)/100)*z^((20:ℝ)/100) := by gcongr
++    _ = z^((146:ℝ)/50) := by
+       rw [← Real.rpow_add hzpos,← Real.rpow_add hzpos,← Real.rpow_add hzpos]
+       norm_num
+     _ ≤ z^3 := by
+       have h := Real.rpow_le_rpow_of_exponent_le (by linarith : 1 ≤ z)
+-        (by norm_num : (141:ℝ)/50 ≤ 3)
++        (by norm_num : (146:ℝ)/50 ≤ 3)
+       norm_num at h ⊢
+       exact h
+ 
+ theorem uniform_box_height (C : ℝ) (hC : 0 ≤ C) :
+     ∀ᶠ z : ℝ in atTop, 1 < z ∧ ∀ Sq R B xi q : ℝ,
+       0 ≤ Sq → 0 ≤ R → 1 ≤ B → B ≤ Real.log z → 0 ≤ xi → xi ≤ 1 →
+-      0 < q → q ≤ z^2 → Sq/q ≤ (1+xi)^(C*Real.log B) → R ≤ z^((1:ℝ)/100) →
++      0 < q → q ≤ z^((21:ℝ)/10) → Sq/q ≤ (1+xi)^(C*Real.log B) → R ≤ z^((1:ℝ)/100) →
+       2*Sq*R^2*(sourceZ z)^20 ≤ z^3 := by
+   filter_upwards [uniform_bin_inflation C hC,sourceZ_le_small_power,eventually_ge_atTop (4:ℝ)]
+     with z hInfl hZ hz
+   refine ⟨hInfl.1,?_⟩
+   intro Sq R B xi q hSq hR hB hBL hxi0 hxi1 hq hqz hinfl hRz
+   have hBpow := hInfl.2 B xi hB hBL hxi0 hxi1
+-  have hSqz : Sq ≤ z^((21:ℝ)/10) := by
++  have hSqz : Sq ≤ z^((22:ℝ)/10) := by
+     have hSqbound := (div_le_iff₀ hq).mp (hinfl.trans hBpow)
+     calc
+       _ ≤ z^((1:ℝ)/10)*q := hSqbound
+-      _ ≤ z^((1:ℝ)/10)*z^2 :=
++      _ ≤ z^((1:ℝ)/10)*z^((21:ℝ)/10) :=
+         mul_le_mul_of_nonneg_left hqz (Real.rpow_nonneg (by linarith) _)
+       _ = _ := by
+-        rw [← Real.rpow_natCast z 2,← Real.rpow_add (by linarith : 0 < z)]
++        rw [← Real.rpow_add (by linarith : 0 < z)]
+         norm_num
+   exact small_power_height hz hSq hR hZ.2.1.le hSqz hRz hZ.2.2
+ 
+--- a/Partitions/EvenThresholdGeometry.lean
++++ b/Partitions/EvenThresholdGeometry.lean
+@@ -29,6 +29,8 @@
+ 
+ theorem strip_parameters {R d t : ℝ} (hd : d ≤ 1) (ht : t ∈ thresholdStrip R d) :
+     4 < R ∧ t ≤ 9/2 := by
++  have hu := ag.h₇
++  have hl := ag.h₂
+   obtain ⟨ht2,hx,hlo,hhi⟩ := ht
+   have hcons := gap_exponent_conservation (r:=R) (show 0 < t by linarith)
+   have hm := gap_eq_exponent_mul R t
+@@ -48,6 +50,7 @@
+ theorem strip_mem_cover {R d t : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
+     (ht : t ∈ thresholdStrip R d) :
+     t ∈ Icc 2 (firstUpper R d) ∪ Icc (secondLower R) (secondUpper R d) := by
++  have hu := ag.h₇
+   have hR := (strip_parameters hd1 ht).1
+   have hR0 : 0 < R := by linarith
+   obtain ⟨ht2,hx,hlo,hhi⟩ := ht
+--- a/Partitions/GeometricRangeInverse.lean
++++ b/Partitions/GeometricRangeInverse.lean
+@@ -138,7 +138,7 @@
+     have hzero : ErdosInverseBoxHeight.sourceY top=0 := by omega
+     rw [hzero,Nat.cast_zero,Real.log_zero,zero_div] at hroot
+     have hg := node_gap_eq hs hz hcut
+-    nlinarith
++    nlinarith [ag.h₇]
+   have hgeo := geometric_inverse_geometry (M:=2*Kstar+3) (X:=2*Kstar+3) hw htop hxi hC hlog hscale.2.2.2.2 hDelta hB3 hpow hsearch hlarge
+     (ErdosInverseBoxHeight.sourceY top) hY z hroot hi h199 hz hcut hclosed m hm
+   obtain ⟨i,hmi,hilo,hihi,hgeo⟩ := hgeo
+@@ -239,7 +239,7 @@
+     have hzero : ErdosInverseBoxHeight.sourceY top=0 := by omega
+     rw [hzero,Nat.cast_zero,Real.log_zero,zero_div] at hroot
+     have hg := node_gap_eq hs hz hcut
+-    nlinarith
++    nlinarith [ag.h₇]
+   have hgeo := geometric_inverse_geometry (M:=2*Kstar+3) (X:=2*Kstar+3) hw htop hxi hC hlog hscale.2.2.2.2 hDelta hB3 hpow hsearch hlarge
+     (ErdosInverseBoxHeight.sourceY top) hY z hroot hi h199 hz hcut hclosed m hm
+   obtain ⟨i,hmi,hilo,hihi,hgeo⟩ := hgeo
+--- a/Partitions/GeometricSelectionHardMass.lean
++++ b/Partitions/GeometricSelectionHardMass.lean
+@@ -130,7 +130,7 @@
+   have hwidth := common_width_bounds (zero_lt_one.trans hw) htop hxi hxi1 hspanMul
+   refine ⟨hw,htop,?_⟩
+   intro K L z heven h199 hz hcut hclosed hroot m hm i hi hiR a Q hQ
+-  have hs : Valid z.side z.ratio := by rw [heven];change 198/100 ≤ z.ratio;linarith
++  have hs : Valid z.side z.ratio := heven
+   have hStrong := source_strong_state hB3 z heven h199 hz hcut
+   have hY : 0 < sourceY top := by
+     by_contra! hzero
+--- a/Partitions/SourceAllInverseBins.lean
++++ b/Partitions/SourceAllInverseBins.lean
+@@ -66,7 +66,7 @@
+         ENNReal.ofReal (C*width m*weight (sideAfter start.side 1) (point m j)*W (point m j)) := by
+       simpa only [sideAfter,Side.flip,mul_assoc,mul_comm,mul_left_comm] using hprofiles.2.1 j hj
+     have hb := cancel_inverse_bin hE0 hj' (hlocal w ell S hS3 start hs hi hsS m 1 j hj') hmass
+-    have ht : (1:ℝ)/2 ≤ point m j := by change 95/100 ≤ point m j at hj; linarith
++    have ht : (1:ℝ)/2 ≤ point m j := by cases hi' : start.side.flip <;> rw [hi',Valid] at hj <;> linarith
+     have hW := W_le_six ht
+     have hW0 := (WeightFutureIntegrals.W_pos (by linarith : 0 < point m j)).le
+     refine hb.trans (ENNReal.ofReal_le_ofReal ?_)
+@@ -112,7 +112,7 @@
+   | none => exact False.elim hbin
+   | some h =>
+     have hv := weak_bin_domain hm hsmall hweak ((mem_bin h m j).mp hbin)
+-    have he : h.node.side = .odd := hz
++    have he : h.node.side = start.side.flip := hz
+     rw [he] at hv
+     exact False.elim (hj hv)
+ 
+--- a/Partitions/SourceNodeCoordinates.lean
++++ b/Partitions/SourceNodeCoordinates.lean
+@@ -16,6 +16,9 @@
+ open FinitePathGeometry FinitePathMeasures PrimeHistories PrimeBinMembership
+ open RegeneratingInverseBands ArrivalKernelGeometry SourceLowRemoval SourceSuccessfulTail
+ open InvariantInverseWeights DerivativeWeights
++
++theorem valid_near_two {z : Node} (hl : 199/100 ≤ z.ratio) : Valid z.side z.ratio := by
++  cases z.side <;> simp only [Valid] <;> linarith
+ 
+ theorem node_gap_eq {B : ℝ} {start : Node} (hs : Valid start.side start.ratio)
+     (hcons : Consistent start) (hcut : start.cutoff=B) : start.gap=B*start.ratio := by
+@@ -48,14 +51,14 @@
+     (hcons : Consistent start) (hcut : start.cutoff=B) :
+     start.gap^2/weight start.side start.ratio ≤ scaleConstant*B^2 := by
+   obtain ⟨hs,hr,_,_⟩ := source_node_bounds hB start hi h199 h23 hcons hcut
+-  obtain ⟨s,hsv,hcost⟩ := even_source_cost_state hs hi
++  let s := FlaggedSourceStart.typedState start.side start.ratio hs
++  have hsv : stateRatio s = start.ratio := FlaggedSourceStart.typedState_ratio _ _ _
+   have hcurrent := source_currentExponent hr hs hcons
+-  rw [hcost,hcut] at hcurrent
++  rw [hcut] at hcurrent
+   have h := (source_scale_upper hB s (by simpa only [hsv] using h23) hcurrent).1
+-  have hweight : stateWeight (.inl s)=weight start.side start.ratio := by
+-    rw [hi]
+-    change phiEven s.1=phiEven start.ratio
+-    rw [hsv]
++  have hweight : stateWeight s=weight start.side start.ratio := by
++    rw [SuccessfulRewardComparison.stateWeight_eq, hsv, show stateSide s = start.side from
++      FlaggedSourceStart.typedState_side _ _ _]
+   rw [Real.exp_log hr,hweight] at h
+   exact h
+ 
+--- a/Partitions/SourceParentBin.lean
++++ b/Partitions/SourceParentBin.lean
+@@ -15,11 +15,19 @@
+ open PrimeMarginalRecursion DerivativeWeights
+ 
+ noncomputable def index (m : ℕ) (start : Node) : ℕ := ⌊start.ratio*(m:ℝ)⌋₊
+-noncomputable def initialConstant : ℝ := 1/phiEven (23/10)
++noncomputable def initialConstant : ℝ := max (1/phiEven (23/10)) (1/phiOdd (23/10))
+ 
+ theorem initialConstant_pos : 0 < initialConstant := by
+-  apply one_div_pos.mpr
+-  exact phiEven_pos (by norm_num)
++  exact (one_div_pos.mpr (phiEven_pos (by norm_num : (1:ℝ)<23/10))).trans_le (le_max_left _ _)
++
++theorem ratio_inverse_le {i : Side} {s : ℝ} (hv : Valid i s) (hs : s ≤ 23/10) :
++    1 / weight i s ≤ initialConstant := by
++  have hEnd : Valid i (23/10:ℝ) := by cases i <;> norm_num [Valid]
++  apply le_trans (one_div_le_one_div_of_le (weight_pos hEnd)
++    (TwoStepDensityBounds.weight_antitone hv hEnd hs))
++  cases i with
++  | even => exact le_max_left _ _
++  | odd => exact le_max_right _ _
+ 
+ theorem source_cell {m : ℕ} (hm : 1 ≤ m) (start : Node) (hs : 0 ≤ start.ratio) :
+     start.ratio ∈ Ico (point m (index m start)) (point m (index m start+1)) := by
+@@ -33,29 +41,25 @@
+ 
+ theorem source_left_valid {m : ℕ} (hm : 1 ≤ m) (hsmall : width m ≤ 1/100)
+     (start : Node) (hs : (199/100:ℝ) ≤ start.ratio) :
+-    Valid .even (point m (index m start)) := by
++    Valid start.side (point m (index m start)) := by
+   have hcell := source_cell hm start (by linarith)
+   rw [point_succ] at hcell
+-  change 198/100 ≤ point m (index m start)
+-  linarith [hcell.2]
++  cases start.side <;> simp only [Valid] <;> linarith [hcell.2]
+ 
+ theorem source_inverse_weight {m : ℕ} (hm : 1 ≤ m) (hsmall : width m ≤ 1/100)
+     (start : Node) (hlo : (199/100:ℝ) ≤ start.ratio) (hhi : start.ratio ≤ 23/10) :
+-    1/weight .even (point m (index m start)) ≤ initialConstant := by
++    1/weight start.side (point m (index m start)) ≤ initialConstant := by
+   have hu := source_left_valid hm hsmall start hlo
+-  have hEnd : Valid .even (23/10:ℝ) := by norm_num [Valid]
+-  have hcell := (source_cell hm start (by linarith)).1
+-  have hphi := TwoStepDensityBounds.weight_antitone hu hEnd (hcell.trans hhi)
+-  exact one_div_le_one_div_of_le (weight_pos hEnd) hphi
++  exact ratio_inverse_le hu ((source_cell hm start (by linarith)).1.trans hhi)
+ 
+ variable {w ell S : ℝ} {start : Node}
+ 
+ theorem source_coverage {m : ℕ} (hm : 1 ≤ m) (hsmall : width m ≤ 1/100)
+     (hi : Valid start.side start.ratio) (hs : (199/100:ℝ) ≤ start.ratio) (j : ℕ) :
+-    ∀ᵐ p ∂pathLaw w ell S start 0, coveredParents m j .even {index m start} p := by
+-  change ∀ᵐ p ∂Measure.dirac (some (History.empty : History w ell S start)), coveredParents m j .even {index m start} p
+-  apply (ae_dirac_iff (show MeasurableSet {p | coveredParents m j .even {index m start} p} from trivial)).mpr
+-  refine ⟨hi,?_⟩
++    ∀ᵐ p ∂pathLaw w ell S start 0, coveredParents m j start.side {index m start} p := by
++  change ∀ᵐ p ∂Measure.dirac (some (History.empty : History w ell S start)), coveredParents m j start.side {index m start} p
++  apply (ae_dirac_iff (show MeasurableSet {p | coveredParents m j start.side {index m start} p} from trivial)).mpr
++  refine ⟨rfl,?_⟩
+   intro _
+   exact ⟨index m start,Finset.mem_singleton_self _,source_cell hm start (by linarith),source_left_valid hm hsmall start hs⟩
+ 
+--- a/Partitions/SourceRawBoxFactory.lean
++++ b/Partitions/SourceRawBoxFactory.lean
+@@ -107,7 +107,7 @@
+     have hzero : ErdosInverseBoxHeight.sourceY top=0 := by omega
+     rw [hzero,Nat.cast_zero,Real.log_zero,zero_div] at hroot
+     have hg := node_gap_eq hs hz hcut
+-    nlinarith
++    nlinarith [ag.h₇]
+   have hCard := geometric_candidate_card (M:=2*Kstar+3) (X:=2*Kstar+3) hw htop hxi hC hlog hscale.2.2.2.2
+     hB3 ha.le (ErdosInverseBoxHeight.sourceY top) hY z hroot hi h199 hz hcut hclosed hpow m hm
+   apply some_witness_mass_card_bound _ _ _ _ _ sigma hsigma.le _ hCard
+@@ -221,7 +221,7 @@
+     (JacobsthalSourceScale.sourceW_pow_sourceB hw).trans (Real.exp_log ((zero_lt_one.trans hw).trans htop))
+   refine ⟨hw,htop,?_⟩
+   intro z heven h199 hz hcut hclosed hroot residue m hm
+-  have hs : Valid z.side z.ratio := by rw [heven];change 198/100 ≤ z.ratio;linarith
++  have hs : Valid z.side z.ratio := heven
+   have hStrong := source_strong_state hB3 z heven h199 hz hcut
+   have hY : 0 < sourceY top := by
+     by_contra! hn
+--- a/Partitions/StrongReferenceTransport.lean
++++ b/Partitions/StrongReferenceTransport.lean
+@@ -84,7 +84,7 @@
+     have hone : uncappedAllowed w ell z [p] := ⟨hc,trivial⟩
+     obtain ⟨U,_hU,hU⟩ := (uncapped_iff_exists_ceiling w ell z [p]).mp hone
+     have hchild := ((allowed_cons w ell U z p []).mp hU).1
+-    have hr : 0 < z.gap := by linarith [hg.1]
++    have hr : 0 < z.gap := by linarith [hg.1,ag.h₂]
+     have hvalid := child_valid hs hchild
+     have hcons := step_consistent hell hr hs hchild
+     have hstrong := strong_child_state hg (hell.trans_lt hp.2.1) hp.2.2 ha.1
+@@ -102,8 +102,9 @@
+     have ht := ih (step w z p) hvalid hcons hstrong (List.pairwise_cons.mp hD).2 htailP ha.2
+     exact ⟨⟨hc,ht.1⟩,ht.2⟩
+ 
+-theorem source_strong_state {B : ℝ} (hB : 3 ≤ B) (z : Node) (_hi : z.side=.even)
++theorem source_strong_state {B : ℝ} (hB : 3 ≤ B) (z : Node) (_hi : Valid z.side z.ratio)
+     (h199 : 199/100 ≤ z.ratio) (hz : Consistent z) (hcut : z.cutoff=B) : StrongState z := by
++  have hu := ag.h₇
+   have hr : 0 < z.ratio := by linarith
+   have he := (eq_div_iff hr.ne').mp hz
+   rw [hcut] at he
+--- a/Partitions/TwoSidedThresholdGeometry.lean
++++ b/Partitions/TwoSidedThresholdGeometry.lean
+@@ -28,9 +28,10 @@
+   {t | 2 ≤ t ∧ t ≤ 5 ∧ |normalizedSlack R t| ≤ delta}
+ 
+ theorem thickStrip_cover {R delta t : ℝ} (hR : 3 ≤ R) (ht : t ∈ thickStrip R delta) :
+-    t ∈ Icc 2 (2+6*delta) ∪ Icc ((R+ag.u)/(R-ag.u)-24*delta) ((R+ag.u)/(R-ag.u)+24*delta) := by
++    t ∈ Icc 2 (2+6*delta) ∪ Icc ((R+ag.u)/(R-ag.u)-27*delta) ((R+ag.u)/(R-ag.u)+27*delta) := by
+   obtain ⟨ht2,ht5,hslack⟩ := ht
+   have hRp : 0 < R := by linarith
++  have hu := ag.h₇
+   have hRm : 0 < R-ag.u := by linarith
+   have htp : 0 < t+1 := by linarith
+   have hd : 0 ≤ delta := (abs_nonneg _).trans hslack
+@@ -45,10 +46,10 @@
+       field_simp [hRp.ne',hRm.ne',htp.ne']
+       ring
+     have hfac0 : 0 ≤ (t+1)*R/(R-ag.u) := by positivity
+-    have hfac : (t+1)*R/(R-ag.u) ≤ 24 := by
++    have hfac : (t+1)*R/(R-ag.u) ≤ 27 := by
+       apply (div_le_iff₀ hRm).mpr
+       nlinarith
+-    have habs : |t-(R+ag.u)/(R-ag.u)| ≤ 24*delta := by
++    have habs : |t-(R+ag.u)/(R-ag.u)| ≤ 27*delta := by
+       rw [he,abs_mul,abs_of_nonneg hfac0]
+       nlinarith [mul_le_mul hslack hfac hfac0 hd]
+     exact Or.inr ⟨by linarith [(abs_le.mp habs).1],by linarith [(abs_le.mp habs).2]⟩
+@@ -60,16 +61,16 @@
+   exact measurableSet_Ici.inter (measurableSet_Iic.inter (measurableSet_le hs.abs measurable_const))
+ 
+ theorem thickStrip_volume {R delta : ℝ} (hR : 3 ≤ R) (hd : 0 ≤ delta) :
+-    volume (thickStrip R delta) ≤ ENNReal.ofReal (54*delta) := by
++    volume (thickStrip R delta) ≤ ENNReal.ofReal (60*delta) := by
+   calc
+-    _ ≤ volume (Icc 2 (2+6*delta) ∪ Icc ((R+ag.u)/(R-ag.u)-24*delta) ((R+ag.u)/(R-ag.u)+24*delta)) :=
++    _ ≤ volume (Icc 2 (2+6*delta) ∪ Icc ((R+ag.u)/(R-ag.u)-27*delta) ((R+ag.u)/(R-ag.u)+27*delta)) :=
+       measure_mono (fun _ ht => thickStrip_cover hR ht)
+-    _ ≤ volume (Icc 2 (2+6*delta))+volume (Icc ((R+ag.u)/(R-ag.u)-24*delta) ((R+ag.u)/(R-ag.u)+24*delta)) :=
++    _ ≤ volume (Icc 2 (2+6*delta))+volume (Icc ((R+ag.u)/(R-ag.u)-27*delta) ((R+ag.u)/(R-ag.u)+27*delta)) :=
+       measure_union_le _ _
+-    _ = ENNReal.ofReal (6*delta)+ENNReal.ofReal (48*delta) := by
++    _ = ENNReal.ofReal (6*delta)+ENNReal.ofReal (54*delta) := by
+       rw [Real.volume_Icc,Real.volume_Icc]
+       congr 1 <;> congr 1 <;> ring
+-    _ = ENNReal.ofReal (54*delta) := by
++    _ = ENNReal.ofReal (60*delta) := by
+       rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+       congr 1
+       ring
+--- a/Paths/ActualFirstTagExistence.lean
++++ b/Paths/ActualFirstTagExistence.lean
+@@ -13,13 +13,13 @@
+ open _root_.Filter JacobsthalSourceScale
+ 
+ 
+-theorem sourceW_square_two_L : ∀ᶠ L : ℝ in atTop,2*L ≤ (sourceW L)^2 := by
++theorem sourceW_square_three_L : ∀ᶠ L : ℝ in atTop,3*L ≤ (sourceW L)^2 := by
+   have hh := (isLittleO_log_rpow_rpow_atTop (4:ℝ) (s := 1) (by norm_num)).bound
+-    (by norm_num : (0:ℝ)<1/2)
++    (by norm_num : (0:ℝ)<1/3)
+   filter_upwards [hh,eventually_gt_atTop (1:ℝ)] with L hsmall hL
+   have hL0 : 0 < L := zero_lt_one.trans hL
+   have hl : 0 < Real.log L := Real.log_pos hL
+-  have h4 : (Real.log L)^4 ≤ L/2 := by
++  have h4 : (Real.log L)^4 ≤ L/3 := by
+     simpa only [Real.rpow_ofNat,Real.rpow_one,Real.norm_eq_abs,
+       abs_of_nonneg (pow_nonneg hl.le 4),abs_of_pos hL0,one_div,mul_comm,div_eq_mul_inv,one_mul] using hsmall
+   rw [sourceW,div_pow,← pow_mul]
+@@ -29,16 +29,13 @@
+ 
+ theorem literal_source_floor_height : ∀ᶠ z : ℝ in atTop,
+     ((⌊z^((21:ℝ)/10)⌋₊:ℕ):ℝ) ≤ Real.exp ((sourceW (Real.log z))^2) := by
+-  filter_upwards [Real.tendsto_log_atTop.eventually sourceW_square_two_L,
++  filter_upwards [Real.tendsto_log_atTop.eventually sourceW_square_three_L,
+     eventually_gt_atTop (1:ℝ),Real.tendsto_log_atTop.eventually (eventually_ge_atTop (1:ℝ))] with z hW hz hlog
+   have hz0 : 0 < z := zero_lt_one.trans hz
+-  have hy : ((⌊z^((21:ℝ)/10)⌋₊:ℕ):ℝ) ≤ z^2 := by
+-    exact (Nat.floor_le (div_nonneg (sq_nonneg z) (sq_nonneg (Real.log z)))).trans
+-      (div_le_self (sq_nonneg z) (by nlinarith : 1 ≤ (Real.log z)^2))
+-  have he : z^2=Real.exp (2*Real.log z) := by
+-    rw [show 2*Real.log z=Real.log (z^2) by rw [Real.log_pow]; norm_num]
+-    exact (Real.exp_log (sq_pos_of_pos hz0)).symm
+-  exact hy.trans (he.trans_le (Real.exp_le_exp.mpr hW))
++  have hy := Nat.floor_le (Real.rpow_nonneg hz0.le ((21:ℝ)/10))
++  apply hy.trans
++  rw [Real.rpow_def_of_pos hz0]
++  exact Real.exp_le_exp.mpr (by linarith)
+ end NumberTheoryLean.PaperOwnerHeight
+ 
+ 
+--- a/Paths/FiniteBoxWordMass.lean
++++ b/Paths/FiniteBoxWordMass.lean
+@@ -303,17 +303,19 @@
+       ∀ z : Node,Valid z.side z.ratio → Valid z.side z.ratio → Consistent z → z.cutoff=sourceB L →
+         sourceW L ≤ z.gap := by
+   filter_upwards [sourceW_bounds_eventually,source_scale_eventually,eventually_gt_atTop (1:ℝ),
+-    Real.tendsto_log_atTop.eventually (eventually_ge_atTop (1:ℝ))] with L hW hscale hL hlog
++    Real.tendsto_log_atTop.eventually (eventually_ge_atTop (2:ℝ))] with L hW hscale hL hlog
+   have hLp : 0 < L := by linarith
+   have hlogW : 0 < Real.log (sourceW L) := Real.log_pos hW.1
+-  have hd : Real.log (sourceW L) ≤ (Real.log L)^2 := by
++  have hd : 2 * Real.log (sourceW L) ≤ (Real.log L)^2 := by
+     have hh := Real.log_le_log (zero_lt_one.trans hW.1) hW.2.2
+     nlinarith
+-  have hWB : sourceW L ≤ sourceB L := div_le_div_of_nonneg_left hLp.le hlogW hd
++  have hWB : sourceW L ≤ sourceB L / 2 := by
++    have hb := div_le_div_of_nonneg_left hLp.le (by positivity : 0 < 2 * Real.log (sourceW L)) hd
++    exact hb.trans_eq (by rw [sourceB, div_div, mul_comm (2:ℝ)])
+   have htop : sourceW L < Real.exp L := hW.2.2.trans_lt (by linarith [Real.add_one_le_exp L])
+   refine ⟨hW.1,htop,hscale.2.2.2.2,?_⟩
+   intro z hi hs hc hcut
+-  have hr : 1 ≤ z.ratio := by rw [hi] at hs; change 198/100 ≤ z.ratio at hs; linarith
++  have hr := valid_half hs
+   have heq : sourceB L*z.ratio=z.gap := by
+     have hh : z.cutoff=z.gap/z.ratio := hc
+     rw [hcut] at hh
+--- a/Paths/RawBoxRationalWitness.lean
++++ b/Paths/RawBoxRationalWitness.lean
+@@ -42,7 +42,7 @@
+   have hB3 : 3 ≤ B := (le_max_left _ _).trans hB
+   have hBlarge : 2*(Kstar+ag.u-aStar) ≤ B := by
+     have hh := (le_max_right _ _).trans hB
+-    linarith
++    linarith [ag.h₇]
+   have hw2 : 2 ≤ w := (le_max_right _ _).trans hw₀
+   have hV : 0 < SmallSieveFinite.smallEuler ⌊w⌋₊ :=
+     (inv_pos.mpr (zero_lt_one.trans hw)).trans_le (SmallSieveFinite.smallEuler_floor_ge_inv w hw2)
+--- a/Paths/ResidualHistoryGeometry.lean
++++ b/Paths/ResidualHistoryGeometry.lean
+@@ -38,7 +38,7 @@
+   obtain ⟨hs,hr,_hBstart,hsize⟩ := source_node_bounds (by linarith : 0 < B) start hi h199 h23 hc hcut
+   obtain ⟨U,_hU,hpU⟩ := (uncapped_iff_exists_ceiling w 2 start ps).mp hp
+   refine ⟨terminal_valid hs hpU,terminal_consistent (by norm_num) hr hs hc hpU,
+-    source_boundary_domain hB le_rfl start hi h199 h23 hc hcut hp,
++    root_boundary_domain hB le_rfl start hi h199 h23 hc hcut hp,
+     uncapped_cutoff_gt_two (by rw [hcut]; linarith) hp,?_,uncapped_gap_positive (by norm_num) hr hs hp,
+     (uncapped_gap_le hp).trans hsize⟩
+   simpa only [hcut] using uncapped_cutoff_le hp
+--- a/Paths/StopLengthBandGeometry.lean
++++ b/Paths/StopLengthBandGeometry.lean
+@@ -16,6 +16,8 @@
+ theorem shifted_ratio_band {r b a : ℝ} (hb : 500 ≤ b) (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+     (hlo : 204/100 ≤ r/b) (hhi : r/b ≤ 218/100) :
+     2035/1000 ≤ r/b+(a-ag.u)/b ∧ r/b+(a-ag.u)/b ≤ 218/100 := by
++  have hu := ag.h₇
++  have hl := ag.h₂
+   have hbp : 0 < b := by linarith
+   have hshift : -(1/200:ℝ) ≤ (a-ag.u)/b := (le_div_iff₀ hbp).mpr (by nlinarith)
+   have hshift0 : (a-ag.u)/b ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hbp.le
+--- a/Paths/StoppedErrorReduction.lean
++++ b/Paths/StoppedErrorReduction.lean
+@@ -14,7 +14,7 @@
+ open FinitePathGeometry PrimeHistories PrimeBinMembership ReferenceAdmission
+ open CountErrorRemainder CountErrorClassification LiteralCountErrorLedger
+ open StoppedCountVertex StoppedCountAdapters StoppedVertexHistory StoppedTraceSets
+-open LogarithmicBinPartition
++open LogarithmicBinPartition FlatStoppedIdentity
+ open ErdosPrimeInputs.PrimePrefixMass
+ 
+ attribute [local instance] Classical.propDecidable
+@@ -30,11 +30,11 @@
+       let small := LargePrimeDeletion.cutoffPrimes ⌊w⌋₊
+       let V0 := SmallSieveFinite.smallEuler ⌊w⌋₊
+       let v := rootVertex z ∅ P ((Y:ℝ)*V0)
+-      B^2*polynomial w P z.side z.gap+
++      sideSign z.side * (B^2*polynomial w P z.side z.gap)+
+         (B^2/((Y:ℝ)*V0))*(∑ ps∈stopped w stop P.card v,
+           (countSurvivors Y small residue (after w v ps)-referenceValue w (after w v ps))) -
+         eta-Csmall*eps-Cbad*(B^2*(∑ ps∈badCompactWords w K eps Y small residue V0 z (expanded w stop P.card v),prefixWeight ps)) ≤
+-        (B^2/((Y:ℝ)*V0))*countSurvivors Y small residue v := by
++        sideSign z.side * ((B^2/((Y:ℝ)*V0))*countSurvivors Y small residue v) := by
+   obtain ⟨Cbad,K₀,hCbad,hK₀,hReduction⟩ := uniform_count_error_remainder aStar d eta ha hd heta
+   refine ⟨Cbad,K₀,hCbad,hK₀,?_⟩
+   intro K hK
+@@ -57,15 +57,15 @@
+   have hPrime : ∀ p∈P,p.Prime := fun p hp => ((mem_sourcePrimeSet (zero_lt_one.trans hw) htop p).mp hp).1
+   have hLedger := literal_count_error_ledger w Y small P residue z V0 stop hi hPrime
+   have hScaled := mul_le_mul_of_nonneg_left hLedger (show 0 ≤ B^2/((Y:ℝ)*V0) by positivity)
+-  have hCancel : (B^2/((Y:ℝ)*V0))*(((Y:ℝ)*V0)*polynomial w P z.side z.gap)=
+-      B^2*polynomial w P z.side z.gap := by field_simp [hmu.ne']
++  have hCancel : (B^2/((Y:ℝ)*V0))*(sideSign z.side * (((Y:ℝ)*V0)*polynomial w P z.side z.gap))=
++      sideSign z.side * (B^2*polynomial w P z.side z.gap) := by field_simp [hmu.ne']
+   dsimp only at hErrorBound
+   unfold errorSum at hErrorBound
+-  change B^2*polynomial w P z.side z.gap+
++  change sideSign z.side * (B^2*polynomial w P z.side z.gap)+
+     (B^2/((Y:ℝ)*V0))*(∑ ps∈stopped w stop P.card v,
+       (countSurvivors Y small residue (after w v ps)-referenceValue w (after w v ps))) -
+     eta-Csmall*eps-Cbad*(B^2*(∑ ps∈badCompactWords w K eps Y small residue V0 z (expanded w stop P.card v),prefixWeight ps)) ≤
+-    (B^2/((Y:ℝ)*V0))*countSurvivors Y small residue v
++    sideSign z.side * ((B^2/((Y:ℝ)*V0))*countSurvivors Y small residue v)
+   nlinarith
+ end NumberTheoryLean.StoppedErrorReduction
+ 
+--- a/Primes/PaperMissingPrimeWindow.lean
++++ b/Primes/PaperMissingPrimeWindow.lean
+@@ -1,3 +1,4 @@
++import JacobsthalResearch.OddVisit
+ import JacobsthalGeneral.Conclusions.JacobsthalSourceScale
+ import JacobsthalGeneral.Probability.MarkedOccurrenceProbability
+ import JacobsthalGeneral.Probability.UncappedCompactEvent
+@@ -39,7 +40,7 @@
+   refine ⟨κ₀,hκ₀,?_⟩
+   intro κ hκ hκle R d eps hd heps
+   obtain ⟨WC,hWC,hC⟩ := hCouple κ hκ hκle d hd
+-  obtain ⟨rho,hrho,hMoving⟩ := moving_canonical_missing_visit (show 0 < eps/2 by positivity)
++  obtain ⟨rho,hrho,hMoving⟩ := JacobsthalResearch.Visit.moving_missing_visit (show 0 < eps/2 by positivity)
+   refine ⟨rho,hrho,?_⟩
+   intro K hK
+   have hA : 0 ≤ 5*d^3 := by positivity
+@@ -74,15 +75,8 @@
+   have hf' : sourceLaw hnorm hell hS0 hscale.1 hr hs hsS (mesh κ w)
+       (LowStateHorizon.sourceHorizon ((Real.log B)^2) B) PersistentFailureFlag.failed ≤ ENNReal.ofReal (eps/2) :=
+     hf.trans (ENNReal.ofReal_le_ofReal hfailSmall)
+-  let s : TransitionKernels.EvenState := ⟨start.ratio,by simpa only [hi,Valid] using hs⟩
+-  have htyped : typedState start.side start.ratio hs = Sum.inl s := by
+-    have aux : ∀ (i : Side) (t : ℝ) (ht : Valid i t) (hi : i = .even),
+-        typedState i t ht = Sum.inl (⟨t,by simpa only [hi,Valid] using ht⟩ : TransitionKernels.EvenState) := by
+-      intro i t ht hi
+-      subst i
+-      rfl
+-    exact aux start.side start.ratio hs hi
+-  have hcanon := hwe.1.2 start.gap hgap s h199 h23
++  let s := typedState start.side start.ratio hs
++  have hcanon := hwe.1.2 start.gap hgap s (by simpa only [s, typedState_ratio] using h23)
+     (LowStateHorizon.sourceHorizon ((Real.log B)^2) B)
+   have hb₀ : 0 < K*(Real.log w)^2 := by
+     have hL : 0 < Real.log w := Real.log_pos (by linarith)
+@@ -91,9 +85,8 @@
+     have : 0 < rho := by linarith
+     have hL : 0 < Real.log w := Real.log_pos (by linarith)
+     positivity
+-  have hProb := missing_occurrence_probability hnorm hell hS0 hscale.1 hr hs hsS hc
++  have hProb := missing_occurrence_probability (a := JacobsthalResearch.Visit.initialIndex s) hnorm hell hS0 hscale.1 hr hs hsS hc
+     hb₀ hb₁ hwe.2.2.1 (mesh_pos κ w) hwe.2.1.1 _ (hwe.2.1.2 _ hscale.2) E hE
+-  rw [htyped] at hProb
+   calc
+     _ ≤ _ := hProb
+     _ ≤ ENNReal.ofReal (eps/2)+ENNReal.ofReal (eps/2) := add_le_add hf' hcanon
+--- a/Primes/PrimeCompactWeights.lean
++++ b/Primes/PrimeCompactWeights.lean
+@@ -760,6 +760,21 @@
+     unfold scaledWeight
+     positivity
+ 
++theorem source_weight_le {i : Side} {s : ℝ} (hs : Valid i s) (h199 : 199/100 ≤ s) :
++    weight i s ≤ weight .even (199/100) := by
++  cases i with
++  | even => exact TwoStepDensityBounds.weight_antitone (by norm_num [Valid]) hs h199
++  | odd =>
++    apply le_trans (TwoStepDensityBounds.weight_antitone
++      (by norm_num [Valid] : Valid .odd (199/100)) hs h199)
++    apply le_trans _ (TwoStepDensityBounds.weight_antitone
++      (by norm_num [Valid] : Valid .even (199/100)) (by norm_num [Valid] : Valid .even 2)
++      (by norm_num))
++    simp only [weight, DerivativeWeights.phiOdd_initial (by norm_num : (199:ℝ)/100 ≤ 3),
++      DerivativeWeights.phiEven_initial le_rfl, DerivativeWeights.evenInitial]
++    norm_num
++    linarith [BuchstabBridge.sieveA_pos]
++
+ theorem scaled_compact_bound {d w ell B K : ℝ} {start : Node}
+     (hK : 3 ≤ K) (hB : 0 < B) (hell : 1 ≤ ell) (hellB : ell ≤ B)
+     (hlogB : 2 ≤ Real.log B) (hcomp : Real.log B ≤ d*Real.log w)
+@@ -782,8 +797,7 @@
+   have hgp : 0 < h.node.gap := terminal_gap_positive (by linarith) hr hs h.admissible
+   have hinv := compact_inverse_weight hK hgv hrat
+   have hinit : weight start.side start.ratio ≤ weight .even (199/100) := by
+-    rw [hi]
+-    exact TwoStepDensityBounds.weight_antitone (by norm_num [Valid]) (hi ▸ hs) h199
++    exact source_weight_le hs h199
+   have hcorr : (1+epsilon w)^h.primes.length ≤ 2 := by
+     have hh := (history_correction hlogB hcomp hell hr hs hB hsize h).2
+     linarith
+--- a/Primes/PrimeMarginalInduction.lean
++++ b/Primes/PrimeMarginalInduction.lean
+@@ -45,7 +45,7 @@
+       ENNReal.ofReal (initialConstant*MarginalGrowth.factor L κ w S*width m*W (point m j)*weight start.side.flip (point m j)) := by
+     intro j hjV
+     by_cases hjS : point m j ≤ S
+-    · have hbase := hrec w hwR' ell S hS3 hS start hell hr hs hsS m 0 j hm hmesh .even {index m start}
++    · have hbase := hrec w hwR' ell S hS3 hS start hell hr hs hsS m 0 j hm hmesh start.side {index m start}
+         hjV hjS (source_coverage hm hsmall hi h199 j)
+       rw [Finset.sum_singleton,source_grid_mass hm (by linarith : 0 ≤ start.ratio),mul_one] at hbase
+       have hInv := source_inverse_weight hm hsmall start h199 h23
+@@ -56,31 +56,67 @@
+       refine hbase.trans (ENNReal.ofReal_le_ofReal ?_)
+       calc
+         _ = (rowFactor L κ w S*(width m*W (point m j)*weight start.side.flip (point m j)))*
+-            (1/weight .even (point m (index m start))) := by unfold entry rowFactor; simp only [Side.flip]; ring
++            (1/weight start.side (point m (index m start))) := by unfold entry rowFactor; ring
+         _ ≤ (MarginalGrowth.factor L κ w S*(width m*W (point m j)*weight start.side.flip (point m j)))*initialConstant :=
+           mul_le_mul (mul_le_mul_of_nonneg_right (row_le_factor L κ w S) hFactor) hInv
+             (one_div_nonneg.mpr (weight_pos hkV).le) (by positivity)
+         _ = _ := by ring
+     · rw [mass_zero_above hsS (lt_of_not_ge hjS) 1]
+       exact zero_le
+-  have hsecond : ∀ j,2*m ≤ j → mass w ell S start m 2 j ≤
+-      ENNReal.ofReal ((24*initialConstant)*(MarginalGrowth.factor L κ w S)^2*width m*weight .even (point m j)) := by
+-    intro j hj
+-    by_cases hjS : point m j ≤ S
+-    · have hjV : Valid .even (point m j) := index_valid hm .even hj
+-      have hcover := weak_coverage (w:=w) (ell:=ell) (S:=S) hs hi hm hsmall 1 (by omega) j
+-      have hbase := hrec w hwR' ell S hS3 hS start hell hr hs hsS m 1 j hm hmesh .odd (weakIndices m j .odd)
+-        hjV hjS (by simpa only [sideAfter,Side.flip] using hcover)
+-      exact hbase.trans (first_to_second L κ w S initialConstant hm j hj (fun k => mass w ell S start m 1 k) hC0 hfirst)
+-    · rw [mass_zero_above hsS (lt_of_not_ge hjS) 2]
+-      exact zero_le
+   refine ⟨hfirst,?_⟩
+   intro n hn
+   induction n, hn using Nat.le_induction with
+   | base =>
+     intro j hj
+-    have hj' : 2*m ≤ j := hj
+-    simpa only [sideAfter,Side.flip,profile,mul_one] using hsecond j hj'
++    by_cases hjS : point m j ≤ S
++    · cases hi0 : start.side with
++      | even =>
++        simp only [hi0,sideAfter,Side.flip,profile,mul_one,lowerIndex] at hj ⊢
++        have hjV : Valid .even (point m j) := index_valid hm .even hj
++        have hcover := weak_coverage (w:=w) (ell:=ell) (S:=S) hs hi hm hsmall 1 (by omega) j
++        have hbase := hrec w hwR' ell S hS3 hS start hell hr hs hsS m 1 j hm hmesh .odd (weakIndices m j .odd)
++          hjV hjS (by simpa only [sideAfter,hi0,Side.flip] using hcover)
++        rw [hi0, Side.flip] at hfirst
++        exact hbase.trans (first_to_second L κ w S initialConstant hm j hj (fun k => mass w ell S start m 1 k) hC0 hfirst)
++      | odd =>
++        simp only [hi0,sideAfter,Side.flip] at hj ⊢
++        have hcover : ∀ᵐ p ∂pathLaw w ell S start 1, coveredParents m j .even
++            (Finset.Icc (lowerIndex m .even) (j+m+1)) p := by
++          filter_upwards [pathLaw_side (w:=w) (ell:=ell) (S:=S) hi 1,
++            pathLaw_weak (w:=w) (ell:=ell) (S:=S) hs 1 le_rfl] with p hside hweak
++          cases p with
++          | none => trivial
++          | some g =>
++            have he : g.node.side = .even := by
++              change g.node.side = sideAfter start.side 1 at hside
++              rwa [hi0] at hside
++            refine ⟨he,?_⟩
++            intro htop
++            have hgv : Valid g.node.side g.node.ratio := terminal_valid hs g.admissible
++            have hreg : Regular g.node := by
++              change weakLower g.node.side ≤ g.node.ratio at hweak
++              rw [Regular, he]
++              rwa [he] at hweak
++            obtain ⟨k,hk,hbin,hkV⟩ := regular_parent_cover g hm j hgv hreg htop
++            exact ⟨k,by simpa only [he] using hk,hbin,by simpa only [he] using hkV⟩
++        have hbase := hrec w hwR' ell S hS3 hS start hell hr hs hsS m 1 j hm hmesh .even
++          (Finset.Icc (lowerIndex m .even) (j+m+1)) (index_valid hm .odd hj) hjS hcover
++        refine hbase.trans (profile_step L κ w S (24*initialConstant) hm hmesh 1 j .even
++          (fun k => mass w ell S start m 1 k) (by positivity) hj ?_)
++        intro k hk
++        rw [hi0, Side.flip] at hfirst
++        have hv := index_valid hm .even hk
++        apply (hfirst k hv).trans
++        apply ENNReal.ofReal_le_ofReal
++        have h2 : 2 ≤ point m k := index_regular hm .even hk
++        have hW := W_le_six (show (1:ℝ)/2 ≤ point m k by linarith)
++        have hφ := (weight_pos hv).le
++        simp only [pow_one,profile,mul_one]
++        have hmul := mul_le_mul_of_nonneg_left (hW.trans (by norm_num : (6:ℝ) ≤ 24))
++          (show 0 ≤ initialConstant * MarginalGrowth.factor L κ w S * width m * weight .even (point m k) by positivity)
++        linarith only [hmul]
++    · rw [mass_zero_above hsS (lt_of_not_ge hjS) 2]
++      exact zero_le
+   | succ n hn ih =>
+     intro j hj
+     by_cases hjS : point m j ≤ S
+--- a/Primes/PrimeMarginalRecursion.lean
++++ b/Primes/PrimeMarginalRecursion.lean
+@@ -190,7 +190,7 @@
+ theorem weak_recursion : ∃ κ₀ L : ℝ, 0 < κ₀ ∧ 0 < L ∧
+     ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ → ∃ w₀ : ℝ, 1 < w₀ ∧ ∀ w : ℝ, w₀ ≤ w →
+     ∀ ell S : ℝ, 3 ≤ S → S ≤ (Real.log w)^3 → ∀ start : Node,
+-      1 ≤ ell → 0 < start.gap → Valid start.side start.ratio → start.ratio ≤ S → start.side = .even →
++      1 ≤ ell → 0 < start.gap → Valid start.side start.ratio → start.ratio ≤ S → Valid start.side start.ratio →
+       ∀ m n j : ℕ, 1 ≤ m → width m = mesh κ w → width m ≤ 1/100 → 1 ≤ n →
+       Valid (sideAfter start.side n).flip (point m j) → point m j ≤ S →
+       mass w ell S start m (n+1) j ≤
+@@ -209,7 +209,7 @@
+ theorem regular_recursion : ∃ κ₀ L : ℝ, 0 < κ₀ ∧ 0 < L ∧
+     ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ → ∃ w₀ : ℝ, 1 < w₀ ∧ ∀ w : ℝ, w₀ ≤ w →
+     ∀ ell S : ℝ, 3 ≤ S → S ≤ (Real.log w)^3 → ∀ start : Node,
+-      1 ≤ ell → 0 < start.gap → Valid start.side start.ratio → start.ratio ≤ S → start.side = .even →
++      1 ≤ ell → 0 < start.gap → Valid start.side start.ratio → start.ratio ≤ S → Valid start.side start.ratio →
+       ∀ m n j : ℕ, 1 ≤ m → width m = mesh κ w → 2 ≤ n →
+       Valid (sideAfter start.side n).flip (point m j) → point m j ≤ S →
+       mass w ell S start m (n+1) j ≤
+--- a/Primes/PrimeTailSplit.lean
++++ b/Primes/PrimeTailSplit.lean
+@@ -18,10 +18,10 @@
+ open FinitePathGeometry PrimeHistories PrimeKilledChain DerivativeWeights
+ open PrimeExponentialTail ExponentialMeshTail SuccessfulTailTransport
+ 
+-noncomputable def initialConstant : ℝ := 8/weight .even (23/10)
++noncomputable def initialConstant : ℝ := 8*SourceParentBin.initialConstant
+ 
+ theorem initialConstant_pos : 0 < initialConstant :=
+-  div_pos (by norm_num) (weight_pos (by norm_num [Valid]))
++  mul_pos (by norm_num) SourceParentBin.initialConstant_pos
+ 
+ noncomputable def initialBudget (c B : ℝ) : ℝ := (initialConstant/c^2)*Real.exp (-(c/2)*B)
+ 
+@@ -51,19 +51,16 @@
+   have hr : 0 < start.gap := hB.trans_le hsize
+   have hs : Valid start.side start.ratio := hi
+   have hφ := weight_pos hs
+-  have hφend : 0 < weight .even (23/10) := weight_pos (by norm_num [Valid])
+-  have hmono : weight .even (23/10) ≤ weight start.side start.ratio := by
+-    rw [hi]
+-    exact TwoStepDensityBounds.weight_antitone (by change 198/100 ≤ start.ratio; linarith) (by norm_num [Valid]) h23
+-  have hinv := one_div_le_one_div_of_le hφend hmono
++  have hinv := SourceParentBin.ratio_inverse_le hs h23
++  have hinit := SourceParentBin.initialConstant_pos
+   have hraw := quadratic_exp_majorant hc hr.le
+   have hexp : Real.exp (-c*start.gap/2) ≤ Real.exp (-(c/2)*B) := Real.exp_le_exp.mpr (by nlinarith)
+   have hbound : start.gap^2*Real.exp (-c*start.gap)/weight start.side start.ratio ≤ initialBudget c B := by
+     calc
+       _ = (start.gap^2*Real.exp (-c*start.gap))*(1/weight start.side start.ratio) := by ring
+-      _ ≤ ((8/c^2)*Real.exp (-c*start.gap/2))*(1/weight .even (23/10)) :=
++      _ ≤ ((8/c^2)*Real.exp (-c*start.gap/2))*SourceParentBin.initialConstant :=
+         mul_le_mul hraw hinv (by positivity) (by positivity)
+-      _ ≤ ((8/c^2)*Real.exp (-(c/2)*B))*(1/weight .even (23/10)) :=
++      _ ≤ ((8/c^2)*Real.exp (-(c/2)*B))*SourceParentBin.initialConstant :=
+         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hexp (by positivity)) (by positivity)
+       _ = _ := by unfold initialBudget initialConstant; ring
+   change (if K < start.gap then ENNReal.ofReal _ else 0) ≤ _
+--- a/Probability/MarkedOccurrenceProbability.lean
++++ b/Probability/MarkedOccurrenceProbability.lean
+@@ -26,7 +26,7 @@
+ variable (hS : S ≤ (Real.log w)^3) (hr : 0 < start.gap)
+ variable (hs : Valid start.side start.ratio) (hsS : start.ratio ≤ S)
+ 
+-theorem missing_occurrence_probability (hc : Consistent start)
++theorem missing_occurrence_probability {a : ℕ} (hc : Consistent start)
+     (hb₀ : 0 < b₀) (hb₁ : 0 < b₁) (hR : (11/10)*R < 6*b₀)
+     {mesh : ℝ} (hm : 0 < mesh) (hmesh : mesh ≤ 1/100) (N : ℕ)
+     (herror : 4*(N:ℝ)*mesh ≤ Real.log (11/10)) (E : Set (List ℕ))
+@@ -35,7 +35,7 @@
+     sourceHistoryLaw hw hell hS0 hS hr hs hsS mesh N {h | occurs E N h} ≤
+       sourceLaw hw hell hS0 hS hr hs hsS mesh N failed +
+       finitePathMeasure (typedState start.side start.ratio hs) N
+-        (closedNoHitEvent 1 N start.gap b₀ b₁ 1) := by
++        (closedNoHitEvent a N start.gap b₀ b₁ 1) := by
+   let μ := sourceHistoryLaw hw hell hS0 hS hr hs hsS mesh N
+   let F : Set (Hist (FlagState (JointState w ell S start)) N) := {h | (last N h).2 = true}
+   let C : Set (Hist (FlagState (JointState w ell S start)) N) :=
+@@ -43,7 +43,7 @@
+   have hF : μ F = sourceLaw hw hell hS0 hS hr hs hsS mesh N failed :=
+     sourceHistory_failure_probability hw hell hS0 hS hr hs hsS mesh N
+   have hC : μ C ≤ finitePathMeasure (typedState start.side start.ratio hs) N
+-      (closedNoHitEvent 1 N start.gap b₀ b₁ 1) := by
++      (closedNoHitEvent a N start.gap b₀ b₁ 1) := by
+     dsimp [μ,C]
+     rw [← Measure.map_apply
+       (by exact mapHist_measurable (by exact measurable_snd.comp measurable_fst) N)
+--- a/Probability/SourceIsolatedProbability.lean
++++ b/Probability/SourceIsolatedProbability.lean
+@@ -67,10 +67,8 @@
+   have hfail : Real.exp (-(κ/2)*Real.sqrt (Real.log w)) ≤ eps/2 := by
+     simpa only [pow_zero,mul_one,one_mul] using he.2.1
+   have hf' := hf.trans (ENNReal.ofReal_le_ofReal hfail)
+-  obtain ⟨s,hsv,hcost⟩ := even_source_cost_state hs hi
+-  have htyped : typedState start.side start.ratio hs=Sum.inl s := congrArg Prod.fst hcost
+-  have ht := hTail (Real.log start.gap) (theta*B) s (by rwa [hsv]) (by rwa [hsv]) N
+-  rw [← htyped] at ht
++  have ht := hTail (Real.log start.gap) (theta*B) (typedState start.side start.ratio hs)
++    (by rwa [typedState_ratio]) (by rwa [typedState_ratio]) N
+   have hh := hOcc.trans (add_le_add hf' ht)
+   rw [← ENNReal.ofReal_add (by positivity : 0 ≤ eps/2) (by positivity : 0 ≤ eps/2)] at hh
+   simpa only [add_halves] using hh
+--- a/Probability/SourceMarkedStopping.lean
++++ b/Probability/SourceMarkedStopping.lean
+@@ -193,7 +193,7 @@
+     exact ((refined_append w z.gap z.side pre tail).mp (by simpa only [← heq] using (Finset.mem_filter.mp href).2)).1
+   have htr := source_reference_transport hw htop z hs hz hg hclosed hcap pre hrefPre
+   obtain ⟨U,_hU,hU⟩ := (uncapped_iff_exists_ceiling w 1 z pre).mp ((mem_uncappedPrefixes hw z pre).mp htr.1)
+-  have hr0 : 0 < z.gap := by linarith [hg.1]
++  have hr0 : 0 < z.gap := by linarith [hg.1,ag.h₂]
+   have hn := terminal_consistent (by norm_num : (0:ℝ)≤1) hr0 hs hz hU
+   have hxpos : 0 < (terminal w z pre).cutoff := by linarith [hwin.2.2.2.1]
+   have hspos : 0 < (terminal w z pre).ratio := by linarith [hwin.2.1]
+--- a/Probability/TwoSidedThresholdKernel.lean
++++ b/Probability/TwoSidedThresholdKernel.lean
+@@ -18,7 +18,7 @@
+ attribute [local instance] Classical.propDecidable
+ 
+ noncomputable def thickDensityBound : ℝ := (3/2:ℝ)*phiEven 2/phiOdd 6
+-noncomputable def thickConstant : ℝ := 54*thickDensityBound
++noncomputable def thickConstant : ℝ := 60*thickDensityBound
+ 
+ theorem thickDensityBound_pos : 0 < thickDensityBound := by
+   have he := phiEven_pos (by norm_num : (1:ℝ)<2)
+@@ -62,7 +62,7 @@
+       intro t ht
+       exact ENNReal.ofReal_le_ofReal (oddDensity_thick_bound s ht.1 ht.2.1)
+     _ = ENNReal.ofReal thickDensityBound*volume (thickStrip R delta) := by simp
+-    _ ≤ ENNReal.ofReal thickDensityBound*ENNReal.ofReal (54*delta) :=
++    _ ≤ ENNReal.ofReal thickDensityBound*ENNReal.ofReal (60*delta) :=
+       mul_le_mul_right (thickStrip_volume hR hd) _
+     _ = _ := by
+       rw [← ENNReal.ofReal_mul thickDensityBound_pos.le]
+--- a/Renewal/RetainedOccupationLimit.lean
++++ b/Renewal/RetainedOccupationLimit.lean
+@@ -93,14 +93,7 @@
+   rw [arrivalSet_eq_cutoff v hell]
+   rfl
+ 
+-theorem source_inverse_log_limit {H : Side → ℝ×ℝ → ℝ}
+-    (hH : ∀ i,Continuous (H i)) (hcompact : ∀ i,HasCompactSupport (H i))
+-    {a b ell : ℝ} (ha : 0 < a) (hb : 0 < b) (hell : 0 < ell)
+-    (hsupport : ∀ i : Side,∀ r s : ℝ,r < a ∨ b < r → H i (r,s)=0) :
+-    ∀ ε : ℝ,0 < ε → ∃ V : ℝ,∀ v : ℝ,V ≤ v → ∀ s : EvenState,
+-      (199/100:ℝ) ≤ s.1 → s.1 ≤ 23/10 →
+-      ‖evenResponse (arrivalTest ell H) s v-invariantAverage (arrivalTest ell H)‖ < ε :=
+-  source_compact_occupation_limit (arrivalTest_admissible hH hcompact ha hb hell hsupport)
++
+ 
+ end NumberTheoryLean.CompactLogOccupationTest
+ 
+@@ -130,21 +123,66 @@
+     integral_dirac' _ _ hm.stronglyMeasurable]
+   simp only [sub_zero,evenResponse]
+ 
++open _root_.Filter FullOccupationCovariance NormalizedOccupationLimit SignedCycleOccupation PairedCostGrouping
++
++noncomputable def startResponse (F : Test) (s : State) (v : ℝ) :=
++  ∫ y : CostState, F (v-y.2,y.1) ∂inclusiveOccupation (s,0)
++
++theorem startResponse_odd {F : Test} (hf : Admissible F) (s : OddState)
++    (hs : s.1 ≤ 3) (v : ℝ) :
++    startResponse F (.inr s) v = F (v,.inr s) + fullResponse F v := by
++  have hm := shiftedTest_measurable hf.measurable v
++  obtain ⟨C,M,hC,hM,hbound,hsupp⟩ := hf.compactBound
++  have hi : Integrable (fun y : CostState => F (v-y.2,y.1)) (Measure.dirac (.inr s,0)) :=
++    bounded_integrable hm (fun y => by simpa only [Real.norm_eq_abs] using hbound (v-y.2,y.1))
++  have he : fullOccupation (.inr s,0) = fullOccupation (embedOdd (RegenerationTails.regenerationState,0)) :=
++    fullOccupation_regeneration s hs 0
++  rw [startResponse, inclusiveOccupation, _root_.add_apply, Kernel.id_apply, he,
++    integral_add_measure hi (fullOccupation_test_integrable hf.measurable hf.compactBound v),
++    integral_dirac' _ _ hm.stronglyMeasurable]
++  simp only [sub_zero,fullResponse]
++
++theorem source_inverse_log_limit {H : FinitePathGeometry.Side → ℝ×ℝ → ℝ}
++    (hH : ∀ i,Continuous (H i)) (hcompact : ∀ i,HasCompactSupport (H i))
++    {a b ell : ℝ} (ha : 0 < a) (hb : 0 < b) (hell : 0 < ell)
++    (hsupport : ∀ i : FinitePathGeometry.Side,∀ r s : ℝ,r < a ∨ b < r → H i (r,s)=0) :
++    ∀ ε : ℝ,0 < ε → ∃ V : ℝ,∀ v : ℝ,V ≤ v → ∀ s : State,
++      (199/100:ℝ) ≤ stateRatio s → stateRatio s ≤ 23/10 →
++      ‖startResponse (arrivalTest ell H) s v-invariantAverage (arrivalTest ell H)‖ < ε := by
++  have hf := arrivalTest_admissible hH hcompact ha hb hell hsupport
++  intro ε hε
++  obtain ⟨V,hV⟩ := source_compact_occupation_limit hf ε hε
++  obtain ⟨U,hU⟩ := eventually_atTop.mp ((Metric.tendsto_nhds.mp
++    (normalized_regeneration_occupation_limit hf)) _ hε)
++  obtain ⟨C,M,_,_,_,hsupp⟩ := hf.compactBound
++  refine ⟨max V (max U (M+1)),?_⟩
++  intro v hv s hl hu
++  cases s with
++  | inl s =>
++    rw [startResponse, ← evenResponse_eq_inclusive hf.measurable hf.compactBound]
++    exact hV v (le_trans (le_max_left _ _) hv) s hl hu
++  | inr s =>
++    have hm : M+1 ≤ v := (le_max_right _ _).trans ((le_max_right _ _).trans hv)
++    have hz := hsupp ((v,.inr s) : ℝ × State) (by change M < |v|; linarith [le_abs_self v])
++    change s.1 ≤ 23/10 at hu
++    rw [startResponse_odd hf s (by linarith), hz, zero_add, ←dist_eq_norm]
++    exact hU v ((le_max_left _ _).trans ((le_max_right _ _).trans hv))
++
+ theorem full_admitted_eq_response {H : FinitePathGeometry.Side → ℝ×ℝ → ℝ}
+     (hH : ∀ i,Continuous (H i)) (hcompact : ∀ i,HasCompactSupport (H i))
+     {a b ell : ℝ} (ha : 0 < a) (hb : 0 < b) (hell : 0 < ell)
+     (hsupport : ∀ i : FinitePathGeometry.Side,∀ r s : ℝ,r < a ∨ b < r → H i (r,s)=0)
+-    (s : EvenState) (v : ℝ) (hstart : (.inl s,0) ∈ arrivalSet v ell) :
+-    (∫ z,inverseReward v H z ∂occupation (admittedTilted v ell) (.inl s,0)) =
+-      evenResponse (arrivalTest ell H) s v := by
++    (s : State) (v : ℝ) (hstart : (s,0) ∈ arrivalSet v ell) :
++    (∫ z,inverseReward v H z ∂occupation (admittedTilted v ell) (s,0)) =
++      startResponse (arrivalTest ell H) s v := by
+   have htest := arrivalTest_admissible hH hcompact ha hb hell hsupport
+-  rw [admitted_tilted_occupation v ell (.inl s,0) hstart,← integral_indicator (arrivalSet_measurable v ell)]
++  rw [admitted_tilted_occupation v ell (s,0) hstart,← integral_indicator (arrivalSet_measurable v ell)]
+   have he : (fun y : CostState => arrivalTest ell H (v-y.2,y.1)) =
+       (arrivalSet v ell).indicator (inverseReward v H) := by
+     funext y
+     exact arrivalTest_shift_eq H v hell y
+   rw [← he]
+-  exact (evenResponse_eq_inclusive htest.measurable htest.compactBound s v).symm
++  rfl
+ 
+ theorem low_occupation_eq_expectation {H : FinitePathGeometry.Side → ℝ×ℝ → ℝ}
+     (hH : ∀ i,Continuous (H i)) (hcompact : ∀ i,HasCompactSupport (H i))
+@@ -184,9 +222,9 @@
+     (hH : ∀ i,Continuous (H i)) (hcompact : ∀ i,HasCompactSupport (H i))
+     {a b ell : ℝ} (ha : 0 < a) (hb : 0 < b) (hell : 1 ≤ ell)
+     (hsupport : ∀ i : Side,∀ r s : ℝ,r < a ∨ b < r → H i (r,s)=0) :
+-    ∀ ε : ℝ,0 < ε → ∃ B₀ : ℝ,0 < B₀ ∧ ∀ B : ℝ,B₀ ≤ B → ∀ v : ℝ,∀ s : EvenState,
+-      (199/100:ℝ) ≤ s.1 → s.1 ≤ 23/10 → currentExponent v (.inl s,0)=B →
+-      |continuousExpectation (inverseTest H) v ell ((Real.log B)^2) (.inl s,0)
++    ∀ ε : ℝ,0 < ε → ∃ B₀ : ℝ,0 < B₀ ∧ ∀ B : ℝ,B₀ ≤ B → ∀ v : ℝ,∀ s : State,
++      (199/100:ℝ) ≤ stateRatio s → stateRatio s ≤ 23/10 → currentExponent v (s,0)=B →
++      |continuousExpectation (inverseTest H) v ell ((Real.log B)^2) (s,0)
+         (sourceHorizon ((Real.log B)^2) B)-invariantAverage (arrivalTest ell H)| ≤ ε := by
+   intro ε hε
+   obtain ⟨C,hC,hremove⟩ := source_low_removal hH hcompact (K:=b) (fun i r s h => hsupport i r s (Or.inr h))
+@@ -207,19 +245,19 @@
+   have hBp : 0 < B := (Real.exp_pos 2).trans_le hBexp
+   have hlogB : 2 ≤ Real.log B := by simpa only [Real.log_exp] using Real.log_le_log (Real.exp_pos 2) hBexp
+   have hS : 0 < (Real.log B)^2 := by nlinarith
+-  have hstart : (.inl s,0) ∈ arrivalSet v ell := by change ell < currentExponent v (.inl s,0); rw [hcut]; linarith
++  have hstart : (s,0) ∈ arrivalSet v ell := by change ell < currentExponent v (s,0); rw [hcut]; linarith
+   have hv : V ≤ v := by
+-    have he : Real.exp v = B*s.1 := by
+-      change Real.exp (v-0)/s.1=B at hcut
++    have he : Real.exp v = B*stateRatio s := by
++      change Real.exp (v-0)/stateRatio s=B at hcut
+       rw [sub_zero] at hcut
+-      exact (div_eq_iff (show s.1 ≠ 0 by linarith [s.2])).mp hcut
++      exact (div_eq_iff (show stateRatio s ≠ 0 by linarith)).mp hcut
+     apply Real.exp_le_exp.mp
+     rw [he]
+-    have hBmul : B ≤ B*s.1 := by nlinarith
++    have hBmul : B ≤ B*stateRatio s := by nlinarith
+     exact hBV.trans hBmul
+   have hfull := full_admitted_eq_response hH hcompact ha hb (show 0 < ell by linarith) hsupport s v hstart
+   have hscale := source_scale_upper hBp s hsU hcut
+-  have hlow := low_occupation_eq_expectation hH hcompact v ell ((Real.log B)^2) B hell hS hBp (.inl s,0) hscale.2
++  have hlow := low_occupation_eq_expectation hH hcompact v ell ((Real.log B)^2) B hell hS hBp (s,0) hscale.2
+   have hrem := hBR B hBR' v ell s hsL hsU hell (by linarith) hcut
+   rw [hfull,hlow] at hrem
+   have hsmall : C/B ≤ ε/2 := by
+@@ -229,9 +267,9 @@
+   have hlimit := hV v hv s hsL hsU
+   rw [Real.norm_eq_abs] at hlimit
+   have htri := abs_sub_le
+-    (continuousExpectation (inverseTest H) v ell ((Real.log B)^2) (.inl s,0) (sourceHorizon ((Real.log B)^2) B))
+-    (evenResponse (arrivalTest ell H) s v) (invariantAverage (arrivalTest ell H))
+-  rw [abs_sub_comm _ (evenResponse (arrivalTest ell H) s v)] at htri
++    (continuousExpectation (inverseTest H) v ell ((Real.log B)^2) (s,0) (sourceHorizon ((Real.log B)^2) B))
++    (startResponse (arrivalTest ell H) s v) (invariantAverage (arrivalTest ell H))
++  rw [abs_sub_comm _ (startResponse (arrivalTest ell H) s v)] at htri
+   linarith
+ 
+ end NumberTheoryLean.ContinuousLowOccupationLimit
+@@ -276,7 +314,7 @@
+     (hwScale w ((le_trans (le_max_right _ _) (le_max_right _ _)).trans hw)) hlogB hcomp
+   obtain ⟨hs,hr,_,hsize⟩ := source_node_bounds hBpos start hi h199 h23 hcons hcut
+   have hsS : start.ratio ≤ (Real.log B)^2 := by nlinarith
+-  obtain ⟨s,hsv,hcost⟩ := even_source_cost_state hs hi
++  obtain ⟨s,hsv,_,hcost⟩ := root_cost_state hs
+   have hcurrent := source_currentExponent hr hs hcons
+   rw [hcost,hcut] at hcurrent
+   have hc := hcontinuous B hBC' (Real.log start.gap) s
+@@ -286,7 +324,7 @@
+   dsimp only at hp
+   rw [← hidentity,hcost] at hp
+   have htri := abs_sub_le (familyValue H w ell ((Real.log B)^2) start)
+-    (continuousExpectation (inverseTest H) (Real.log start.gap) ell ((Real.log B)^2) (.inl s,0)
++    (continuousExpectation (inverseTest H) (Real.log start.gap) ell ((Real.log B)^2) (s,0)
+       (sourceHorizon ((Real.log B)^2) B)) (invariantAverage (arrivalTest ell H))
+   linarith
+ 
+--- a/Research/BaseOccupation.lean
++++ b/Research/BaseOccupation.lean
+@@ -14,6 +14,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate]
+ attribute [local instance] Classical.propDecidable
+ open BuchstabBridge ReferenceBenchmarkDecay NormalizedDeficits
+ 
+@@ -69,16 +70,16 @@
+   rw [← base_average]
+   exact clip_average baseTest_cont base_integrable
+ 
+-theorem base_summed {v : ℝ} {z : Node} (hB : 4 ≤ z.cutoff) (hi : z.side = .even)
++theorem base_summed {v : ℝ} {z : Node} (hB : 4 ≤ z.cutoff) (hi : Valid z.side z.ratio)
+     (hl : 199/100 ≤ z.ratio) (hu : z.ratio ≤ 23/10) (hc : Consistent z) :
+-    signedSum v z baseReward = total baseTest v z := by
+-  unfold signedSum total
++    orientedSum v z baseReward = total baseTest v z := by
++  rw [orientedSum_eq]
++  unfold total
+   apply Finset.sum_congr rfl
+   intro ps hp
+   have hpA : ActualPrimeHigh.uncappedAllowed v 2 z ps := (Finset.mem_filter.mp hp).2
+   have hr := ActualBoundaryDomain.boundary_gap_ge_two
+-    (ActualBoundaryDomain.source_boundary_domain hB le_rfl z hi hl hu hc rfl hpA)
+-  rw [source_parity_sign v z hi]
++    (ActualBoundaryDomain.root_boundary_domain hB le_rfl z hi hl hu hc rfl hpA)
+   unfold baseTest baseReward
+   cases (terminal v z ps).side <;> simp only [sideSign, basePayoff, benchmark,
+     lowerDeficit, upperDeficit, max_eq_right (by linarith : 1 ≤ (terminal v z ps).gap / 2)]
+--- a/Research/Family.lean
++++ b/Research/Family.lean
+@@ -14,6 +14,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate]
+ attribute [local instance] Classical.propDecidable
+ open ActualPrimeHigh SourceNodeCoordinates UncappedCompactMass
+ open LiteralPrimeOccupation LiteralUniformPrimeTail ActualBoundaryDomain SourceLowRemoval BuchstabBridge
+@@ -24,7 +25,7 @@
+   hd : 0 < d
+   hv : Tendsto v l atTop
+   hb : Tendsto (fun t => (Z t).cutoff) l atTop
+-  good : ∀ᶠ t in l, log (Z t).cutoff ≤ d * log (v t) ∧ (Z t).side = .even ∧
++  good : ∀ᶠ t in l, log (Z t).cutoff ≤ d * log (v t) ∧ Valid (Z t).side (Z t).ratio ∧
+     199/100 ≤ (Z t).ratio ∧ (Z t).ratio ≤ 23/10 ∧ Consistent (Z t)
+ 
+ theorem Family.compact_limit (h : Family l v Z d) {H : Payoff} (hH : Compact H) :
+@@ -37,15 +38,14 @@
+   rw [Real.dist_eq]
+   exact (hl _ _ hb hv hc _ hi h1 h2 hz rfl).trans_lt (by linarith)
+ 
+-theorem norm_nonneg {z : Node} (hi : z.side = .even) (hl : 199/100 ≤ z.ratio) : 0 ≤ norm z := by
+-  have hs : Valid z.side z.ratio := by rw [hi]; change 198/100 ≤ z.ratio; linarith
+-  exact div_nonneg (sq_nonneg _) (weight_pos hs).le
++theorem norm_nonneg {z : Node} (hi : Valid z.side z.ratio) (hl : 199/100 ≤ z.ratio) : 0 ≤ norm z := by
++  exact div_nonneg (sq_nonneg _) (weight_pos hi).le
+ 
+ variable [gate : Gate]
+ 
+ theorem Family.loss_upper (h : Family l v Z d) {σ : ℝ} (hs : |σ| ≤ 1)
+     {ε : ℝ} (hε : 0 < ε) :
+-    ∀ᶠ t in l, σ * (norm (Z t) * signedSum (v t) (Z t) (lossReward (v t))) <
++    ∀ᶠ t in l, σ * (norm (Z t) * orientedSum (v t) (Z t) (lossReward (v t))) <
+       σ * (4 * boundaryLoss gate.u / costMass) + ε := by
+   let b := σ * (4 * boundaryLoss gate.u / costMass) + ε
+   have hlim := upper_average gate.h₂ gate.h₃ hs
+@@ -60,7 +60,7 @@
+     (sum_le_upper hv hK hs he hb hi h1 h2 hz) (norm_nonneg hi h1)) hval
+ 
+ theorem Family.loss_limit (h : Family l v Z d) :
+-    Tendsto (fun t => norm (Z t) * signedSum (v t) (Z t) (lossReward (v t))) l
++    Tendsto (fun t => norm (Z t) * orientedSum (v t) (Z t) (lossReward (v t))) l
+       (𝓝 (4 * boundaryLoss gate.u / costMass)) := by
+   apply Metric.tendsto_nhds.mpr
+   intro ε hε
+@@ -70,7 +70,7 @@
+   constructor <;> linarith
+ 
+ omit gate in
+-theorem base_tail {z : Node} (v K : ℝ) (hb : 4 ≤ z.cutoff) (hi : z.side = .even)
++theorem base_tail {z : Node} (v K : ℝ) (hb : 4 ≤ z.cutoff) (hi : Valid z.side z.ratio)
+     (hl : 199/100 ≤ z.ratio) (hu : z.ratio ≤ 23/10) (hc : Consistent z) :
+     |total baseTest v z - total (clip K baseTest) v z| ≤
+       sieveA * exp 3 * (∑ ps ∈ uncappedPrefixes v 2 z,
+@@ -82,7 +82,7 @@
+   apply Finset.sum_le_sum
+   intro ps hp
+   have ha : uncappedAllowed v 2 z ps := (Finset.mem_filter.mp hp).2
+-  have hg := boundary_gap_ge_two (source_boundary_domain hb le_rfl z hi hl hu hc rfl ha)
++  have hg := boundary_gap_ge_two (root_boundary_domain hb le_rfl z hi hl hu hc rfl ha)
+   have hrat := uncapped_terminal_ratio_le_gap (by norm_num) hr hs hc (by linarith) ha
+   rw [← mul_sub, mul_left_comm (sieveA * exp 3)]
+   apply mul_le_mul_of_nonneg_left _ (prefixWeight_nonneg ps)
+@@ -95,7 +95,7 @@
+ 
+ omit gate in
+ theorem Family.base_limit (h : Family l v Z d) :
+-    Tendsto (fun t => norm (Z t) * signedSum (v t) (Z t) baseReward) l
++    Tendsto (fun t => norm (Z t) * orientedSum (v t) (Z t) baseReward) l
+       (𝓝 (4 * (8/3) / costMass)) := by
+   apply Metric.tendsto_nhds.mpr
+   intro ε hε
+@@ -133,8 +133,8 @@
+   linarith
+ 
+ theorem Family.correction_limit (h : Family l v Z d) :
+-    Tendsto (fun t => norm (Z t) * (signedSum (v t) (Z t) baseReward -
+-      signedSum (v t) (Z t) (lossReward (v t)))) l
++    Tendsto (fun t => norm (Z t) * (orientedSum (v t) (Z t) baseReward -
++      orientedSum (v t) (Z t) (lossReward (v t)))) l
+       (𝓝 (4 * (gate.u * boundaryI gate.u) / costMass)) := by
+   simp_rw [mul_sub]
+   convert h.base_limit.sub h.loss_limit using 2
+--- a/Research/LossApprox.lean
++++ b/Research/LossApprox.lean
+@@ -14,6 +14,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate]
+ attribute [local instance] Classical.propDecidable
+ 
+ -- 从上方逼近带符号的指标函数。参数 σ 取正负一可得到两个方向。
+--- a/Research/LossOccupation.lean
++++ b/Research/LossOccupation.lean
+@@ -13,6 +13,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate]
+ attribute [local instance] Classical.propDecidable
+ 
+ theorem limit_on_strip {u σ r s : ℝ} (hu : u < 3) (hs : 2 ≤ s) (hr : s < r/2)
+--- a/Research/LossPaths.lean
++++ b/Research/LossPaths.lean
+@@ -13,6 +13,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate]
+ attribute [local instance] Classical.propDecidable
+ open ActualPrimeHigh ReferenceHistoryAdmission ReferenceSourcePrimeSets
+ open SourceNodeCoordinates PrimeTiltGeometry
+@@ -108,17 +109,18 @@
+         (compactCutoff_spec 12).2.2.2 _ _ (Or.inr (by linarith)),zero_mul,mul_zero]
+ 
+ theorem sum_le_upper {v K σ : ℝ} (hv : 1 < v) (hK : 0 < K) (hs : |σ| ≤ 1)
+-    (he : primeError v K) {z : Node} (hz : 14 ≤ z.cutoff) (hi : z.side = .even)
++    (he : primeError v K) {z : Node} (hz : 14 ≤ z.cutoff) (hi : Valid z.side z.ratio)
+     (hl : 199/100 ≤ z.ratio) (hu : z.ratio ≤ 23/10) (hc : Consistent z) :
+-    σ * signedSum v z (lossReward v) ≤ total (upperTest gate.u σ K) v z := by
++    σ * orientedSum v z (lossReward v) ≤ total (upperTest gate.u σ K) v z := by
+   obtain ⟨hvz,hr,hg,_⟩ := source_node_bounds (by linarith : 0 < z.cutoff) z hi hl hu hc rfl
+   have ha : admittedEnd z := ⟨hc,by linarith,fun _ => Or.inr (hz.trans hg)⟩
+-  unfold signedSum total
++  rw [orientedSum_eq]
++  unfold total
+   rw [Finset.mul_sum]
+   apply Finset.sum_le_sum
+   intro ps hp
+   have hps : uncappedAllowed v 2 z ps := (Finset.mem_filter.mp hp).2
+-  rw [source_parity_sign v z hi, mul_left_comm]
++  rw [mul_left_comm]
+   exact mul_le_mul_of_nonneg_left (upper_at_node hv hK hs he (end_preserved ha hvz hr hps))
+     (prefixWeight_nonneg _)
+ 
+--- a/Research/Occupation.lean
++++ b/Research/Occupation.lean
+@@ -15,6 +15,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate]
+ attribute [local instance] Classical.propDecidable
+ 
+ abbrev Payoff := Side → ℝ × ℝ → ℝ
+@@ -92,9 +93,20 @@
+   exact (continuous_test_density h.cont h.compact (by norm_num : (0:ℝ)<1) hb
+     (by norm_num : (0:ℝ)<2) hs).1
+ 
++def orientedSum (v : ℝ) (z : Node) (f : Node → ℝ) := sideSign z.side * signedSum v z f
++
++theorem orientedSum_eq (v : ℝ) (z : Node) (f : Node → ℝ) :
++    orientedSum v z f = ∑ ps ∈ ActualPrimeHigh.uncappedPrefixes v 2 z,
++      prefixWeight ps * (sideSign (terminal v z ps).side * f (terminal v z ps)) := by
++  rw [orientedSum, signedSum, Finset.mul_sum]
++  apply Finset.sum_congr rfl
++  intro ps _
++  rw [terminal_side_sign]
++  ring
++
+ theorem Compact.limit {H : Payoff} (h : Compact H) (d ε : ℝ) (hd : 0 < d) (hε : 0 < ε) :
+     ∃ B₀ v₀ : ℝ, 0 < B₀ ∧ 1 < v₀ ∧ ∀ B v : ℝ, B₀ ≤ B → v₀ ≤ v →
+-      log B ≤ d * log v → ∀ z : Node, z.side = .even → 199/100 ≤ z.ratio →
++      log B ≤ d * log v → ∀ z : Node, Valid z.side z.ratio → 199/100 ≤ z.ratio →
+         z.ratio ≤ 23/10 → Consistent z → z.cutoff = B →
+         |norm z * total H v z - average H| ≤ ε := by
+   obtain ⟨b,hb,hs⟩ := h.support
+--- a/Research/ReferenceExpansion.lean
++++ b/Research/ReferenceExpansion.lean
+@@ -15,6 +15,7 @@
+ 
+ namespace JacobsthalResearch.Occupation
+ noncomputable section
++variable [ag : ArithmeticGate] [sc : Window]
+ attribute [local instance] Classical.propDecidable
+ open ReferenceCutoffRecurrence ReferenceSourcePrimeSets ReferenceMertens ReferenceEulerRecurrence ReferencePruning
+ open ReferenceProductsBasics ReferenceLocalResidual ReferenceDifferentiation SourceNodeCoordinates
+@@ -29,18 +30,40 @@
+   unfold survivorProduct
+   rw [Finset.prod_union (above_disjoint (highPrimes_above_boundary hv cl)), mul_comm]
+ 
+-theorem prefactor_norm {z : Node} (hi : z.side = .even) (hl : 199/100 ≤ z.ratio)
+-    (hc : Consistent z) : sourcePrefactor z.ratio * norm z = z.cutoff ^ 2 := by
+-  have hs : Valid z.side z.ratio := by rw [hi]; change 198/100 ≤ z.ratio; linarith
+-  have h1 : 1 < z.ratio := by linarith
+-  have hp := phiEven_pos h1
++open BuchstabBridge
++
++def multiplier (i : Side) : ℝ := match i with
++  | .even => 1
++  | .odd => 1/2
++
++def prefactor (i : Side) (s : ℝ) : ℝ := weight i s / s^2
++
++theorem prefactor_limit (i : Side) {s : ι → ℝ} (hs : Tendsto s l (𝓝 2)) :
++    Tendsto (fun t => prefactor i (s t)) l
++      (𝓝 (exp eulerMascheroniConstant * multiplier i)) := by
++  cases i with
++  | even =>
++    simpa only [Function.comp_def, sourcePrefactor_two, multiplier, mul_one] using!
++      sourcePrefactor_continuousAt.tendsto.comp hs
++  | odd =>
++    have hp : Tendsto (fun t => sieveA / (s t)^2) l
++        (𝓝 (exp eulerMascheroniConstant * multiplier .odd)) := by
++      rw [show exp eulerMascheroniConstant * multiplier .odd = sieveA / 2^2 by
++        unfold sieveA multiplier; ring]
++      exact tendsto_const_nhds.div (hs.pow 2) (by norm_num)
++    apply hp.congr'
++    filter_upwards [(tendsto_order.mp hs).2 3 (by norm_num)] with t ht
++    rw [prefactor, weight, phiOdd_initial ht.le]
++
++theorem prefactor_norm {z : Node} (hi : Valid z.side z.ratio) (hl : 199/100 ≤ z.ratio)
++    (hc : Consistent z) : prefactor z.side z.ratio * norm z = z.cutoff ^ 2 := by
++  have hp := weight_pos hi
+   have hr : 0 < z.ratio := by linarith
+-  rw [sourcePrefactor, norm, node_gap_eq hs hc rfl, hi, weight]
++  rw [prefactor, norm, node_gap_eq hi hc rfl]
+   field_simp
+ 
+ theorem Family.residual_limit (h : Family l v Z d) :
+     Tendsto (fun t => (Z t).cutoff^2 * signedSum (v t) (Z t) (sourceResidual (v t))) l (𝓝 0) := by
+-  let sc : Scale := ⟨2, 1, by norm_num, by norm_num, le_rfl⟩
+   apply Metric.tendsto_nhds.mpr
+   intro ε hε
+   obtain ⟨B,V,_,_,hr⟩ := sharp_signed_residual d (ε/2) h.hd (by positivity)
+@@ -61,17 +84,17 @@
+     z.side (z.gap/2) - referenceProduct (v^2) (z.cutoff/2) z.closed * parentBenchmark z.side z.ratio)
+ 
+ theorem reference_error_eq {v : ℝ} {z : Node} (hv : 1 < v) (hb : 14 ≤ z.cutoff)
+-    (hi : z.side = .even) (hl : 199/100 ≤ z.ratio) (hu : z.ratio ≤ 23/10) (hc : Consistent z) :
++    (hi : Valid z.side z.ratio) (hl : 199/100 ≤ z.ratio) (hu : z.ratio ≤ 23/10) (hc : Consistent z) :
+     referenceError v z =
+       (z.cutoff^2 * signedSum v z (sourceResidual v))/(4 * referenceProduct v 2 true) +
+-      sourcePrefactor z.ratio / 4 * (norm z * (signedSum v z baseReward -
++      prefactor z.side z.ratio / 4 * (norm z * (signedSum v z baseReward -
+         signedSum v z (lossReward v))) := by
+   obtain ⟨hs,hr,hg,_⟩ := source_node_bounds (by linarith : 0 < z.cutoff) z hi hl hu hc rfl
+   have h2 : 2 < z.cutoff := by linarith
+   have hp : 0 < referenceProduct v 2 true := availableProduct_pos _ _ _
+   have he := restricted_decomposition hv hs hr hc h2 (large_not_outside (hb.trans hg))
+   rw [nodeBenchmark, reference_product_split hv h2] at he
+-  rw [show sourcePrefactor z.ratio / 4 * (norm z * (signedSum v z baseReward -
++  rw [show prefactor z.side z.ratio / 4 * (norm z * (signedSum v z baseReward -
+         signedSum v z (lossReward v))) = z.cutoff^2 / 4 * (signedSum v z baseReward -
+         signedSum v z (lossReward v)) by rw [← prefactor_norm hi hl hc]; ring]
+   unfold referenceError
+@@ -79,20 +102,22 @@
+   linear_combination 4 * he
+ 
+ theorem Family.reference_limit (h : Family l v Z d)
+-    (hr : Tendsto (fun t => (Z t).ratio) l (𝓝 2)) :
+-    Tendsto (fun t => referenceError (v t) (Z t)) l
+-      (𝓝 (exp eulerMascheroniConstant * (gate.u * boundaryI gate.u / meanCost))) := by
+-  let sc : Scale := ⟨2, 1, by norm_num, by norm_num, le_rfl⟩
+-  have hp : Tendsto (fun t => sourcePrefactor (Z t).ratio) l (𝓝 (exp eulerMascheroniConstant)) := by
+-    simpa only [Function.comp_def, sourcePrefactor_two] using sourcePrefactor_continuousAt.tendsto.comp hr
+-  have ht := (h.residual_limit.div (h.boundary_limit.const_mul 4) (by norm_num)).add
+-    ((hp.div_const 4).mul h.correction_limit)
+-  rw [zero_div, zero_add, Cost.costMass_eq, show exp eulerMascheroniConstant / 4 *
+-    (4 * (gate.u * boundaryI gate.u) / meanCost) = exp eulerMascheroniConstant *
+-      (gate.u * boundaryI gate.u / meanCost) by ring] at ht
++    (hr : Tendsto (fun t => (Z t).ratio) l (𝓝 2)) (i : Side)
++    (hi : ∀ t, (Z t).side = i) :
++    Tendsto (fun t => sideSign i * referenceError (v t) (Z t)) l
++      (𝓝 (exp eulerMascheroniConstant * multiplier i * (gate.u * boundaryI gate.u / meanCost))) := by
++  have hp := prefactor_limit i hr
++  have ht := ((h.residual_limit.div (h.boundary_limit.const_mul 4) (by norm_num)).const_mul
++    (sideSign i)).add ((hp.div_const 4).mul h.correction_limit)
++  rw [zero_div, mul_zero, zero_add, Cost.costMass_eq,
++    show exp eulerMascheroniConstant * multiplier i / 4 *
++      (4 * (gate.u * boundaryI gate.u) / meanCost) = exp eulerMascheroniConstant *
++      multiplier i * (gate.u * boundaryI gate.u / meanCost) by ring] at ht
+   apply ht.congr'
+   filter_upwards [h.hb.eventually_ge_atTop 14, h.hv.eventually_gt_atTop 1, h.good] with t hb hv hg
+-  exact (reference_error_eq hv hb hg.2.1 hg.2.2.1 hg.2.2.2.1 hg.2.2.2.2).symm
++  rw [reference_error_eq hv hb hg.2.1 hg.2.2.1 hg.2.2.2.1 hg.2.2.2.2,
++    orientedSum, orientedSum, hi, Pi.div_apply]
++  ring
+ 
+ end
+ end JacobsthalResearch.Occupation

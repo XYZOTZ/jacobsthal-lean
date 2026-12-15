@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this version of the Lean formalization."
+title: "Improving the quadratic bound for Jacobsthal’s function"
+type: software
+authors:
+  - name: Astra
+    website: "https://github.com/AstraCrossing"
+repository-code: "https://github.com/XYZOTZ/jacobsthal-lean"
+version: "1.0.0"
+keywords:
+  - Lean
+  - Jacobsthal function
+  - sieve theory
+  - formal mathematics

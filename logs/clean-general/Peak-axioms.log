@@ -1,0 +1,13 @@
+'JacobsthalResearch.joint_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.canCover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.h_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.longest_prime_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.Kmax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.theorem199_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.compare_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.h_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.h_littleO_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.explicit_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.arbitrary_prime_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+公理检查通过，共 12 项声明

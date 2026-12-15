@@ -1,0 +1,354 @@
+[
+  {
+    "section": "主结论",
+    "entries": [
+      {
+        "ref": "1676",
+        "title": "全部整数起点",
+        "name": "Paper.all_integer_intervals",
+        "summary": "给定充分大的 k，可以先确定同一个区间长度 m。这一长度同时适用于全部符合条件的正整数 n 和全部整数起点 a。"
+      },
+      {
+        "ref": "1676",
+        "title": "Jacobsthal 函数的渐近上界",
+        "name": "Paper.jacobsthal_isBigO",
+        "summary": "h(k) 取遍至多含 k 个不同素因子的正整数。指数用有理数 3507/20000 表示，所有对数均为自然对数。"
+      },
+      {
+        "ref": "199",
+        "title": "双向筛法定理",
+        "name": "Paper.theorem199",
+        "summary": "式 (1626) 描述 log Y / log z 接近 2 时的情形。同一组门槛保证上下两个方向的估计，对所有整数余数选择同时成立。",
+        "statement": "Paper.Theorem199"
+      },
+      {
+        "ref": "200",
+        "title": "参考多项式与真实计数",
+        "name": "Paper.lemma200",
+        "summary": "式 (1631) 包含参考多项式展开和实际计数误差两部分。在第二部分先对全部余数选择取下确界，再对序列取下极限。",
+        "statement": "Paper.Lemma200"
+      },
+      {
+        "ref": "203",
+        "title": "从筛法推出原目标",
+        "name": "Sieve.corollary203",
+        "summary": "用定理 199 的下界与固定参数余量证明式 (1676)。独立定义沿用上游的区间上界。",
+        "statement": "ImprovedJacobsthal"
+      },
+      {
+        "ref": "合取",
+        "title": "三项结论的合取",
+        "name": "Paper.sieve_and_jacobsthal",
+        "summary": "把定理 199、引理 200 及式 (1676) 放在同一条定理里，便于检查是否还有未证明的输入。",
+        "statement": "ImprovedJacobsthal"
+      },
+      {
+        "ref": "1677",
+        "title": "连续覆盖的严格上界",
+        "name": "Paper.coverage",
+        "summary": "使用所有不超过 z 的素数，各自指定一个整数余数。对任意整数起点，能完全覆盖的长度严格小于给定上界。"
+      }
+    ]
+  },
+  {
+    "section": "区间与距离",
+    "entries": [
+      {
+        "ref": "1623",
+        "title": "区间中的整数个数",
+        "name": "Interval.interval_217535",
+        "summary": "每个素数允许一类余数出现至多一次。门槛同时适用于全部区间位置和集合。"
+      },
+      {
+        "ref": "201",
+        "title": "远距离的倒数和",
+        "name": "Distance.theorem201",
+        "summary": "对全部 Y ≥ T 同时成立。式 (1670) 的误差可用 24/(log T)² 控制。"
+      },
+      {
+        "ref": "1671",
+        "title": "幂次长度的倒数和",
+        "name": "Distance.theorem201_power",
+        "summary": "每个固定的实数 a > 1 均适用。上端取 T 的 a 次幂向下取整。"
+      },
+      {
+        "ref": "1670",
+        "title": "两种最高分的增量",
+        "name": "Distance.increments",
+        "summary": "涵盖固定余数与自由选择余数时的两种得分，以及两种最高分的增量。"
+      },
+      {
+        "ref": "1670",
+        "title": "实际整数的得分增量",
+        "name": "Distance.integer_increments",
+        "summary": "距离的指定余数由同一个整数 n 给出。对所有满足 T ≤ Y < n 的整数成立。"
+      },
+      {
+        "ref": "202",
+        "title": "带公差的区间上界",
+        "name": "Interval.corollary202",
+        "summary": "式 (1673) 只对不整除 Q 的素数要求余数限制。区间长度的门槛对所有正整数 Q 一致。"
+      },
+      {
+        "ref": "1674",
+        "title": "等差数列中的素数",
+        "name": "Interval.primes_in_progression",
+        "summary": "适用于实数区间 (x, x+y] 以及任意整数余数 b。门槛取决于 y/Q 的大小。"
+      },
+      {
+        "ref": "1675",
+        "title": "可容许集合的直径",
+        "name": "Interval.diameter_admissible",
+        "summary": "每个素数模数下至少缺少一类余数。结论给出最大元素与最小元素之差的下界。"
+      }
+    ]
+  },
+  {
+    "section": "参数与加强结果",
+    "entries": [
+      {
+        "ref": "147.4",
+        "title": "四组严格数值区间",
+        "name": "Precision.section147_table",
+        "summary": "Lean 用有理数运算和指数函数的上下界核对平均量、积分值以及两个筛法系数。"
+      },
+      {
+        "ref": "1625",
+        "title": "固定参数的正余量",
+        "name": "fixed_margin",
+        "summary": "λ = 2219/1000、a = 1/10000000。确认扣除 a 后仍然严格超过 43507/20000。"
+      },
+      {
+        "ref": "新增",
+        "title": "唯一最优的固定分界",
+        "name": "Precision.maximizer",
+        "summary": "只在式 (1625) 的固定分界族中比较。最优参数位于 2.21869624 与 2.218696241 之间，已证明严格唯一。"
+      },
+      {
+        "ref": "新增",
+        "title": "最优系数的上下界",
+        "name": "Paper.Kmax_attained",
+        "summary": "这族系数的最大值在开区间 (2, 3) 内取到，严格位于 2.17535032556622 与 2.17535032556623 之间。"
+      },
+      {
+        "ref": "新增",
+        "title": "最大系数的双向估计",
+        "name": "Paper.theorem199_peak",
+        "summary": "把定理 199 应用于最优分界。这个系数不依赖区间长度、素数上限或余数选择。"
+      },
+      {
+        "ref": "新增",
+        "title": "更高指数的小 o 结论",
+        "name": "Paper.h_littleO_refined",
+        "summary": "把 h(k) 除以指数为 0.17535032556622 的比较函数，所得比值趋于 0。"
+      },
+      {
+        "ref": "新增",
+        "title": "去掉隐含倍数",
+        "name": "Paper.explicit_intervals",
+        "summary": "取原目标的指数。对充分大的 k，直接将比较函数向下取整，即可用作区间长度。"
+      },
+      {
+        "ref": "新增",
+        "title": "任意素数的最长覆盖",
+        "name": "longest_prime_cover",
+        "summary": "每个起点都成立。至多 k 个素数各选一类余数，最长可以恰好覆盖 h(k) − 1 个连续整数。"
+      },
+      {
+        "ref": "新增",
+        "title": "更强的等差数列界",
+        "name": "Precision.refined_intervals",
+        "summary": "同样的分界改进式 (1673) 分母中的系数。"
+      },
+      {
+        "ref": "新增",
+        "title": "更强的连续覆盖界",
+        "name": "Precision.refined_coverage",
+        "summary": "对原稿式 (1677) 使用更大的指数 2.17535032556622。"
+      }
+    ]
+  },
+  {
+    "section": "实数长度与变化的参数",
+    "entries": [
+      {
+        "ref": "199",
+        "title": "实数长度下的统一筛法",
+        "name": "Moving.theorem199_uniform",
+        "summary": "Y 可以取任意正实数。只在统计整数个数时向下取整。分母和对数仍使用原来的 Y。"
+      },
+      {
+        "ref": "1631",
+        "title": "下极限的明确下界",
+        "name": "Paper.strong_lemma200",
+        "summary": "每个固定实数 a 都适用。两种方向的下极限分别至少为 E · (Kmax − Kλ + a) 和它的一半。"
+      },
+      {
+        "ref": "1631",
+        "title": "取消位移损失",
+        "name": "Paper.lemma200_zero",
+        "summary": "取 a = 0，按全部指定余数取下确界后的下极限仍然非负。"
+      },
+      {
+        "ref": "1632",
+        "title": "变化参数的系数极限",
+        "name": "Moving.reference_limit",
+        "summary": "a 可以从任意一侧趋向任意固定实数。系数取决于它的极限。"
+      },
+      {
+        "ref": "200",
+        "title": "引理 200 的统一参数版本",
+        "name": "Moving.lemma200_uniform",
+        "summary": "固定 λ 后，同一对 δ、z₀ 对给定紧集中的所有 a、全部允许的实数长度、两个方向和任意余数选择同时适用。"
+      },
+      {
+        "ref": "200",
+        "title": "包含端点的整段范围",
+        "name": "Moving.lemma200_interval",
+        "summary": "a 可在 0 到 1/100 之间任意变化，包括端点。无需假设 a 存在极限。"
+      },
+      {
+        "ref": "199",
+        "title": "还原定理 199 的原命题",
+        "name": "Moving.recover_theorem199",
+        "summary": "由实数长度处的最优系数推出独立声明的整数长度定理。",
+        "statement": "Paper.Theorem199"
+      },
+      {
+        "ref": "200",
+        "title": "还原引理 200 的原命题",
+        "name": "Moving.recover_lemma200",
+        "summary": "把变化的参数固定，并把实数长度限制到整数。直接推出原式的两个极限结论。",
+        "statement": "Paper.Lemma200"
+      }
+    ]
+  },
+  {
+    "section": "定义与证明步骤",
+    "entries": [
+      {
+        "ref": "定义",
+        "title": "上游的区间定义",
+        "name": "OAI.Erdos970.NumberTheoryLean.Targets.IsJacobsthalBound",
+        "summary": "对每个正整数 n，使用不同素因子组成的集合计数。互素条件使用整数的绝对值。"
+      },
+      {
+        "ref": "定义",
+        "title": "最小区间长度",
+        "name": "j_isLeast",
+        "summary": "对每个正整数 n，j(n) 是满足条件的最小正整数。"
+      },
+      {
+        "ref": "定义",
+        "title": "最大值确实取到",
+        "name": "h_isGreatest",
+        "summary": "证明 h(k) 是相关长度集合的最大值，包含 k = 0 的情形。"
+      },
+      {
+        "ref": "定义",
+        "title": "两种表述等价",
+        "name": "bound_iff_h_le",
+        "summary": "上游区间定义与 h(k) ≤ m 逐项等价。"
+      },
+      {
+        "ref": "1624",
+        "title": "任意整数余数的计数",
+        "name": "Paper.count_eq",
+        "summary": "将从 1 到 Y 的直接计数与筛法中使用的计数精确对应。",
+        "statement": "Paper.N"
+      },
+      {
+        "ref": "1630",
+        "title": "递归式与路径和一致",
+        "name": "Paper.recurrence_eq",
+        "summary": "按可用素数个数归纳，核对每一步保留条件与起始方向。",
+        "statement": "Paper.P"
+      },
+      {
+        "ref": "1631",
+        "title": "导数权重",
+        "name": "Paper.phi_eq",
+        "summary": "在 2 的一个邻域中，原稿直接定义的导数权重与路径极限中使用的权重相等。",
+        "statement": "Paper.φ"
+      },
+      {
+        "ref": "146",
+        "title": "从上界开始的访问估计",
+        "name": "Visit.moving_missing_visit",
+        "summary": "处理交替计算从上界开始时，整段历史未到达指定区域的事件。"
+      },
+      {
+        "ref": "147.1",
+        "title": "Dickman 函数积分",
+        "name": "DickmanIntegral.rho_integral_exact",
+        "summary": "用两个积分变换的乘积恒等式求出 Dickman 函数积分。"
+      },
+      {
+        "ref": "147.1",
+        "title": "平均量的闭式",
+        "name": "Cost.costMass_eq",
+        "summary": "把上游使用的平均量精确化为 4E(E−1)−1，其中 E 是欧拉常数的指数。"
+      },
+      {
+        "ref": "147",
+        "title": "边界修正的单积分",
+        "name": "boundaryLoss_eq",
+        "summary": "比较两种分界，用被排除节点的局部贡献计算修正量。"
+      },
+      {
+        "ref": "1631",
+        "title": "参考多项式的展开",
+        "name": "Sieve.expansion",
+        "summary": "第一行的极限，适用于两种起始方向及所有固定的允许分界。"
+      },
+      {
+        "ref": "1659",
+        "title": "停止时的带符号不等式",
+        "name": "OAI.Erdos970.NumberTheoryLean.LiteralCountErrorLedger.oriented_stopped_bound",
+        "summary": "停止只发生在计算下界的节点。乘上起始符号后，停止项具有相同方向。"
+      },
+      {
+        "ref": "148",
+        "title": "真正的计数误差",
+        "name": "OAI.Erdos970.Erdos970Final.scaled_survivor_error",
+        "summary": "与停止规则、整条历史的事件估计及算术误差相结合，得到对所有余数统一的控制。"
+      },
+      {
+        "ref": "148",
+        "title": "有限范围的直接比较",
+        "name": "Sieve.direct_comparison",
+        "summary": "直接使用算术估计时分界在 2 与 7/3 之间。系数的单调性把结果推广到整个范围。"
+      },
+      {
+        "ref": "1631",
+        "title": "真实计数与参考值的顺序",
+        "name": "Sieve.reference_order",
+        "summary": "固定 a > 0 时使用严格余量，得到对全部余数最终成立的单边比较。"
+      },
+      {
+        "ref": "1678",
+        "title": "临界长度上的剩余数量",
+        "name": "Sieve.critical_survivors",
+        "summary": "对任一小于 Kλ − C 的主系数，先固定门槛，再允许任意余数选择。"
+      },
+      {
+        "ref": "1679",
+        "title": "大素因子的影响",
+        "name": "critical_deletion",
+        "summary": "控制单个大素因子额外覆盖的个数。"
+      },
+      {
+        "ref": "1676",
+        "title": "从临界长度推出上界",
+        "name": "jacobsthal_of_critical",
+        "summary": "本步骤接受临界下界作为显式输入。最终定理已经证明并使用这一输入。"
+      },
+      {
+        "ref": "1676",
+        "title": "一般对数指数",
+        "name": "Sieve.h_power",
+        "summary": "对每个固定 0 < C < Kλ，得到指数 C − 2 的 Jacobsthal 上界。"
+      }
+    ]
+  }
+]

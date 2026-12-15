@@ -1,0 +1,10 @@
+'JacobsthalResearch.Sieve.model_shift_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.reference_gain_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.remainder_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.remainder_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.expansion_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.strong_lemma200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Paper.lemma200_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+公理检查通过，共 9 项声明

@@ -1,0 +1,6 @@
+'JacobsthalResearch.improved_jacobsthal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.h_017535' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.all_integer_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.jacobsthal_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.coverage_217535' depends on axioms: [propext, Classical.choice, Quot.sound]
+公理检查通过，共 5 项声明

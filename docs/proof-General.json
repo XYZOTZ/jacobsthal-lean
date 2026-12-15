@@ -1,0 +1,540 @@
+{
+  "environment": {
+    "declarations": 17866,
+    "modulesWithDeclarations": 866,
+    "theorems": 14899,
+    "namedBySource": {
+      "上游原模块": 7056,
+      "上游模块的推广版本": 2679,
+      "本工程模块": 442,
+      "本工程的双向推广": 105
+    },
+    "edges": 89886,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "targets": {
+    "declarations": 11689,
+    "modulesWithDeclarations": 764,
+    "theorems": 9645,
+    "namedBySource": {
+      "上游原模块": 4773,
+      "上游模块的推广版本": 2054,
+      "本工程模块": 390,
+      "本工程的双向推广": 98
+    },
+    "edges": 64972,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "byName": {
+    "JacobsthalResearch.Paper.theorem199": {
+      "declarations": 11299,
+      "modulesWithDeclarations": 730,
+      "theorems": 9332,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 161,
+        "本工程的双向推广": 98
+      },
+      "edges": 62976,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.lemma200": {
+      "declarations": 11323,
+      "modulesWithDeclarations": 730,
+      "theorems": 9347,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 171,
+        "本工程的双向推广": 98
+      },
+      "edges": 63144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.sieve_and_jacobsthal": {
+      "declarations": 11393,
+      "modulesWithDeclarations": 738,
+      "theorems": 9404,
+      "namedBySource": {
+        "上游原模块": 4767,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 199,
+        "本工程的双向推广": 98
+      },
+      "edges": 63457,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.jacobsthal_isBigO": {
+      "declarations": 11341,
+      "modulesWithDeclarations": 736,
+      "theorems": 9374,
+      "namedBySource": {
+        "上游原模块": 4773,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 173,
+        "本工程的双向推广": 98
+      },
+      "edges": 63114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.all_integer_intervals": {
+      "declarations": 11325,
+      "modulesWithDeclarations": 735,
+      "theorems": 9361,
+      "namedBySource": {
+        "上游原模块": 4767,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 170,
+        "本工程的双向推广": 98
+      },
+      "edges": 63080,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.coverage": {
+      "declarations": 11294,
+      "modulesWithDeclarations": 732,
+      "theorems": 9336,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 164,
+        "本工程的双向推广": 98
+      },
+      "edges": 62984,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Sieve.h_power_01753501": {
+      "declarations": 11341,
+      "modulesWithDeclarations": 735,
+      "theorems": 9374,
+      "namedBySource": {
+        "上游原模块": 4773,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 173,
+        "本工程的双向推广": 98
+      },
+      "edges": 63114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Precision.section147_table": {
+      "declarations": 53,
+      "modulesWithDeclarations": 5,
+      "theorems": 43,
+      "namedBySource": {
+        "本工程模块": 27
+      },
+      "edges": 134,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Precision.maximizer": {
+      "declarations": 66,
+      "modulesWithDeclarations": 7,
+      "theorems": 53,
+      "namedBySource": {
+        "本工程模块": 34
+      },
+      "edges": 178,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Precision.refined_power": {
+      "declarations": 11364,
+      "modulesWithDeclarations": 738,
+      "theorems": 9393,
+      "namedBySource": {
+        "上游原模块": 4773,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 189,
+        "本工程的双向推广": 98
+      },
+      "edges": 63175,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.theorem199_peak": {
+      "declarations": 11343,
+      "modulesWithDeclarations": 734,
+      "theorems": 9368,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 189,
+        "本工程的双向推广": 98
+      },
+      "edges": 63116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.strong_lemma200": {
+      "declarations": 11371,
+      "modulesWithDeclarations": 735,
+      "theorems": 9385,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 201,
+        "本工程的双向推广": 98
+      },
+      "edges": 63307,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.lemma200_zero": {
+      "declarations": 11372,
+      "modulesWithDeclarations": 735,
+      "theorems": 9386,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 202,
+        "本工程的双向推广": 98
+      },
+      "edges": 63327,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Moving.theorem199_uniform": {
+      "declarations": 11358,
+      "modulesWithDeclarations": 737,
+      "theorems": 9382,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 204,
+        "本工程的双向推广": 98
+      },
+      "edges": 63188,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Moving.lemma200_uniform": {
+      "declarations": 11401,
+      "modulesWithDeclarations": 740,
+      "theorems": 9410,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 224,
+        "本工程的双向推广": 98
+      },
+      "edges": 63540,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Moving.lemma200_interval": {
+      "declarations": 11402,
+      "modulesWithDeclarations": 740,
+      "theorems": 9411,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 225,
+        "本工程的双向推广": 98
+      },
+      "edges": 63555,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Moving.recover_theorem199": {
+      "declarations": 11382,
+      "modulesWithDeclarations": 739,
+      "theorems": 9389,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 209,
+        "本工程的双向推广": 98
+      },
+      "edges": 63296,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Moving.recover_lemma200": {
+      "declarations": 11407,
+      "modulesWithDeclarations": 740,
+      "theorems": 9412,
+      "namedBySource": {
+        "上游原模块": 4749,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 225,
+        "本工程的双向推广": 98
+      },
+      "edges": 63579,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.h_littleO_refined": {
+      "declarations": 11393,
+      "modulesWithDeclarations": 740,
+      "theorems": 9413,
+      "namedBySource": {
+        "上游原模块": 4773,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 199,
+        "本工程的双向推广": 98
+      },
+      "edges": 63251,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.explicit_intervals": {
+      "declarations": 11394,
+      "modulesWithDeclarations": 740,
+      "theorems": 9414,
+      "namedBySource": {
+        "上游原模块": 4773,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 200,
+        "本工程的双向推广": 98
+      },
+      "edges": 63258,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Paper.arbitrary_prime_cover": {
+      "declarations": 11397,
+      "modulesWithDeclarations": 741,
+      "theorems": 9416,
+      "namedBySource": {
+        "上游原模块": 4773,
+        "上游模块的推广版本": 2054,
+        "本工程模块": 202,
+        "本工程的双向推广": 98
+      },
+      "edges": 63265,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.longest_prime_cover": {
+      "declarations": 26,
+      "modulesWithDeclarations": 4,
+      "theorems": 20,
+      "namedBySource": {
+        "上游原模块": 6,
+        "本工程模块": 8
+      },
+      "edges": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Interval.interval_217535": {
+      "declarations": 11300,
+      "modulesWithDeclarations": 732,
+      "theorems": 9341,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 170,
+        "本工程的双向推广": 98
+      },
+      "edges": 62981,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Distance.theorem201": {
+      "declarations": 11358,
+      "modulesWithDeclarations": 737,
+      "theorems": 9385,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 201,
+        "本工程的双向推广": 98
+      },
+      "edges": 63157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Distance.theorem201_power": {
+      "declarations": 11362,
+      "modulesWithDeclarations": 737,
+      "theorems": 9389,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 205,
+        "本工程的双向推广": 98
+      },
+      "edges": 63181,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Distance.increments": {
+      "declarations": 11389,
+      "modulesWithDeclarations": 737,
+      "theorems": 9409,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 219,
+        "本工程的双向推广": 98
+      },
+      "edges": 63273,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Distance.integer_increments": {
+      "declarations": 11390,
+      "modulesWithDeclarations": 737,
+      "theorems": 9410,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 220,
+        "本工程的双向推广": 98
+      },
+      "edges": 63279,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Interval.corollary202": {
+      "declarations": 11306,
+      "modulesWithDeclarations": 734,
+      "theorems": 9347,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 176,
+        "本工程的双向推广": 98
+      },
+      "edges": 62999,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Interval.primes_in_progression": {
+      "declarations": 11317,
+      "modulesWithDeclarations": 735,
+      "theorems": 9357,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 185,
+        "本工程的双向推广": 98
+      },
+      "edges": 63026,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "JacobsthalResearch.Interval.diameter_admissible": {
+      "declarations": 11307,
+      "modulesWithDeclarations": 733,
+      "theorems": 9348,
+      "namedBySource": {
+        "上游原模块": 4750,
+        "上游模块的推广版本": 2051,
+        "本工程模块": 175,
+        "本工程的双向推广": 98
+      },
+      "edges": 63000,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

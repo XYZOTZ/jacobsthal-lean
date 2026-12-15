@@ -1,0 +1,4277 @@
+{
+  "prefix": "OAI.NumberTheory.Jacobsthal.",
+  "internal": {
+    "Analysis.ActualLossDensity": [
+      "Estimates.BoundaryRadialCoefficient",
+      "Estimates.OmissionSeries",
+      "Estimates.StandardBoundaryCoefficient"
+    ],
+    "Analysis.BonferroniDensity": [
+      "Estimates.BonferroniBlocks"
+    ],
+    "Analysis.BoundaryProductLimit": [
+      "Estimates.ReferenceProductErrors"
+    ],
+    "Analysis.CanonicalBadCompact": [
+      "Probability.CompletedMarkEvents"
+    ],
+    "Analysis.CompactCorrectionLimit": [
+      "Harmonic.CompactAnomalyTest"
+    ],
+    "Analysis.CompactSmallCountErrors": [
+      "Estimates.LargeGapCountErrors"
+    ],
+    "Analysis.CompactTestMeasurable": [
+      "Partitions.CompactTestGeometry"
+    ],
+    "Analysis.ContinuousCorrectionLimit": [
+      "Estimates.BoundaryRadialCoefficient",
+      "Estimates.CorrectionStateSections",
+      "Estimates.CorrectionUniformTruncation"
+    ],
+    "Analysis.ContinuousHighRemoval": [
+      "Estimates.LogSquaredDecay",
+      "Paths.HighPrefixBounds"
+    ],
+    "Analysis.ContinuousQRecurrence": [
+      "Estimates.GateIterates"
+    ],
+    "Analysis.ContinuousReference": [
+      "Estimates.BoundaryGateSets"
+    ],
+    "Analysis.CorrectedCompactTransfer": [
+      "Paths.FlaggedHarmonicTransform",
+      "Probability.SourceCompactCoupling"
+    ],
+    "Analysis.CorrectionWeightedIntegral": [
+      "Estimates.CorrectionEnvelope"
+    ],
+    "Analysis.DeficitIntegralValues": [
+      "Estimates.InvariantFiniteness"
+    ],
+    "Analysis.DensityComparison": [
+      "Probability.StateKernelInvariance"
+    ],
+    "Analysis.DensityConservation": [
+      "Estimates.InvariantFiniteness"
+    ],
+    "Analysis.HarmonicReferenceMeasure": [
+      "Estimates.WeightedMonotoneBound",
+      "Primes.HighPrimeRemoval"
+    ],
+    "Analysis.ImplicitDerivatives": [
+      "Estimates.BivariateCalculus"
+    ],
+    "Analysis.IntegralDifferenceBound": [],
+    "Analysis.JointModelDensity": [
+      "Estimates.JointModelCount",
+      "Sieve.OddEulerCorrection"
+    ],
+    "Analysis.LipschitzMeasureQuadrature": [
+      "Estimates.WeightedMonotoneBound"
+    ],
+    "Analysis.LiteralCompactRemoval": [
+      "Partitions.SourceNodeCoordinates",
+      "Primes.LiteralUniformPrimeTail"
+    ],
+    "Analysis.LocalZeroLogDerivative": [
+      "Primes.UniformDirichletBasepoint"
+    ],
+    "Analysis.NormalizedCollisionSmallness": [
+      "Estimates.UniformCollisionError"
+    ],
+    "Analysis.OmissionForceIntegral": [
+      "Estimates.OmissionSeries"
+    ],
+    "Analysis.OrderedTriangleFubini": [
+      "Partitions.BoundedRectangleFubini"
+    ],
+    "Analysis.PairDensityExpansion": [
+      "Partitions.IntervalPairCount",
+      "Primes.PrimeHitRepresentative"
+    ],
+    "Analysis.PaperContinuousCorrection": [
+      "Estimates.CorrectionFloorRemainder"
+    ],
+    "Analysis.PatternErrorNormalization": [
+      "Estimates.PatternCardGrowth",
+      "Estimates.SourceExtensionScale"
+    ],
+    "Analysis.RawCompactPlacement": [
+      "Paths.RawFullHitIncreasing"
+    ],
+    "Analysis.RealCoefficientNormalization": [
+      "Harmonic.ComplexSquareScaling"
+    ],
+    "Analysis.RetainedNormalizedReward": [
+      "Partitions.SourceNodeCoordinates"
+    ],
+    "Analysis.RieszIntegralRepresentation": [
+      "Estimates.RieszTermCalculus"
+    ],
+    "Analysis.RieszMajorantIntegrals": [
+      "Estimates.RieszCauchy"
+    ],
+    "Analysis.ScalarMassContinuity": [
+      "Estimates.ScalarTailRecurrence"
+    ],
+    "Analysis.SmallModelMeasure": [
+      "Estimates.SmallModelSourceScales"
+    ],
+    "Analysis.SourceBadCompactOccurrence": [
+      "Paths.NearPrefixOccurrence",
+      "Probability.CompletedMarkEvents"
+    ],
+    "Analysis.SourceCompactErrorMass": [
+      "Partitions.GeometricTotalBoxMass",
+      "Probability.ActualUnlistedEvent"
+    ],
+    "Analysis.SourceCompactSingletons": [
+      "Estimates.RepeatedPositionNeighbors",
+      "Probability.RepeatedWordEvents"
+    ],
+    "Analysis.SourceProductLimit": [
+      "Estimates.SourceCenteredGap"
+    ],
+    "Analysis.SourceReferenceLimit": [
+      "Estimates.SourceParentBenchmark",
+      "Estimates.SourceReferenceRemainders"
+    ],
+    "Analysis.TerminalForceIntegral": [
+      "Estimates.ScalarTailRecurrence"
+    ],
+    "Analysis.ThirdMovingIntegrals": [
+      "Probability.ThirdInnerKernel"
+    ],
+    "Analysis.ThresholdFubini": [
+      "Estimates.BoundedLossTerms"
+    ],
+    "Analysis.TripleWeightDensity": [
+      "Estimates.HarmonicConditioning",
+      "Estimates.SourceInitialDiscard"
+    ],
+    "Analysis.UncappedCompactMass": [
+      "Estimates.PositiveGapMajorant"
+    ],
+    "Analysis.VariableUpperIntegral": [],
+    "Analysis.WeightFutureIntegrals": [
+      "Estimates.PairedDeficitPositivity",
+      "Sieve.BuchstabBridge"
+    ],
+    "Analysis.WeightIntegrals": [
+      "Paths.FiniteHistorySupport"
+    ],
+    "Conclusions.IteratedLogBound": [
+      "Conclusions.IteratedLogBudget",
+      "Conclusions.IteratedLogFinite",
+      "Conclusions.JacobsthalFromRootLower",
+      "Conclusions.SourceRootCompletion"
+    ],
+    "Conclusions.IteratedLogBudget": [
+      "Conclusions.IteratedLogScales"
+    ],
+    "Conclusions.IteratedLogFinite": [
+      "Conclusions.IteratedLogScales",
+      "Conclusions.JacobsthalFinite"
+    ],
+    "Conclusions.IteratedLogModel": [
+      "Model"
+    ],
+    "Conclusions.IteratedLogScales": [
+      "Conclusions.IteratedLogModel",
+      "Conclusions.JacobsthalBudgetSeparation"
+    ],
+    "Conclusions.JacobsthalBudgetSeparation": [
+      "Conclusions.JacobsthalSurvivorScale",
+      "Conclusions.JacobsthalTerminalScales",
+      "Sieve.ClosedEulerIndividualUpper"
+    ],
+    "Conclusions.JacobsthalDeletionBudget": [
+      "Conclusions.JacobsthalProgressionLength"
+    ],
+    "Conclusions.JacobsthalFinite": [
+      "Conclusions.Targets"
+    ],
+    "Conclusions.JacobsthalFromRootLower": [
+      "Conclusions.JacobsthalBudgetSeparation",
+      "Conclusions.JacobsthalFinite",
+      "Estimates.RootCutoffSurvivors"
+    ],
+    "Conclusions.JacobsthalProgressionLength": [
+      "Conclusions.JacobsthalSourceRounding"
+    ],
+    "Conclusions.JacobsthalSourceRounding": [
+      "Sieve.ResidueCountDifference"
+    ],
+    "Conclusions.JacobsthalSourceScale": [
+      "Estimates.MovingLocalReference"
+    ],
+    "Conclusions.JacobsthalSurvivorScale": [
+      "Conclusions.JacobsthalSourceRounding"
+    ],
+    "Conclusions.JacobsthalTerminalScales": [
+      "Conclusions.JacobsthalDeletionBudget",
+      "Estimates.CorrectionFloorRemainder"
+    ],
+    "Conclusions.QuadraticBound": [
+      "Conclusions.JacobsthalFromRootLower",
+      "Conclusions.SourceRootCompletion"
+    ],
+    "Conclusions.SourceRootCompletion": [
+      "Estimates.SourceRootErrorLower",
+      "Paths.SourceStoppedCorrection"
+    ],
+    "Conclusions.Targets": [
+      "Model"
+    ],
+    "Estimates.ActualCollisionBound": [
+      "Primes.BadPrimeProduct",
+      "Primes.PrimeRationalList",
+      "Probability.PreciseIncidenceMoment",
+      "Sieve.LargePrimeDivisors"
+    ],
+    "Estimates.ActualModelTargets": [
+      "Partitions.EffectiveCommonInterval",
+      "Sieve.ResidueProjection",
+      "Sieve.ResidueTailUpper"
+    ],
+    "Estimates.ActualOddPairLink": [
+      "Renewal.OddPairCycleGrouping"
+    ],
+    "Estimates.ActualPatternClass": [
+      "Estimates.SmallModelSourceScales"
+    ],
+    "Estimates.ActualPointSlopes": [
+      "Estimates.SourceExtensionScale",
+      "Partitions.EdgeBinBounds",
+      "Partitions.SourceIntervalReplacement",
+      "Primes.SourcePrimeSampleBound",
+      "Sieve.CRTPrimeCost",
+      "Sieve.FrozenSieveMean",
+      "Sieve.OriginalCofactorPoints"
+    ],
+    "Estimates.ActualRegularAdmission": [
+      "Partitions.RegularityDefectPartition"
+    ],
+    "Estimates.ActualSourceInverse": [
+      "Partitions.ActualBoxHarmonicInverse",
+      "Partitions.ActualBoxList"
+    ],
+    "Estimates.ActualUnalignedIncidence": [
+      "Analysis.NormalizedCollisionSmallness",
+      "Primes.PrimeBinRationalList"
+    ],
+    "Estimates.ActualUnitClasses": [
+      "Sieve.RealCoprimeResidueCount"
+    ],
+    "Estimates.AdmittedHighRemoval": [
+      "Analysis.ContinuousHighRemoval",
+      "Paths.FlaggedHarmonicPaths"
+    ],
+    "Estimates.BivariateCalculus": [],
+    "Estimates.BivariateMonomialIndex": [],
+    "Estimates.BonferroniBlocks": [
+      "Sieve.IntervalBoundingSieve"
+    ],
+    "Estimates.BoundaryGateSets": [
+      "Analysis.IntegralDifferenceBound",
+      "Analysis.VariableUpperIntegral",
+      "Estimates.ReferenceWeightedQuadrature"
+    ],
+    "Estimates.BoundaryRadialCoefficient": [
+      "Harmonic.WeightedAnomalyConvergence"
+    ],
+    "Estimates.BoundaryReferenceConvergence": [
+      "Analysis.ContinuousReference",
+      "Primes.BoundaryPrimeStep",
+      "Primes.ReferenceSourcePrimeSets"
+    ],
+    "Estimates.BoundedLossTerms": [
+      "Analysis.OrderedTriangleFubini"
+    ],
+    "Estimates.CandidateExceptionMass": [
+      "Partitions.GeometricRangeInverse",
+      "Primes.LatePrimeRatio"
+    ],
+    "Estimates.CandidateLengthBand": [
+      "Paths.SourceStopWindow",
+      "Paths.StopLengthBandGeometry",
+      "Primes.PrimeProductLogCoordinates"
+    ],
+    "Estimates.CanonicalCorrectionSum": [
+      "Partitions.ActualRepeatedBinStep",
+      "Paths.ActualOwnerLocalComparison",
+      "Paths.CanonicalKeyWitness"
+    ],
+    "Estimates.CanonicalCoupledHistories": [
+      "Paths.FlaggedSourceStart"
+    ],
+    "Estimates.CanonicalCrossingTail": [
+      "Paths.CanonicalHighRatioVisit",
+      "Paths.GeometricRegularWords"
+    ],
+    "Estimates.CanonicalKeyReference": [
+      "Paths.FiniteBoxWordMass"
+    ],
+    "Estimates.CanonicalPairCylinders": [
+      "Probability.CanonicalPairHitEvents"
+    ],
+    "Estimates.CoefficientHeightChoice": [],
+    "Estimates.ConditionalPatternCounts": [
+      "Estimates.SmallModelSourceScales"
+    ],
+    "Estimates.ConsecutivePowerProjection": [
+      "Paths.ConsecutivePairStop"
+    ],
+    "Estimates.CorrectionEnvelope": [
+      "Harmonic.CompactAnomalyTest",
+      "Renewal.OccupationDensityIntegral"
+    ],
+    "Estimates.CorrectionFloorRemainder": [
+      "Analysis.ContinuousCorrectionLimit",
+      "Conclusions.JacobsthalSourceScale",
+      "Harmonic.AuxiliaryPolynomialLifting",
+      "Partitions.BoxInflation"
+    ],
+    "Estimates.CorrectionStateSections": [
+      "Analysis.CorrectionWeightedIntegral"
+    ],
+    "Estimates.CorrectionUniformTruncation": [
+      "Analysis.CompactCorrectionLimit"
+    ],
+    "Estimates.CountErrorRemainder": [
+      "Analysis.CompactSmallCountErrors"
+    ],
+    "Estimates.CoupledBoundaryBounds": [
+      "Probability.CouplingLabelEvents"
+    ],
+    "Estimates.DisjointBlockExpansion": [
+      "Analysis.BonferroniDensity"
+    ],
+    "Estimates.DivisibleInflection": [
+      "Harmonic.PolynomialLocalGraph",
+      "Partitions.InflectionTransport",
+      "Paths.AffineBranch"
+    ],
+    "Estimates.EffectiveAvoidance": [
+      "Partitions.EffectiveCoordinateUnits"
+    ],
+    "Estimates.EffectiveNumerator": [
+      "Sieve.AlignedCofactorSplit"
+    ],
+    "Estimates.EffectiveProgression": [
+      "Partitions.ActualCoordinateBlocks",
+      "Partitions.EffectiveCoordinates"
+    ],
+    "Estimates.EffectiveSurvivors": [
+      "Sieve.HypotheticalCofactorHit"
+    ],
+    "Estimates.EndpointSoftConclusion": [
+      "Partitions.GeometricSelectionHardMass"
+    ],
+    "Estimates.EvenInverseBands": [
+      "Analysis.DensityComparison",
+      "Partitions.BandShiftTransport"
+    ],
+    "Estimates.EvenThresholdVolume": [
+      "Partitions.EvenThresholdGeometry"
+    ],
+    "Estimates.FactorDividesAbscissa": [
+      "Harmonic.LinearPolynomialForm",
+      "Sieve.DivisorLogGrowth"
+    ],
+    "Estimates.FiniteMonotoneComparison": [],
+    "Estimates.FinitePairOccurrence": [
+      "Probability.FiniteHistoryPairLaw"
+    ],
+    "Estimates.FiniteSampleSpace": [],
+    "Estimates.FirstIsolatedPosition": [
+      "Paths.GeometricRegularWords"
+    ],
+    "Estimates.FirstOmissionAntichain": [
+      "Primes.BoundaryPrimeMass"
+    ],
+    "Estimates.FrozenSuffixData": [
+      "Paths.ActualNearFullStopGroup"
+    ],
+    "Estimates.FullEndpointData": [
+      "Paths.RawBoxRationalWitness",
+      "Probability.FullBoxVarianceGeometry",
+      "Sieve.EndpointCofactorSplit"
+    ],
+    "Estimates.FullPatternSurvivors": [
+      "Partitions.FullPatternCoordinates"
+    ],
+    "Estimates.FullReturnCylinders": [
+      "Paths.HistoryRestrictionAlgebra"
+    ],
+    "Estimates.FundamentalBlockEstimate": [
+      "Primes.PrimeDensityBlocks"
+    ],
+    "Estimates.GateIterates": [
+      "Analysis.ContinuousReference"
+    ],
+    "Estimates.GrowingFarTail": [
+      "Paths.ActualFlaggedCompact"
+    ],
+    "Estimates.HarmonicChangeOfVariable": [
+      "Paths.FiniteHistorySupport"
+    ],
+    "Estimates.HarmonicConditioning": [
+      "Paths.ActualSampleWitness"
+    ],
+    "Estimates.HarmonicLevelBound": [
+      "Sieve.SourcePairSieve"
+    ],
+    "Estimates.HeightBlockCount": [
+      "Primes.CanonicalTagPrimePartition"
+    ],
+    "Estimates.HypotheticalIndividualUpper": [
+      "Sieve.ResidueCountDifference"
+    ],
+    "Estimates.HypotheticalPairRows": [
+      "Primes.WeightedPrimeMultiplePairs",
+      "Sieve.HypotheticalResidues"
+    ],
+    "Estimates.HypotheticalSubbinLower": [
+      "Partitions.CommonSliceGeometry",
+      "Paths.TagPairBinding"
+    ],
+    "Estimates.InitialOddDraw": [
+      "Renewal.UniformCycleMoments"
+    ],
+    "Estimates.InvariantFiniteness": [
+      "Probability.FirstHitKernels"
+    ],
+    "Estimates.InverseWeightGrowth": [
+      "Paths.FiniteHistorySupport",
+      "Renewal.WeightDickmanComparison"
+    ],
+    "Estimates.IsolatedPowerOrdering": [
+      "Partitions.GeometricInverseGeometry"
+    ],
+    "Estimates.IsolatedSourceScales": [
+      "Primes.CrossingPrimeBin",
+      "Primes.PaperMissingPrimeWindow"
+    ],
+    "Estimates.JointModelCount": [
+      "Primes.ActualPrimeSelectors",
+      "Sieve.CoprimePositionSieve"
+    ],
+    "Estimates.JointReturnCylinder": [
+      "Paths.PairCaptureProjection"
+    ],
+    "Estimates.LargeGapCountErrors": [
+      "Paths.WordIntervalGeometry",
+      "Sieve.LiteralModulusEnvelope",
+      "Sieve.ReferenceExponentialTail"
+    ],
+    "Estimates.LatticeSpacing": [
+      "Estimates.FactorDividesAbscissa"
+    ],
+    "Estimates.LineSubstitution": [
+      "Harmonic.PolynomialValueBound"
+    ],
+    "Estimates.LiteralSourceList": [
+      "Partitions.BoxHeightBudget"
+    ],
+    "Estimates.LocalGraphIff": [
+      "Harmonic.PolynomialLocalGraph"
+    ],
+    "Estimates.LocalZeroMass": [
+      "Primes.DirichletZeroFree"
+    ],
+    "Estimates.LogSquaredDecay": [],
+    "Estimates.LossBounds": [],
+    "Estimates.LowStateHorizon": [
+      "Paths.AdmittedHarmonicPaths"
+    ],
+    "Estimates.MarginalGrowth": [
+      "Sieve.ExponentialMesh"
+    ],
+    "Estimates.MarginalProfiles": [
+      "Partitions.MeshStationary",
+      "Primes.PrimeGridGeometry"
+    ],
+    "Estimates.MinorizingCostRegularity": [
+      "Probability.FirstHitKernels"
+    ],
+    "Estimates.MovingLocalReference": [
+      "Partitions.ReferenceHighIntervals"
+    ],
+    "Estimates.NestedDegreeBounds": [
+      "Partitions.NestedCoordinates"
+    ],
+    "Estimates.NestedPartials": [
+      "Partitions.NestedCoordinates"
+    ],
+    "Estimates.NonisolatedSelectedOccurrence": [
+      "Paths.GeometricRegularWords"
+    ],
+    "Estimates.NonquadraticZeroFree": [
+      "Harmonic.CharacterPositivity"
+    ],
+    "Estimates.NonstructuredCounts": [
+      "Harmonic.OriginalSourcePolynomial",
+      "Primes.IgnoredDenominatorPrimes",
+      "Sieve.IntegerRichLine"
+    ],
+    "Estimates.OmissionSeries": [
+      "Analysis.ContinuousQRecurrence"
+    ],
+    "Estimates.OmissionTiltDecay": [
+      "Primes.BoundaryPrimeMass"
+    ],
+    "Estimates.OnePairCost": [
+      "Analysis.DeficitIntegralValues",
+      "Renewal.OccupationAge"
+    ],
+    "Estimates.OriginalPairMembership": [
+      "Sieve.FullPatternCongruences"
+    ],
+    "Estimates.PVIdentity": [],
+    "Estimates.PairCollisionCount": [],
+    "Estimates.PairTraceBridge": [
+      "Renewal.SourceCycleDuration"
+    ],
+    "Estimates.PairedBlockContraction": [
+      "Probability.PairedDrift"
+    ],
+    "Estimates.PairedCostGrouping": [
+      "Probability.MarkedVisitGeometry"
+    ],
+    "Estimates.PairedDeficitPositivity": [],
+    "Estimates.ParentProductReadout": [
+      "Paths.GeometricEdgeWitness"
+    ],
+    "Estimates.ParentProgression": [
+      "Primes.PrimeHitRepresentative"
+    ],
+    "Estimates.PatternCardGrowth": [
+      "Probability.SourceFullEventCount"
+    ],
+    "Estimates.PatternMainTerm": [
+      "Primes.PrimeProductOmissions",
+      "Sieve.SourcePairSieve"
+    ],
+    "Estimates.PositionDensities": [
+      "Analysis.PairDensityExpansion"
+    ],
+    "Estimates.PositiveGapMajorant": [
+      "Primes.PrimeOccupationDensity"
+    ],
+    "Estimates.PositiveProgression": [],
+    "Estimates.PrimitiveThreeQuarters": [
+      "Primes.TwoPrimeRoots"
+    ],
+    "Estimates.PrimitiveTransfer": [
+      "Primes.ZetaPoleBounds"
+    ],
+    "Estimates.PrincipalLogPower": [
+      "Primes.PrincipalPrimePowers"
+    ],
+    "Estimates.ProductRestriction": [
+      "Probability.UniformMoment"
+    ],
+    "Estimates.RationalCandidateSets": [
+      "Partitions.RationalParameterInterval"
+    ],
+    "Estimates.RawInitialEven": [
+      "Paths.BranchWordEndpoint"
+    ],
+    "Estimates.RawInitialIncreasing": [
+      "Paths.RawIncreasingPrefix"
+    ],
+    "Estimates.RawInitialPacking": [
+      "Paths.QuantitativeOrdinaryHit"
+    ],
+    "Estimates.RawReturnBound": [
+      "Paths.SourceWitnessSeries"
+    ],
+    "Estimates.RawSuppliedPast": [
+      "Paths.RawStableHistory",
+      "Probability.ArrivalKernelGeometry"
+    ],
+    "Estimates.RealCriticalPoints": [
+      "Harmonic.PrimitiveResultant",
+      "Partitions.NonlinearCoordinateDegree"
+    ],
+    "Estimates.RealProgressionPoints": [
+      "Partitions.IntervalCuts"
+    ],
+    "Estimates.ReciprocalEnvelope": [],
+    "Estimates.RecoveryScale": [
+      "Analysis.RieszMajorantIntegrals"
+    ],
+    "Estimates.ReducedFractions": [],
+    "Estimates.ReferenceCutoffRecurrence": [
+      "Paths.ReferencePrefixRecurrence"
+    ],
+    "Estimates.ReferenceIsolatedExclusion": [
+      "Partitions.ThresholdMeshRate",
+      "Paths.WeightedIsolatedWords",
+      "Paths.WeightedRepeatedWords",
+      "Primes.LogarithmicPrimeLength"
+    ],
+    "Estimates.ReferenceLocalResidual": [
+      "Harmonic.WeightedAnomalyConvergence",
+      "Sieve.ReferenceEulerRecurrence"
+    ],
+    "Estimates.ReferenceProductErrors": [
+      "Primes.ReferenceSourcePrimeSets"
+    ],
+    "Estimates.ReferenceProductsBasics": [
+      "Partitions.OmissionPartition"
+    ],
+    "Estimates.ReferenceSourceDecomposition": [
+      "Paths.ReferenceHistoryAdmission",
+      "Sieve.UniformExponentialOccupation"
+    ],
+    "Estimates.ReferenceWeightedQuadrature": [
+      "Primes.ActualPrimeQuadrature",
+      "Primes.PrimeRatioBins"
+    ],
+    "Estimates.RefinedDiscardBound": [
+      "Partitions.SourceLabelCount"
+    ],
+    "Estimates.RefinementRewardMargin": [
+      "Partitions.SourceLabelCount"
+    ],
+    "Estimates.RegenerativeResolvent": [
+      "Probability.FiniteKernelResolvent",
+      "Renewal.KernelPotential"
+    ],
+    "Estimates.RegularImplicitArc": [
+      "Analysis.ImplicitDerivatives"
+    ],
+    "Estimates.RegularStripBound": [
+      "Harmonic.PolynomialStripPoints"
+    ],
+    "Estimates.RepeatedPairRow": [
+      "Probability.RepeatedPairEvents"
+    ],
+    "Estimates.RepeatedPositionNeighbors": [
+      "Partitions.SortedLabelRepetition"
+    ],
+    "Estimates.RepeatedSelectedOccurrence": [
+      "Probability.RepeatedWordEvents"
+    ],
+    "Estimates.RepeatedStepRowBound": [
+      "Partitions.ActualRepeatedBinStep",
+      "Probability.SourceTransitionSupport"
+    ],
+    "Estimates.RepresentativeAdmission": [
+      "Paths.RepresentativeStopGeometry"
+    ],
+    "Estimates.ReturnCompletionAlgebra": [
+      "Renewal.RegenerationBandBounds"
+    ],
+    "Estimates.RichLineHeights": [
+      "Partitions.LineCoordinateCounts"
+    ],
+    "Estimates.RichLinearFactor": [
+      "Harmonic.ComplexComponentBound"
+    ],
+    "Estimates.RieszCauchy": [
+      "Partitions.RieszRectangle"
+    ],
+    "Estimates.RieszIntegrand": [
+      "Analysis.RieszIntegralRepresentation"
+    ],
+    "Estimates.RieszTermCalculus": [
+      "Probability.RieszKernelBounds"
+    ],
+    "Estimates.RootCutoffSurvivors": [
+      "Partitions.CrossingBandGeometry",
+      "Sieve.SurvivorResidueShift"
+    ],
+    "Estimates.RoughRecursion": [],
+    "Estimates.ScalarErrorBudget": [
+      "Partitions.DilationCoordinates",
+      "Primes.PrimePowerBound",
+      "Sieve.KloostermanCRT",
+      "Sieve.ResidueGCDBounds"
+    ],
+    "Estimates.ScalarFreeGate": [
+      "Analysis.ActualLossDensity",
+      "Analysis.OmissionForceIntegral"
+    ],
+    "Estimates.ScalarTailRecurrence": [
+      "Analysis.ThresholdFubini"
+    ],
+    "Estimates.ScaledOriginalTail": [
+      "Primes.PrimeTailSplit",
+      "Renewal.NonnegativeOriginalOccupation"
+    ],
+    "Estimates.SecondLossIntegration": [
+      "Probability.SecondLossKernel"
+    ],
+    "Estimates.SeparatedSampling": [],
+    "Estimates.SiegelWalfisz": [
+      "Sieve.ResidueSqrtSplit"
+    ],
+    "Estimates.SignedCompletedPowers": [
+      "Analysis.CompactTestMeasurable",
+      "Renewal.ContinuousCompletedOccupation"
+    ],
+    "Estimates.SingletonSubsetMass": [
+      "Partitions.FiniteWeightedChoiceBox",
+      "Primes.PrimeChoiceCoordinateMass"
+    ],
+    "Estimates.SmallModelSourceScales": [
+      "Estimates.CorrectionFloorRemainder",
+      "Estimates.ReciprocalEnvelope",
+      "Estimates.SourcePairRemainder",
+      "Partitions.CellLengthLower",
+      "Partitions.ParentEdgeCoordinates",
+      "Sieve.ClosedEulerIndividualUpper"
+    ],
+    "Estimates.SortedRealGaps": [],
+    "Estimates.SourceCandidateFreezing": [
+      "Paths.ActualTagFreezing"
+    ],
+    "Estimates.SourceCenteredGap": [
+      "Analysis.PaperContinuousCorrection"
+    ],
+    "Estimates.SourceEdgeClasses": [
+      "Partitions.SlopeCellPartition"
+    ],
+    "Estimates.SourceExtensionScale": [
+      "Partitions.EffectiveCoordinateUnits",
+      "Primes.PrimeEventCounting"
+    ],
+    "Estimates.SourceFirstCrossing": [
+      "Paths.FiniteBoxWordMass"
+    ],
+    "Estimates.SourceFullPatternDomination": [
+      "Analysis.PatternErrorNormalization"
+    ],
+    "Estimates.SourceGuardedHardCount": [
+      "Primes.GuardedHardPrimeSets"
+    ],
+    "Estimates.SourceInitialDiscard": [
+      "Partitions.SourceLabelCount"
+    ],
+    "Estimates.SourceLargePairBound": [
+      "Sieve.OriginalPairSieve"
+    ],
+    "Estimates.SourceLowRemoval": [
+      "Analysis.CorrectedCompactTransfer"
+    ],
+    "Estimates.SourceMarginalRate": [
+      "Harmonic.BudgetPolynomialBound",
+      "Partitions.HorizonMeshSmallness",
+      "Primes.PrimeMarginalInduction"
+    ],
+    "Estimates.SourcePairRemainder": [
+      "Harmonic.NormalizedSpectralError",
+      "Harmonic.ZeroFrequencyBounds",
+      "Sieve.EulerProductRatio"
+    ],
+    "Estimates.SourceParentBenchmark": [
+      "Analysis.SourceProductLimit"
+    ],
+    "Estimates.SourceReferenceRemainders": [
+      "Analysis.RetainedNormalizedReward",
+      "Estimates.SourceCenteredGap",
+      "Partitions.ReferenceIntervalBound",
+      "Paths.ResidualHistoryGeometry"
+    ],
+    "Estimates.SourceRepeatedRates": [
+      "Probability.RepeatedPairProbability"
+    ],
+    "Estimates.SourceRichPoints": [
+      "Partitions.SourceRefinedCell"
+    ],
+    "Estimates.SourceRichSetContradiction": [
+      "Primes.PrimePartitionCounts"
+    ],
+    "Estimates.SourceRootErrorLower": [
+      "Analysis.SourceCompactErrorMass",
+      "Paths.StoppedErrorReduction"
+    ],
+    "Estimates.SourceRootReference": [
+      "Analysis.ScalarMassContinuity",
+      "Analysis.SourceReferenceLimit",
+      "Analysis.ThirdMovingIntegrals",
+      "Probability.OrderedWindowKernel",
+      "Sieve.ExponentialTailBound"
+    ],
+    "Estimates.SourceSamplePopulation": [
+      "Estimates.SmallModelSourceScales",
+      "Probability.FallingFactorialProbability"
+    ],
+    "Estimates.SourceSquareScale": [
+      "Partitions.BoxHeightBudget"
+    ],
+    "Estimates.SourceValueSmallness": [],
+    "Estimates.SquarefreeHarmonic": [
+      "Sieve.IntervalBoundingSieve"
+    ],
+    "Estimates.StandardBoundaryCoefficient": [
+      "Probability.StandardDeficitMoments"
+    ],
+    "Estimates.StrongSourceFamilies": [
+      "Analysis.UncappedCompactMass",
+      "Partitions.StrongReferenceTransport"
+    ],
+    "Estimates.SubbinAggregation": [
+      "Primes.CanonicalTagPrimePartition",
+      "Primes.IntervalPrimesDefinition"
+    ],
+    "Estimates.SubbinScaleInheritance": [
+      "Primes.CanonicalTagPrimePartition"
+    ],
+    "Estimates.SuccessfulRewardComparison": [
+      "Sieve.PrimeExponentialTail"
+    ],
+    "Estimates.TwoPowerDivisibility": [
+      "Primes.OddPrimeRoots"
+    ],
+    "Estimates.TwoSidedThresholdHazard": [
+      "Probability.TwoSidedThresholdKernel"
+    ],
+    "Estimates.TwoSidedThresholdOccurrence": [
+      "Paths.TwoSidedThresholdArrival"
+    ],
+    "Estimates.TwoSidedThresholdStability": [
+      "Partitions.CrossingBandGeometry",
+      "Partitions.TwoSidedThresholdGeometry"
+    ],
+    "Estimates.UncappedHighRemoval": [
+      "Primes.PrimeCompactWeights"
+    ],
+    "Estimates.UniformCollisionError": [],
+    "Estimates.UniformFailureBudget": [
+      "Paths.FlaggedSourceStart"
+    ],
+    "Estimates.UniformJointModel": [
+      "Probability.MomentIndicators"
+    ],
+    "Estimates.UniformLower": [
+      "Probability.CouplingEvent",
+      "Sieve.ExponentMarginals"
+    ],
+    "Estimates.UnitCyclicBounds": [
+      "Harmonic.CharacterChord",
+      "Sieve.DivisorHarmonic"
+    ],
+    "Estimates.UnlistedLocalMass": [
+      "Paths.OutsideExceptionsWitness"
+    ],
+    "Estimates.UnmarkedTransform": [
+      "Sieve.MarkedCycleFactorization"
+    ],
+    "Estimates.WeightedMonotoneBound": [
+      "Partitions.BoundedOrderIntervals"
+    ],
+    "Estimates.WeightedTwoExceptions": [],
+    "Harmonic.AllCharacterLogPower": [
+      "Estimates.PrincipalLogPower"
+    ],
+    "Harmonic.AuxiliaryPolynomialLifting": [
+      "Estimates.CoefficientHeightChoice",
+      "Primes.PrimeProductLifting",
+      "Sieve.LineCongruenceConstruction"
+    ],
+    "Harmonic.BudgetPolynomialBound": [
+      "Estimates.UniformFailureBudget",
+      "Sieve.ExponentialMesh"
+    ],
+    "Harmonic.CharacterChord": [],
+    "Harmonic.CharacterPositivity": [
+      "Primes.DirichletZeroPenalty"
+    ],
+    "Harmonic.CharacterReduction": [
+      "Partitions.StationaryFibres"
+    ],
+    "Harmonic.CommonFrequencyLift": [
+      "Estimates.PrimitiveThreeQuarters",
+      "Partitions.UnitReductionFibres"
+    ],
+    "Harmonic.CompactAnomalyTest": [
+      "Estimates.ReferenceSourceDecomposition"
+    ],
+    "Harmonic.ComplexComponentBound": [
+      "Analysis.RealCoefficientNormalization"
+    ],
+    "Harmonic.ComplexSquareScaling": [
+      "Probability.HorizontalBoundaryMarks",
+      "Probability.RealExceptionalMarks"
+    ],
+    "Harmonic.FourierDerivative": [
+      "Estimates.SeparatedSampling"
+    ],
+    "Harmonic.FourierL1": [
+      "Estimates.UnitCyclicBounds",
+      "Partitions.IntervalHyperbolaAdapter"
+    ],
+    "Harmonic.HyperbolaFourier": [
+      "Partitions.PairFibreEnumeration"
+    ],
+    "Harmonic.KloostermanCRTCharacter": [
+      "Estimates.PairCollisionCount"
+    ],
+    "Harmonic.LinearPolynomialForm": [
+      "Estimates.RichLinearFactor"
+    ],
+    "Harmonic.NormalizedSpectralError": [
+      "Estimates.ScalarErrorBudget"
+    ],
+    "Harmonic.OriginalSourcePolynomial": [
+      "Estimates.SourceSquareScale",
+      "Estimates.SourceValueSmallness",
+      "Sieve.IntegerSlopeConstruction"
+    ],
+    "Harmonic.PolynomialLocalGraph": [
+      "Estimates.RegularImplicitArc",
+      "Partitions.NestedCoordinates"
+    ],
+    "Harmonic.PolynomialStripPoints": [
+      "Paths.GlobalFiniteBranches"
+    ],
+    "Harmonic.PolynomialValueBound": [
+      "Estimates.BivariateMonomialIndex"
+    ],
+    "Harmonic.PrimeFourierSieve": [
+      "Partitions.IntervalSpectrumCoefficients"
+    ],
+    "Harmonic.PrimitiveResultant": [
+      "Partitions.NestedCoordinates"
+    ],
+    "Harmonic.RealAlgebraicFibers": [
+      "Estimates.DivisibleInflection",
+      "Probability.MarkedStripTotal"
+    ],
+    "Harmonic.SharpCharacterLogPower": [
+      "Estimates.RecoveryScale"
+    ],
+    "Harmonic.StationaryPhase": [
+      "Estimates.PairCollisionCount"
+    ],
+    "Harmonic.WeightedAnomalyConvergence": [
+      "Analysis.BoundaryProductLimit",
+      "Estimates.BoundaryReferenceConvergence",
+      "Estimates.OmissionTiltDecay"
+    ],
+    "Harmonic.ZeroFrequencyBounds": [
+      "Partitions.DilationCoordinates"
+    ],
+    "Main": [
+      "Conclusions.IteratedLogBound",
+      "Conclusions.QuadraticBound"
+    ],
+    "Model": [],
+    "Partitions.ActualBoxFourSum": [
+      "Primes.TwoPrimeObservableSum",
+      "Sieve.CofactorAllChoiceBounds"
+    ],
+    "Partitions.ActualBoxHarmonicInverse": [
+      "Analysis.TripleWeightDensity",
+      "Sieve.ActualCofactorArithmetic"
+    ],
+    "Partitions.ActualBoxList": [
+      "Estimates.LiteralSourceList",
+      "Sieve.ActualCofactorArithmetic"
+    ],
+    "Partitions.ActualCoordinateBlocks": [
+      "Primes.OriginalPrimeBlocks"
+    ],
+    "Partitions.ActualPatternCoordinates": [
+      "Paths.WrongOwnerBoxMass"
+    ],
+    "Partitions.ActualRepeatedBinStep": [
+      "Estimates.FrozenSuffixData",
+      "Paths.MovingStopBandParameters"
+    ],
+    "Partitions.ActualSafeBoxMass": [
+      "Paths.FiniteBoxWordMass"
+    ],
+    "Partitions.AllLabelDiscrepancy": [
+      "Estimates.CoupledBoundaryBounds"
+    ],
+    "Partitions.BandShiftTransport": [
+      "Paths.CostPrefixTransport"
+    ],
+    "Partitions.BeginningWindowTransport": [
+      "Renewal.ClockWindowPassage"
+    ],
+    "Partitions.BinCutGapMovement": [
+      "Paths.GeometricRegularWords"
+    ],
+    "Partitions.BoundedEdgeBins": [
+      "Paths.FullBoxPrefixLower"
+    ],
+    "Partitions.BoundedOrderIntervals": [],
+    "Partitions.BoundedRectangleFubini": [
+      "Estimates.LossBounds",
+      "Estimates.ScalarFreeGate"
+    ],
+    "Partitions.BoxHeightBudget": [
+      "Estimates.CorrectionFloorRemainder"
+    ],
+    "Partitions.BoxInflation": [],
+    "Partitions.CanonicalCostCoordinates": [
+      "Estimates.LowStateHorizon",
+      "Paths.CanonicalUniformMissingVisit"
+    ],
+    "Partitions.CellLengthLower": [
+      "Estimates.PositiveProgression"
+    ],
+    "Partitions.CoefficientBoxCollision": [],
+    "Partitions.CommonCellSum": [
+      "Primes.PrimeCompactWeights",
+      "Probability.ActualCouplingUpdates"
+    ],
+    "Partitions.CommonSliceGeometry": [
+      "Estimates.HeightBlockCount",
+      "Estimates.HypotheticalPairRows"
+    ],
+    "Partitions.CompactSelectedPartition": [
+      "Estimates.UncappedHighRemoval",
+      "Probability.RetainedCompactEvent"
+    ],
+    "Partitions.CompactTestGeometry": [
+      "Estimates.SuccessfulRewardComparison"
+    ],
+    "Partitions.CompletedParentInterval": [
+      "Primes.PrimeGridGeometry",
+      "Probability.CemeteryHistoryLaw"
+    ],
+    "Partitions.ContinuousHighPartition": [
+      "Estimates.AdmittedHighRemoval",
+      "Probability.SubMarkovFlagPowers"
+    ],
+    "Partitions.CrossingBandGeometry": [
+      "Estimates.SourceCandidateFreezing",
+      "Probability.ArrivalKernelGeometry"
+    ],
+    "Partitions.CrossingMeshRate": [
+      "Sieve.ExponentialMesh"
+    ],
+    "Partitions.DilationCoordinates": [
+      "Harmonic.FourierL1"
+    ],
+    "Partitions.EdgeBinBounds": [
+      "Primes.PrimeBinRationalList"
+    ],
+    "Partitions.EffectiveCommonInterval": [
+      "Primes.SmallEffectivePrimeSplit"
+    ],
+    "Partitions.EffectiveCoordinateUnits": [
+      "Paths.ActualEffectiveWitness"
+    ],
+    "Partitions.EffectiveCoordinates": [
+      "Estimates.EffectiveNumerator"
+    ],
+    "Partitions.EligibleBoxLists": [
+      "Paths.RawBoxRationalWitness"
+    ],
+    "Partitions.EvenThresholdGeometry": [
+      "Probability.FirstHitKernels"
+    ],
+    "Partitions.FiberCardinalityConstancy": [
+      "Estimates.LocalGraphIff",
+      "Estimates.NestedDegreeBounds"
+    ],
+    "Partitions.FiniteBinIntegral": [],
+    "Partitions.FiniteLabelBudget": [
+      "Probability.ActualCouplingUpdates"
+    ],
+    "Partitions.FiniteWeightedChoiceBox": [],
+    "Partitions.FullBoxTotalLength": [
+      "Paths.FullBoxPrefixLower",
+      "Sieve.ErasedCofactorGeometry"
+    ],
+    "Partitions.FullHypotheticalBinLower": [
+      "Estimates.SubbinAggregation",
+      "Estimates.SubbinScaleInheritance",
+      "Primes.PrimeWordArithmetic"
+    ],
+    "Partitions.FullPatternCoordinates": [
+      "Estimates.ConditionalPatternCounts",
+      "Primes.ActualPrimeSelectors"
+    ],
+    "Partitions.GeometricInverseGeometry": [
+      "Paths.GeometricWords"
+    ],
+    "Partitions.GeometricRangeInverse": [
+      "Estimates.ActualSourceInverse",
+      "Estimates.IsolatedPowerOrdering",
+      "Sieve.BoxWitnessFactorization"
+    ],
+    "Partitions.GeometricSelectionHardMass": [
+      "Primes.SourceRawPrimeMass",
+      "Probability.SingletonEventMass"
+    ],
+    "Partitions.GeometricTotalBoxMass": [
+      "Paths.OutsideExceptionsWitness"
+    ],
+    "Partitions.GoodSampleSelection": [
+      "Paths.SampleWitnessAverage"
+    ],
+    "Partitions.GridWeightComparison": [
+      "Primes.ConditionalPrimeBins",
+      "Sieve.ExponentialMesh"
+    ],
+    "Partitions.HorizonMeshSmallness": [
+      "Estimates.UniformFailureBudget",
+      "Sieve.ExponentialMesh"
+    ],
+    "Partitions.InflectionTransport": [
+      "Estimates.RealCriticalPoints",
+      "Estimates.RegularImplicitArc"
+    ],
+    "Partitions.IntervalCuts": [
+      "Harmonic.CharacterChord"
+    ],
+    "Partitions.IntervalHyperbolaAdapter": [
+      "Estimates.RealProgressionPoints",
+      "Harmonic.HyperbolaFourier"
+    ],
+    "Partitions.IntervalPairCount": [],
+    "Partitions.IntervalSpectrumCoefficients": [
+      "Sieve.IntegerResidueVariance"
+    ],
+    "Partitions.LineCoordinateCounts": [
+      "Estimates.LatticeSpacing"
+    ],
+    "Partitions.MarginalTransport": [
+      "Estimates.MarginalGrowth",
+      "Estimates.MarginalProfiles",
+      "Primes.PrimeMarginalRecursion"
+    ],
+    "Partitions.MeshBoundaryGeometry": [],
+    "Partitions.MeshStationary": [],
+    "Partitions.NestedCoordinates": [],
+    "Partitions.NonlinearCoordinateDegree": [
+      "Estimates.NestedDegreeBounds",
+      "Estimates.NestedPartials"
+    ],
+    "Partitions.OmissionPartition": [
+      "Paths.PrefixCompletions"
+    ],
+    "Partitions.OriginalBinWeightRange": [
+      "Estimates.SubbinAggregation"
+    ],
+    "Partitions.PairFibreEnumeration": [
+      "Estimates.PairCollisionCount"
+    ],
+    "Partitions.PaperGeometricRegularity": [
+      "Estimates.FirstIsolatedPosition",
+      "Estimates.IsolatedSourceScales",
+      "Estimates.LargeGapCountErrors",
+      "Estimates.ReferenceIsolatedExclusion",
+      "Paths.ExpandedHardCapture",
+      "Primes.IsolatedRealPrimeRange"
+    ],
+    "Partitions.ParentEdgeCoordinates": [
+      "Estimates.ParentProgression",
+      "Estimates.SourceEdgeClasses",
+      "Sieve.AlignedPrimeCongruence"
+    ],
+    "Partitions.RationalParameterInterval": [
+      "Sieve.AlignedPrimeCongruence"
+    ],
+    "Partitions.RealProgressionCoordinates": [
+      "Primes.ProgressionPrimeUpper"
+    ],
+    "Partitions.ReferenceHighIntervals": [
+      "Estimates.ReferenceSourceDecomposition"
+    ],
+    "Partitions.ReferenceIntervalBound": [
+      "Estimates.MovingLocalReference"
+    ],
+    "Partitions.RegularityDefectPartition": [
+      "Paths.ActualPrefixClearance",
+      "Probability.RepeatedWordEvents"
+    ],
+    "Partitions.RetainedIntervalUpper": [
+      "Primes.PrimeCompactWeights"
+    ],
+    "Partitions.RieszRectangle": [
+      "Estimates.RieszIntegrand"
+    ],
+    "Partitions.SignedIntervalGeometry": [
+      "Primes.PrimeIntervalFlags"
+    ],
+    "Partitions.SlopeCellPartition": [
+      "Sieve.AugmentedCRTCell"
+    ],
+    "Partitions.SortedLabelRepetition": [
+      "Paths.ActualWordSelection"
+    ],
+    "Partitions.SourceAllInverseBins": [
+      "Primes.PrimeInverseBins"
+    ],
+    "Partitions.SourceBlockFibreBound": [
+      "Estimates.SourceLargePairBound"
+    ],
+    "Partitions.SourceCanonicalKeyGeometry": [
+      "Estimates.CanonicalKeyReference"
+    ],
+    "Partitions.SourceDenseCellContradiction": [
+      "Estimates.SourceRichPoints",
+      "Estimates.SourceRichSetContradiction"
+    ],
+    "Partitions.SourceIntervalReplacement": [
+      "Estimates.SmallModelSourceScales",
+      "Sieve.ResidueTailUpper"
+    ],
+    "Partitions.SourceLabelCount": [
+      "Sieve.ActualCofactorCellData"
+    ],
+    "Partitions.SourceNodeCoordinates": [
+      "Estimates.ScaledOriginalTail",
+      "Estimates.SourceLowRemoval"
+    ],
+    "Partitions.SourceParentBin": [
+      "Primes.PrimeMarginalRecursion"
+    ],
+    "Partitions.SourceRawBoxFactory": [
+      "Estimates.WeightedTwoExceptions",
+      "Paths.OutsideExceptionsWitness"
+    ],
+    "Partitions.SourceRefinedCell": [
+      "Estimates.RefinedDiscardBound",
+      "Estimates.RefinementRewardMargin",
+      "Sieve.RefinementPrimeCongruences"
+    ],
+    "Partitions.StationaryFibres": [
+      "Sieve.ResidueFibres"
+    ],
+    "Partitions.StrongReferenceTransport": [
+      "Partitions.CrossingBandGeometry",
+      "Paths.ReferenceHistoryAdmission"
+    ],
+    "Partitions.SuccessfulTailTransport": [
+      "Paths.ContinuousArrivalSupport"
+    ],
+    "Partitions.ThresholdMeshRate": [
+      "Probability.SourceThresholdCoupling",
+      "Sieve.ExponentialMesh"
+    ],
+    "Partitions.TwoSidedThresholdGeometry": [
+      "Probability.EvenThresholdEvent"
+    ],
+    "Partitions.TwoSingletonBins": [
+      "Primes.SubsetPrimeBoxMass",
+      "Sieve.ActualCofactorCellData"
+    ],
+    "Partitions.UnitReductionFibres": [
+      "Harmonic.CharacterReduction"
+    ],
+    "Paths.ActualEffectiveWitness": [
+      "Estimates.EffectiveSurvivors"
+    ],
+    "Paths.ActualFirstTagExistence": [
+      "Conclusions.JacobsthalSourceScale"
+    ],
+    "Paths.ActualFlaggedCompact": [
+      "Probability.SourceCompactCoupling",
+      "Renewal.FlaggedOccupationBound"
+    ],
+    "Paths.ActualNearFullStopGroup": [
+      "Primes.FrozenPrimeGroup"
+    ],
+    "Paths.ActualOwnerLocalComparison": [
+      "Partitions.FullHypotheticalBinLower",
+      "Partitions.OriginalBinWeightRange"
+    ],
+    "Paths.ActualPrefixClearance": [
+      "Probability.SourceMarkedStopping"
+    ],
+    "Paths.ActualSampleWitness": [
+      "Partitions.GoodSampleSelection"
+    ],
+    "Paths.ActualTagFreezing": [
+      "Estimates.ReferenceCutoffRecurrence",
+      "Paths.CorrectSearchTags",
+      "Sieve.AlignedPrimeCongruence"
+    ],
+    "Paths.ActualThresholdArrival": [
+      "Estimates.CanonicalCoupledHistories",
+      "Partitions.CanonicalCostCoordinates",
+      "Probability.EvenThresholdEvent"
+    ],
+    "Paths.ActualWordSelection": [
+      "Partitions.ActualSafeBoxMass"
+    ],
+    "Paths.AdmittedHarmonicPaths": [
+      "Probability.ArrivalKernelGeometry"
+    ],
+    "Paths.AffineBranch": [
+      "Estimates.RegularImplicitArc"
+    ],
+    "Paths.BranchWordEndpoint": [
+      "Probability.JointMarkedWord"
+    ],
+    "Paths.CanonicalHighRatioVisit": [
+      "Renewal.FullOccupationRatioTail"
+    ],
+    "Paths.CanonicalKeyWitness": [
+      "Estimates.FrozenSuffixData"
+    ],
+    "Paths.CanonicalPairVisitCompletion": [
+      "Probability.CanonicalPairVisitLaw"
+    ],
+    "Paths.CanonicalUniformMissingVisit": [
+      "Estimates.ActualOddPairLink"
+    ],
+    "Paths.CanonicalWordPrefix": [
+      "Probability.RawFirstPrefixLaw"
+    ],
+    "Paths.ConsecutivePairStop": [
+      "Estimates.CanonicalPairCylinders"
+    ],
+    "Paths.ContinuousArrivalSupport": [
+      "Probability.SourceCompactCoupling",
+      "Renewal.ContinuousCompletedOccupation"
+    ],
+    "Paths.CorrectSearchTags": [
+      "Primes.PrimeBinRationalList",
+      "Primes.PrimeBinRepresentatives"
+    ],
+    "Paths.CostPrefixTransport": [
+      "Renewal.RegenerationBandBounds"
+    ],
+    "Paths.ExpandedHardCapture": [
+      "Probability.RegularStoppedEvent"
+    ],
+    "Paths.FiniteBoxWordMass": [
+      "Estimates.CanonicalCorrectionSum",
+      "Partitions.TwoSingletonBins",
+      "Primes.StoppedReferencePrimes",
+      "Probability.PaperTagEventInclusion"
+    ],
+    "Paths.FiniteHistorySupport": [
+      "Probability.TransitionKernels"
+    ],
+    "Paths.FiniteVisitMass": [
+      "Estimates.RawSuppliedPast"
+    ],
+    "Paths.FirstVisitRatioTail": [
+      "Estimates.EvenInverseBands"
+    ],
+    "Paths.FlagMeasurePartition": [
+      "Analysis.CompactTestMeasurable",
+      "Probability.SubMarkovFlagPowers"
+    ],
+    "Paths.FlaggedHarmonicPaths": [
+      "Probability.HighPrefixKernel",
+      "Sieve.AdmittedExponentMarginal"
+    ],
+    "Paths.FlaggedHarmonicTransform": [
+      "Renewal.FiniteAdmittedOccupation"
+    ],
+    "Paths.FlaggedSourceStart": [
+      "Probability.ActualCouplingError"
+    ],
+    "Paths.FullBoxPrefixLower": [
+      "Partitions.BinCutGapMovement"
+    ],
+    "Paths.FullPathCompactSelection": [
+      "Primes.PrimeHistoryCompactCount",
+      "Renewal.NonnegativeOriginalOccupation"
+    ],
+    "Paths.FullWordHighAlignment": [
+      "Partitions.ActualBoxFourSum",
+      "Primes.BoundedEdgeHighPrimes",
+      "Primes.PaperMissingPrimeWindow",
+      "Probability.PaperSubsetTagEvent"
+    ],
+    "Paths.GeometricEdgeWitness": [
+      "Estimates.CandidateExceptionMass"
+    ],
+    "Paths.GeometricRegularWords": [
+      "Analysis.SourceCompactSingletons",
+      "Estimates.SourceFirstCrossing",
+      "Partitions.RegularityDefectPartition",
+      "Primes.CrossingPrimeBin"
+    ],
+    "Paths.GeometricWords": [
+      "Partitions.PaperGeometricRegularity"
+    ],
+    "Paths.GlobalFiniteBranches": [
+      "Partitions.FiberCardinalityConstancy"
+    ],
+    "Paths.HighPrefixBounds": [
+      "Probability.HighPrefixKernel"
+    ],
+    "Paths.HighPrefixState": [
+      "Probability.HarmonicPrefixKernel"
+    ],
+    "Paths.HistoryRestrictionAlgebra": [
+      "Estimates.PairTraceBridge"
+    ],
+    "Paths.MovingStopBandParameters": [
+      "Estimates.CandidateLengthBand"
+    ],
+    "Paths.MovingStopMargins": [
+      "Sieve.LastPrimeModulusCount"
+    ],
+    "Paths.NearPrefixOccurrence": [
+      "Primes.AdjacentPrimeRecovery",
+      "Primes.FullHistoryPrimeOccupation"
+    ],
+    "Paths.OneStepHistoryReconstruction": [
+      "Renewal.CompletedCycleFirstArrival"
+    ],
+    "Paths.OutsideExceptionsWitness": [
+      "Estimates.EndpointSoftConclusion",
+      "Partitions.EligibleBoxLists"
+    ],
+    "Paths.PairBranchFullProjection": [
+      "Renewal.RegenerationInputPotential"
+    ],
+    "Paths.PairCaptureProjection": [
+      "Estimates.FullReturnCylinders"
+    ],
+    "Paths.PairedHitting": [
+      "Probability.FirstHitKernels"
+    ],
+    "Paths.PrefixCompletions": [
+      "Estimates.FirstOmissionAntichain"
+    ],
+    "Paths.QuantitativeOrdinaryHit": [
+      "Probability.MarkedCostHitReduction"
+    ],
+    "Paths.RawBoxRationalWitness": [
+      "Estimates.ParentProductReadout"
+    ],
+    "Paths.RawFullHitIncreasing": [
+      "Estimates.RawInitialIncreasing"
+    ],
+    "Paths.RawIncreasingPrefix": [
+      "Renewal.RawHitRegeneration"
+    ],
+    "Paths.RawPhysicalHit": [
+      "Probability.PhysicalMarkedRecord"
+    ],
+    "Paths.RawStableHistory": [
+      "Probability.GenuineMarkedVisit"
+    ],
+    "Paths.RawWordBridgeInputs": [
+      "Probability.RawMarkedWords",
+      "Probability.SourceMarkedWords"
+    ],
+    "Paths.RawWordSpaces": [
+      "Probability.SigmaFamilyKernel"
+    ],
+    "Paths.ReferenceHistoryAdmission": [
+      "Estimates.ReferenceLocalResidual",
+      "Primes.PrimeCompactWeights"
+    ],
+    "Paths.ReferencePrefixRecurrence": [
+      "Estimates.ReferenceProductsBasics"
+    ],
+    "Paths.RepeatedWordData": [
+      "Probability.RepeatedPairProbability"
+    ],
+    "Paths.RepresentativeStopGeometry": [
+      "Estimates.ReferenceWeightedQuadrature"
+    ],
+    "Paths.ResidualHistoryGeometry": [
+      "Estimates.MovingLocalReference"
+    ],
+    "Paths.SampleWitnessAverage": [
+      "Estimates.SourceSamplePopulation"
+    ],
+    "Paths.SourceStopWindow": [
+      "Probability.SourceMarkedStopping"
+    ],
+    "Paths.SourceStoppedCorrection": [
+      "Partitions.SourceCanonicalKeyGeometry"
+    ],
+    "Paths.SourceWitnessSeries": [
+      "Estimates.JointReturnCylinder"
+    ],
+    "Paths.StopLengthBandGeometry": [
+      "Partitions.CrossingBandGeometry"
+    ],
+    "Paths.StoppedErrorReduction": [
+      "Estimates.CountErrorRemainder"
+    ],
+    "Paths.StoppedReferenceFinite": [
+      "Estimates.SourceRootReference"
+    ],
+    "Paths.TagAffineConditions": [
+      "Sieve.TagUnitSieveLower"
+    ],
+    "Paths.TagCutoffSeparation": [
+      "Primes.PrimeIntervalFlags"
+    ],
+    "Paths.TagIntersectionError": [
+      "Primes.TagPrimePartition"
+    ],
+    "Paths.TagPairBinding": [
+      "Estimates.HypotheticalPairRows",
+      "Sieve.ClosedEulerIndividualUpper",
+      "Sieve.TagPrimeSieveLower"
+    ],
+    "Paths.TagRelativeAlgebra": [
+      "Primes.TagSmallPrimeData"
+    ],
+    "Paths.TagSubbinWidths": [
+      "Primes.PrimeBinCounting"
+    ],
+    "Paths.TwoSidedThresholdArrival": [
+      "Estimates.TwoSidedThresholdHazard"
+    ],
+    "Paths.WeightedIsolatedWords": [
+      "Probability.SourceIsolatedProbability",
+      "Probability.UncappedCompactEvent"
+    ],
+    "Paths.WeightedRepeatedWords": [
+      "Estimates.RepeatedSelectedOccurrence",
+      "Estimates.SourceRepeatedRates",
+      "Probability.UncappedCompactEvent"
+    ],
+    "Paths.WindowHitWords": [
+      "Probability.OrdinaryMarkedWindow"
+    ],
+    "Paths.WordIntervalGeometry": [
+      "Primes.SourcePrimeProductData"
+    ],
+    "Paths.WrongOwnerBoxMass": [
+      "Primes.PrimeChoiceCoordinateMass"
+    ],
+    "Primes.ActualPrimeQuadrature": [
+      "Analysis.HarmonicReferenceMeasure",
+      "Analysis.LipschitzMeasureQuadrature"
+    ],
+    "Primes.ActualPrimeSelectors": [
+      "Estimates.ActualModelTargets"
+    ],
+    "Primes.AdjacentPrimeRecovery": [
+      "Probability.FiniteHistoryPairLaw",
+      "Probability.SourceThresholdCoupling",
+      "Probability.SuccessfulMarkedCoordinates"
+    ],
+    "Primes.BadPrimeProduct": [
+      "Estimates.FactorDividesAbscissa"
+    ],
+    "Primes.BoundaryPrimeMass": [
+      "Estimates.ReferenceWeightedQuadrature"
+    ],
+    "Primes.BoundaryPrimeStep": [
+      "Estimates.BoundaryGateSets"
+    ],
+    "Primes.BoundedEdgeHighPrimes": [
+      "Partitions.BoundedEdgeBins"
+    ],
+    "Primes.CanonicalTagPrimePartition": [
+      "Paths.TagSubbinWidths"
+    ],
+    "Primes.ConditionalPrimeBins": [
+      "Partitions.RetainedIntervalUpper"
+    ],
+    "Primes.CrossingPrimeBin": [
+      "Paths.RepeatedWordData"
+    ],
+    "Primes.DirichletZeroFree": [
+      "Estimates.PrimitiveTransfer"
+    ],
+    "Primes.DirichletZeroPenalty": [
+      "Analysis.LocalZeroLogDerivative"
+    ],
+    "Primes.FrozenPrimeGroup": [
+      "Paths.MovingStopMargins"
+    ],
+    "Primes.FullHistoryPrimeOccupation": [
+      "Renewal.SourceSelectedCompactOccupation"
+    ],
+    "Primes.FullPrimeEventFibres": [
+      "Partitions.SourceBlockFibreBound"
+    ],
+    "Primes.GuardedHardPrimeSets": [
+      "Estimates.FullEndpointData",
+      "Estimates.FullPatternSurvivors",
+      "Estimates.SourceFullPatternDomination",
+      "Probability.FullPatternVariance",
+      "Probability.StableModelMoments"
+    ],
+    "Primes.HighPrimeRemoval": [
+      "Primes.PrimeBinCounting"
+    ],
+    "Primes.IgnoredDenominatorPrimes": [
+      "Estimates.ActualUnalignedIncidence",
+      "Partitions.BoxInflation"
+    ],
+    "Primes.IntervalPrimesDefinition": [],
+    "Primes.IsolatedRealPrimeRange": [
+      "Partitions.CrossingBandGeometry"
+    ],
+    "Primes.KloostermanPrimeBound": [
+      "Probability.KloostermanFourthMoment"
+    ],
+    "Primes.LargePrimeDeletion": [
+      "Conclusions.Targets",
+      "Sieve.AlignedPrimeCongruence"
+    ],
+    "Primes.LatePrimeRatio": [
+      "Paths.RepeatedWordData"
+    ],
+    "Primes.LiteralUniformPrimeTail": [
+      "Analysis.CorrectedCompactTransfer",
+      "Estimates.ScaledOriginalTail",
+      "Partitions.CompactSelectedPartition"
+    ],
+    "Primes.LogarithmicPrimeLength": [
+      "Primes.HighPrimeRemoval"
+    ],
+    "Primes.OddPrimeRoots": [
+      "Partitions.StationaryFibres"
+    ],
+    "Primes.OriginalPrimeBlocks": [
+      "Partitions.CommonSliceGeometry"
+    ],
+    "Primes.PaperMissingPrimeWindow": [
+      "Conclusions.JacobsthalSourceScale",
+      "Probability.MarkedOccurrenceProbability",
+      "Probability.UncappedCompactEvent"
+    ],
+    "Primes.PrimeBinCounting": [],
+    "Primes.PrimeBinRationalList": [
+      "Estimates.ActualCollisionBound",
+      "Primes.HighPrimeRemoval"
+    ],
+    "Primes.PrimeBinRepresentatives": [
+      "Estimates.RepresentativeAdmission"
+    ],
+    "Primes.PrimeChoiceCoordinateMass": [
+      "Paths.ActualFirstTagExistence"
+    ],
+    "Primes.PrimeCompactWeights": [
+      "Partitions.CompletedParentInterval"
+    ],
+    "Primes.PrimeCountAbel": [
+      "Primes.HighPrimeRemoval"
+    ],
+    "Primes.PrimeDensityBlocks": [
+      "Estimates.DisjointBlockExpansion",
+      "Estimates.SquarefreeHarmonic"
+    ],
+    "Primes.PrimeEventCounting": [
+      "Analysis.SmallModelMeasure",
+      "Estimates.ActualPatternClass",
+      "Partitions.ActualCoordinateBlocks",
+      "Sieve.PrimeFibreBrunBound"
+    ],
+    "Primes.PrimeExceptionalMean": [
+      "Sieve.ExceptionalResidues"
+    ],
+    "Primes.PrimeFibreInterval": [
+      "Estimates.ReciprocalEnvelope"
+    ],
+    "Primes.PrimeGridGeometry": [
+      "Estimates.FiniteMonotoneComparison",
+      "Estimates.LowStateHorizon",
+      "Primes.PrimeRatioBins",
+      "Sieve.AdmittedExponentMarginal"
+    ],
+    "Primes.PrimeHistoryCompactCount": [
+      "Estimates.CanonicalCoupledHistories"
+    ],
+    "Primes.PrimeHitRepresentative": [
+      "Estimates.PositiveProgression"
+    ],
+    "Primes.PrimeIntervalFlags": [
+      "Sieve.LargeModulusSiegelWalfisz"
+    ],
+    "Primes.PrimeInverseBins": [
+      "Estimates.SourceMarginalRate"
+    ],
+    "Primes.PrimeLaw": [],
+    "Primes.PrimeMarginalInduction": [
+      "Partitions.MarginalTransport",
+      "Partitions.SourceParentBin"
+    ],
+    "Primes.PrimeMarginalRecursion": [
+      "Partitions.FiniteBinIntegral",
+      "Partitions.GridWeightComparison"
+    ],
+    "Primes.PrimeOccupationDensity": [
+      "Analysis.LiteralCompactRemoval",
+      "Renewal.RetainedOccupationLimit"
+    ],
+    "Primes.PrimePartitionCounts": [
+      "Estimates.NonstructuredCounts"
+    ],
+    "Primes.PrimePowerBound": [
+      "Harmonic.CommonFrequencyLift",
+      "Sieve.KloostermanPrimeExponent"
+    ],
+    "Primes.PrimePowerGrowth": [],
+    "Primes.PrimePowerStationarity": [
+      "Harmonic.StationaryPhase"
+    ],
+    "Primes.PrimeProductLifting": [
+      "Estimates.LineSubstitution"
+    ],
+    "Primes.PrimeProductLogCoordinates": [
+      "Estimates.RepresentativeAdmission"
+    ],
+    "Primes.PrimeProductOmissions": [
+      "Primes.HighPrimeRemoval",
+      "Sieve.ResidueCountDifference"
+    ],
+    "Primes.PrimeRatioBins": [
+      "Estimates.InverseWeightGrowth",
+      "Primes.HighPrimeRemoval"
+    ],
+    "Primes.PrimeRationalList": [
+      "Estimates.FactorDividesAbscissa"
+    ],
+    "Primes.PrimeTailSplit": [
+      "Estimates.GrowingFarTail",
+      "Partitions.SuccessfulTailTransport"
+    ],
+    "Primes.PrimeWordArithmetic": [
+      "Estimates.HypotheticalSubbinLower",
+      "Sieve.LastPrimeModulusCount"
+    ],
+    "Primes.PrincipalPrimePowers": [
+      "Harmonic.SharpCharacterLogPower"
+    ],
+    "Primes.ProgressionPrimeUpper": [
+      "Sieve.SieveScale"
+    ],
+    "Primes.ReferenceSourcePrimeSets": [
+      "Estimates.ReferenceCutoffRecurrence"
+    ],
+    "Primes.RieszMellinKernel": [
+      "Estimates.LocalZeroMass"
+    ],
+    "Primes.SmallEffectivePrimeSplit": [
+      "Estimates.EffectiveAvoidance"
+    ],
+    "Primes.SourcePrimeProductData": [
+      "Paths.FullBoxPrefixLower"
+    ],
+    "Primes.SourcePrimeSampleBound": [
+      "Estimates.SourceEdgeClasses"
+    ],
+    "Primes.SourceRawPrimeMass": [
+      "Estimates.SourceGuardedHardCount"
+    ],
+    "Primes.StableSourceChebyshev": [
+      "Probability.StableSourceVariance"
+    ],
+    "Primes.StoppedReferencePrimes": [
+      "Paths.MovingStopMargins",
+      "Paths.StoppedReferenceFinite"
+    ],
+    "Primes.SubsetPrimeBoxMass": [
+      "Estimates.SingletonSubsetMass",
+      "Paths.WrongOwnerBoxMass"
+    ],
+    "Primes.TagPrimePartition": [
+      "Paths.TagCutoffSeparation",
+      "Sieve.TagCRTPeriodicity"
+    ],
+    "Primes.TagSmallPrimeData": [
+      "Estimates.ActualUnitClasses"
+    ],
+    "Primes.TagSubbinPrimeLower": [
+      "Paths.TagCutoffSeparation"
+    ],
+    "Primes.TwoPrimeObservableSum": [
+      "Sieve.OriginalCofactorSums"
+    ],
+    "Primes.TwoPrimeRoots": [
+      "Estimates.TwoPowerDivisibility"
+    ],
+    "Primes.UniformDirichletBasepoint": [
+      "Siegel.Main"
+    ],
+    "Primes.WeightedChebyshev": [
+      "Probability.StableFiniteVariance"
+    ],
+    "Primes.WeightedPrimeMultiplePairs": [
+      "Estimates.UniformLower",
+      "Partitions.SignedIntervalGeometry"
+    ],
+    "Primes.ZetaPoleBounds": [
+      "Sieve.PrincipalEulerCorrection"
+    ],
+    "Probability.ActualCouplingError": [
+      "Partitions.AllLabelDiscrepancy"
+    ],
+    "Probability.ActualCouplingUpdates": [
+      "Partitions.CompletedParentInterval",
+      "Partitions.CrossingBandGeometry",
+      "Partitions.MeshBoundaryGeometry"
+    ],
+    "Probability.ActualUnlistedEvent": [
+      "Estimates.UnlistedLocalMass",
+      "Partitions.SourceRawBoxFactory"
+    ],
+    "Probability.ArrivalKernelGeometry": [
+      "Estimates.EvenInverseBands"
+    ],
+    "Probability.CanonicalPairHitEvents": [
+      "Paths.CanonicalWordPrefix"
+    ],
+    "Probability.CanonicalPairVisitLaw": [
+      "Estimates.ConsecutivePowerProjection"
+    ],
+    "Probability.CemeteryHistoryLaw": [
+      "Paths.FiniteHistorySupport"
+    ],
+    "Probability.CompletedMarkEvents": [
+      "Paths.ActualThresholdArrival"
+    ],
+    "Probability.CouplingEvent": [
+      "Sieve.IntegerLaw"
+    ],
+    "Probability.CouplingLabelEvents": [
+      "Partitions.CommonCellSum",
+      "Partitions.FiniteLabelBudget",
+      "Primes.ConditionalPrimeBins"
+    ],
+    "Probability.EvenThresholdEvent": [
+      "Estimates.EvenThresholdVolume"
+    ],
+    "Probability.FallingFactorialProbability": [
+      "Estimates.FiniteSampleSpace"
+    ],
+    "Probability.FiniteHistoryPairLaw": [
+      "Paths.FiniteHistorySupport"
+    ],
+    "Probability.FiniteKernelResolvent": [],
+    "Probability.FirstHitKernels": [
+      "Analysis.WeightIntegrals",
+      "Sieve.CompactExponentialMoments"
+    ],
+    "Probability.FullBoxVarianceGeometry": [
+      "Partitions.FullBoxTotalLength"
+    ],
+    "Probability.FullPatternVariance": [
+      "Estimates.ConditionalPatternCounts",
+      "Primes.StableSourceChebyshev"
+    ],
+    "Probability.GenuineMarkedVisit": [
+      "Analysis.RawCompactPlacement"
+    ],
+    "Probability.GeometricCostLaws": [
+      "Estimates.UnmarkedTransform"
+    ],
+    "Probability.HarmonicPrefixKernel": [],
+    "Probability.HighPrefixKernel": [
+      "Paths.HighPrefixState"
+    ],
+    "Probability.HorizontalBoundaryMarks": [
+      "Harmonic.RealAlgebraicFibers"
+    ],
+    "Probability.JointMarkedWord": [
+      "Paths.RawWordBridgeInputs"
+    ],
+    "Probability.KloostermanFourthMoment": [
+      "Estimates.PairCollisionCount"
+    ],
+    "Probability.MarkedBeginningKernel": [
+      "Renewal.MarkedRenewalComparison"
+    ],
+    "Probability.MarkedCostHitReduction": [
+      "Paths.WindowHitWords"
+    ],
+    "Probability.MarkedCostSublaws": [
+      "Renewal.MarkedCycleCompletion"
+    ],
+    "Probability.MarkedOccurrenceProbability": [
+      "Analysis.CanonicalBadCompact",
+      "Analysis.SourceBadCompactOccurrence"
+    ],
+    "Probability.MarkedReturnKernel": [
+      "Renewal.MarkedCycleWords"
+    ],
+    "Probability.MarkedStripTotal": [
+      "Estimates.RegularStripBound",
+      "Estimates.SortedRealGaps"
+    ],
+    "Probability.MarkedVisitGeometry": [
+      "Estimates.PairedBlockContraction"
+    ],
+    "Probability.MomentIndicators": [
+      "Analysis.JointModelDensity",
+      "Primes.StableSourceChebyshev"
+    ],
+    "Probability.MovingMarkedWindow": [
+      "Partitions.BeginningWindowTransport"
+    ],
+    "Probability.OrderedAffineMoment": [
+      "Estimates.ScalarFreeGate"
+    ],
+    "Probability.OrderedWindowKernel": [
+      "Analysis.TerminalForceIntegral"
+    ],
+    "Probability.OrdinaryMarkedWindow": [
+      "Renewal.RawInitialDelay"
+    ],
+    "Probability.PairedDrift": [
+      "Paths.PairedHitting"
+    ],
+    "Probability.PaperSubsetTagEvent": [
+      "Paths.FiniteBoxWordMass"
+    ],
+    "Probability.PaperTagEventInclusion": [
+      "Partitions.ActualPatternCoordinates"
+    ],
+    "Probability.PhysicalMarkedRecord": [
+      "Renewal.LastCycleRecord"
+    ],
+    "Probability.PreciseIncidenceMoment": [
+      "Estimates.FactorDividesAbscissa"
+    ],
+    "Probability.RawEvenMarkedHit": [
+      "Estimates.RawInitialPacking"
+    ],
+    "Probability.RawFirstPrefixLaw": [
+      "Paths.OneStepHistoryReconstruction"
+    ],
+    "Probability.RawMarkedVisitGeometry": [
+      "Paths.RawPhysicalHit"
+    ],
+    "Probability.RawMarkedWords": [
+      "Paths.RawWordSpaces"
+    ],
+    "Probability.RealExceptionalMarks": [
+      "Harmonic.RealAlgebraicFibers"
+    ],
+    "Probability.RegularStoppedEvent": [
+      "Estimates.ActualRegularAdmission",
+      "Paths.FullWordHighAlignment"
+    ],
+    "Probability.RepeatedPairEvents": [
+      "Estimates.FinitePairOccurrence",
+      "Estimates.RepeatedStepRowBound"
+    ],
+    "Probability.RepeatedPairProbability": [
+      "Estimates.RepeatedPairRow"
+    ],
+    "Probability.RepeatedWordEvents": [
+      "Partitions.SortedLabelRepetition",
+      "Paths.RepeatedWordData"
+    ],
+    "Probability.RetainedCompactEvent": [
+      "Paths.NearPrefixOccurrence"
+    ],
+    "Probability.RieszKernelBounds": [
+      "Primes.RieszMellinKernel"
+    ],
+    "Probability.SecondLossKernel": [
+      "Estimates.ScalarTailRecurrence"
+    ],
+    "Probability.SigmaFamilyKernel": [
+      "Estimates.RawReturnBound"
+    ],
+    "Probability.SingletonEventMass": [
+      "Estimates.HarmonicConditioning",
+      "Partitions.TwoSingletonBins"
+    ],
+    "Probability.SourceCompactCoupling": [
+      "Analysis.CompactTestMeasurable"
+    ],
+    "Probability.SourceFullEventCount": [
+      "Primes.FullPrimeEventFibres"
+    ],
+    "Probability.SourceIsolatedProbability": [
+      "Estimates.CanonicalCrossingTail",
+      "Estimates.NonisolatedSelectedOccurrence",
+      "Partitions.CrossingMeshRate"
+    ],
+    "Probability.SourceMarkedStopping": [
+      "Estimates.StrongSourceFamilies",
+      "Paths.MovingStopMargins"
+    ],
+    "Probability.SourceMarkedWords": [
+      "Paths.RawWordSpaces"
+    ],
+    "Probability.SourceThresholdCoupling": [
+      "Estimates.TwoSidedThresholdOccurrence",
+      "Estimates.TwoSidedThresholdStability"
+    ],
+    "Probability.SourceTransitionSupport": [
+      "Estimates.CanonicalCoupledHistories"
+    ],
+    "Probability.StableFiniteVariance": [],
+    "Probability.StableModelMoments": [
+      "Estimates.UniformJointModel"
+    ],
+    "Probability.StableSourceVariance": [
+      "Analysis.PairDensityExpansion",
+      "Primes.WeightedChebyshev"
+    ],
+    "Probability.StandardDeficitMoments": [
+      "Renewal.DickmanMoments"
+    ],
+    "Probability.StateKernelInvariance": [
+      "Analysis.DensityConservation"
+    ],
+    "Probability.SubMarkovFlagPowers": [
+      "Renewal.FlaggedOccupationBound"
+    ],
+    "Probability.SuccessfulMarkedCoordinates": [
+      "Estimates.CanonicalCoupledHistories"
+    ],
+    "Probability.ThirdInnerKernel": [
+      "Estimates.SecondLossIntegration"
+    ],
+    "Probability.TransitionKernels": [
+      "Analysis.WeightFutureIntegrals"
+    ],
+    "Probability.TwoSidedThresholdKernel": [
+      "Partitions.TwoSidedThresholdGeometry",
+      "Paths.ActualThresholdArrival"
+    ],
+    "Probability.UncappedCompactEvent": [
+      "Partitions.CompactSelectedPartition"
+    ],
+    "Probability.UniformMoment": [
+      "Primes.PrimeLaw"
+    ],
+    "Renewal.ClockTailReward": [
+      "Probability.MarkedBeginningKernel"
+    ],
+    "Renewal.ClockWindowPassage": [
+      "Sieve.ClockExponentialTail"
+    ],
+    "Renewal.CompletedCycleFirstArrival": [
+      "Paths.FiniteVisitMass"
+    ],
+    "Renewal.ContinuousCompletedOccupation": [
+      "Partitions.CompletedParentInterval"
+    ],
+    "Renewal.DickmanFiniteDecay": [],
+    "Renewal.DickmanMoments": [
+      "Analysis.WeightFutureIntegrals"
+    ],
+    "Renewal.FiniteAdmittedOccupation": [
+      "Estimates.SignedCompletedPowers",
+      "Partitions.ContinuousHighPartition",
+      "Paths.FlagMeasurePartition"
+    ],
+    "Renewal.FlaggedOccupationBound": [
+      "Paths.FlaggedSourceStart"
+    ],
+    "Renewal.FullOccupationRatioTail": [
+      "Paths.FirstVisitRatioTail"
+    ],
+    "Renewal.KernelPotential": [],
+    "Renewal.LaplaceODE": [
+      "Sieve.ExponentialIntegral"
+    ],
+    "Renewal.LastCycleRecord": [
+      "Probability.RawEvenMarkedHit"
+    ],
+    "Renewal.MarkedCycleCompletion": [
+      "Estimates.ReturnCompletionAlgebra"
+    ],
+    "Renewal.MarkedCycleWords": [
+      "Probability.GeometricCostLaws"
+    ],
+    "Renewal.MarkedRenewalComparison": [
+      "Probability.MarkedReturnKernel"
+    ],
+    "Renewal.NonnegativeOriginalOccupation": [
+      "Paths.ActualFlaggedCompact"
+    ],
+    "Renewal.OccupationAge": [
+      "Estimates.MinorizingCostRegularity",
+      "Estimates.PairedCostGrouping",
+      "Renewal.RegenerativeOddOccupation"
+    ],
+    "Renewal.OccupationDensityIntegral": [
+      "Primes.PrimeOccupationDensity"
+    ],
+    "Renewal.OddPairCycleGrouping": [
+      "Paths.PairBranchFullProjection"
+    ],
+    "Renewal.RawHitRegeneration": [
+      "Probability.RawMarkedVisitGeometry"
+    ],
+    "Renewal.RawInitialDelay": [
+      "Estimates.RawInitialEven"
+    ],
+    "Renewal.RegenerationBandBounds": [
+      "Estimates.InitialOddDraw",
+      "Estimates.OnePairCost"
+    ],
+    "Renewal.RegenerationDrift": [
+      "Estimates.InverseWeightGrowth"
+    ],
+    "Renewal.RegenerationInputPotential": [
+      "Paths.CanonicalPairVisitCompletion"
+    ],
+    "Renewal.RegenerativeOddOccupation": [
+      "Estimates.PairedBlockContraction",
+      "Estimates.RegenerativeResolvent",
+      "Probability.StateKernelInvariance"
+    ],
+    "Renewal.RetainedOccupationLimit": [
+      "Partitions.SourceNodeCoordinates",
+      "Primes.LiteralUniformPrimeTail"
+    ],
+    "Renewal.SourceCycleDuration": [
+      "Probability.MovingMarkedWindow"
+    ],
+    "Renewal.SourceSelectedCompactOccupation": [
+      "Paths.FullPathCompactSelection"
+    ],
+    "Renewal.UniformCycleMoments": [
+      "Renewal.OccupationAge"
+    ],
+    "Renewal.WeightDickmanComparison": [
+      "Analysis.WeightFutureIntegrals"
+    ],
+    "Siegel.AffineProjChartPolynomialEquiv": [
+      "Siegel.GenericNormalization",
+      "Siegel.Homogenize"
+    ],
+    "Siegel.AffineZeroScheme": [
+      "Siegel.ConeProjectivePoint",
+      "Siegel.LaurentEvalOne"
+    ],
+    "Siegel.AlgebraMapMemSpanImage": [
+      "Siegel.FinrankSpanAlgebraMapImage"
+    ],
+    "Siegel.ArithFrobIntegerGlobalCongruence": [],
+    "Siegel.AuxiliarySqrtPairCharacterField": [
+      "Siegel.SqrtPairFrobeniusDirections",
+      "Siegel.SumLogDivFilterDvdTwoMul"
+    ],
+    "Siegel.BiquadraticArithmeticFull": [
+      "Siegel.AuxiliarySqrtPairCharacterField",
+      "Siegel.SqrtTwoField"
+    ],
+    "Siegel.BiquadraticBasis": [],
+    "Siegel.BiquadraticBasisGroupTransport": [
+      "Siegel.BiquadraticGoodPrimeUnramifiedSameWitnessEquiv",
+      "Siegel.BiquadraticThetaMap",
+      "Siegel.CharacterGlobalGreedyDeterminantMasterBounds",
+      "Siegel.FrobeniusRetainedCharacterField",
+      "Siegel.GreedyPivotsRingEquiv",
+      "Siegel.QuadraticEigencharacterAutCongr"
+    ],
+    "Siegel.BiquadraticGoodPrimeUnramified": [
+      "Siegel.QuadraticAdjoinBasis"
+    ],
+    "Siegel.BiquadraticGoodPrimeUnramifiedSameWitnessEquiv": [
+      "Siegel.BiquadraticGoodPrimeUnramified"
+    ],
+    "Siegel.BiquadraticThetaMap": [
+      "Siegel.IntegralDeterminantTransport",
+      "Siegel.JetRowAutCongr"
+    ],
+    "Siegel.CharacterGlobalGreedyDeterminantFullLocalBounds": [
+      "Siegel.NormSqReal"
+    ],
+    "Siegel.CharacterGlobalGreedyDeterminantMasterBounds": [
+      "Siegel.CharacterGlobalGreedyDeterminantFullLocalBounds",
+      "Siegel.GlobalRectanglePivotBounds",
+      "Siegel.InvariantJetLinearMap",
+      "Siegel.NormalizedMasterBound"
+    ],
+    "Siegel.ClosureSpecMapZeroLocus": [
+      "Siegel.ConeProjectivePoint"
+    ],
+    "Siegel.CoeffPolynomialEvalMul": [
+      "Siegel.Homogenize"
+    ],
+    "Siegel.CoefficientSubspaceEquiv": [
+      "Siegel.HilbertSeries"
+    ],
+    "Siegel.CompletedLAnalyticOrderNeTop": [
+      "Siegel.E",
+      "Siegel.RealLogDerivConductorCompletedLDivisorTsum"
+    ],
+    "Siegel.ConductorCompletedL": [
+      "Siegel.MellinConvergentTopIndicator"
+    ],
+    "Siegel.ConeChartHomogeneousLocal": [
+      "Siegel.AffineProjChartPolynomialEquiv",
+      "Siegel.ConeProjectivePoint"
+    ],
+    "Siegel.ConeMap": [],
+    "Siegel.ConeMapEval": [
+      "Siegel.CoeffPolynomialEvalMul"
+    ],
+    "Siegel.ConeProjectivePoint": [
+      "Siegel.ConeMapEval",
+      "Siegel.GenericNormalization",
+      "Siegel.PolynomialLaurent"
+    ],
+    "Siegel.CoordinateLocalizedPrime": [
+      "Siegel.Homogenize",
+      "Siegel.PolynomialBox"
+    ],
+    "Siegel.DegreeMap": [
+      "Siegel.HomogeneousDeformation"
+    ],
+    "Siegel.DegreeSliceQuotientEquiv": [
+      "Siegel.HomogeneousDeformation"
+    ],
+    "Siegel.DerivationJet": [
+      "Siegel.RectangleThreshold"
+    ],
+    "Siegel.DirichletRealZeroBound": [
+      "Siegel.RealZeroUniformMasterBound"
+    ],
+    "Siegel.DirichletRealZeroBoundProof": [
+      "Siegel.DirichletRealZeroBound"
+    ],
+    "Siegel.Divisibility": [
+      "Siegel.RestrictWeightSortedEquiv"
+    ],
+    "Siegel.DominantFunctionFieldHom": [],
+    "Siegel.E": [],
+    "Siegel.EvalOneInvariantJetMonomial": [
+      "Siegel.InvariantJetMonomial"
+    ],
+    "Siegel.FiniteTypeFieldModelEquiv": [
+      "Siegel.LogarithmicForm"
+    ],
+    "Siegel.FinrankDegreePiecePosPrimeVariableNotMem": [
+      "Siegel.ConeMapEval",
+      "Siegel.HilbertSeries"
+    ],
+    "Siegel.FinrankDerivationCardTranscendenceBasis": [
+      "Siegel.CoordinateLocalizedPrime",
+      "Siegel.LinearShearHom"
+    ],
+    "Siegel.FinrankSpanAlgebraMapImage": [
+      "Siegel.EvalOneInvariantJetMonomial",
+      "Siegel.GreedyPivots"
+    ],
+    "Siegel.FractionEquivAlgebra": [
+      "Siegel.TorusEvalOne"
+    ],
+    "Siegel.FractionEulerDerivation": [
+      "Siegel.InvariantJetLinearMap",
+      "Siegel.LocalizeInvariantDerivationLogCoordinate"
+    ],
+    "Siegel.FrobeniusRetainedCharacterField": [
+      "Siegel.IntegerCharacter",
+      "Siegel.SqrtPairFrobeniusDirections"
+    ],
+    "Siegel.GenericNormalization": [
+      "Siegel.DominantFunctionFieldHom"
+    ],
+    "Siegel.GlobalPivotValuationExponent": [
+      "Siegel.GreedyPivotsWeightLowSpan"
+    ],
+    "Siegel.GlobalRectanglePivotBounds": [
+      "Siegel.GreedyPivotsWeightLowSpan"
+    ],
+    "Siegel.GlobalWeightSortedJetEquiv": [],
+    "Siegel.GradedIdealQuotient": [
+      "Siegel.CoefficientSubspaceEquiv"
+    ],
+    "Siegel.GreedyPivots": [],
+    "Siegel.GreedyPivotsRingEquiv": [
+      "Siegel.AlgebraMapMemSpanImage"
+    ],
+    "Siegel.GreedyPivotsWeightLowSpan": [
+      "Siegel.RestrictWeightSortedEquiv"
+    ],
+    "Siegel.HilbertSeries": [
+      "Siegel.DegreeMap"
+    ],
+    "Siegel.HomogeneousDeformation": [
+      "Siegel.LocalQuotientEquiv"
+    ],
+    "Siegel.Homogenize": [
+      "Siegel.ConeMap"
+    ],
+    "Siegel.IdealPowLayer": [
+      "Siegel.InvariantJetMonomial",
+      "Siegel.PolynomialLinearCoefficients"
+    ],
+    "Siegel.IntegerCharacter": [],
+    "Siegel.IntegralDeterminantTransport": [],
+    "Siegel.InvariantDerivation": [
+      "Siegel.LocalFractionAlgebra"
+    ],
+    "Siegel.InvariantJetLinearMap": [
+      "Siegel.EvalOneInvariantJetMonomial",
+      "Siegel.TorusQuotientDimensionPosCotangentFinrankThree",
+      "Siegel.WeightedJetIndices"
+    ],
+    "Siegel.InvariantJetMonomial": [
+      "Siegel.FinrankDegreePiecePosPrimeVariableNotMem",
+      "Siegel.TorusDerivationOverRat",
+      "Siegel.TorusRectangleJetIdealParametersProjectiveDegreeBound"
+    ],
+    "Siegel.JetRowAutCongr": [],
+    "Siegel.LaurentEvalOne": [
+      "Siegel.PolynomialLaurent",
+      "Siegel.TorusEvalOne"
+    ],
+    "Siegel.LinearShearHom": [],
+    "Siegel.LinearVariableBasis": [
+      "Siegel.NormalizationPresentationLocalEquiv"
+    ],
+    "Siegel.LocalFractionAlgebra": [
+      "Siegel.HomogeneousDeformation"
+    ],
+    "Siegel.LocalLengthMulProjectiveClosureDegree": [
+      "Siegel.ConeMapEval",
+      "Siegel.FinrankDerivationCardTranscendenceBasis",
+      "Siegel.GradedIdealQuotient",
+      "Siegel.LinearVariableBasis"
+    ],
+    "Siegel.LocalQuotientEquiv": [
+      "Siegel.MonicSMulRegularQuotientMapC"
+    ],
+    "Siegel.LocalizeInvariantDerivationLogCoordinate": [
+      "Siegel.FiniteTypeFieldModelEquiv"
+    ],
+    "Siegel.LogarithmicForm": [
+      "Siegel.FinrankDerivationCardTranscendenceBasis",
+      "Siegel.ParameterIdeal"
+    ],
+    "Siegel.LogarithmicFormLemma": [
+      "Siegel.LogarithmicForm"
+    ],
+    "Siegel.Main": [
+      "Siegel.BiquadraticBasisGroupTransport",
+      "Siegel.ClosureSpecMapZeroLocus",
+      "Siegel.CompletedLAnalyticOrderNeTop",
+      "Siegel.DegreeSliceQuotientEquiv",
+      "Siegel.DirichletRealZeroBoundProof",
+      "Siegel.Divisibility",
+      "Siegel.FractionEquivAlgebra",
+      "Siegel.FractionEulerDerivation",
+      "Siegel.GlobalPivotValuationExponent",
+      "Siegel.LogarithmicFormLemma",
+      "Siegel.MapIInfPrimesOver",
+      "Siegel.NormLogDerivLFunctionNegLogDerivZeta",
+      "Siegel.NormalizedHomogeneousChartEquation",
+      "Siegel.PivotBounds",
+      "Siegel.RectangularGradedPieceGeneratedByDegreeOne",
+      "Siegel.SumCardFilterSumMin",
+      "Siegel.SumCharacterPeriodZero",
+      "Siegel.TorusImmersionGenericPointFormallySmooth",
+      "Siegel.TorusIntoProj",
+      "Siegel.TorusJetZeroSchemeInclusion"
+    ],
+    "Siegel.MapIInfPrimesOver": [
+      "Siegel.SqrtPairFrobeniusDirections"
+    ],
+    "Siegel.MellinConvergentTopIndicator": [],
+    "Siegel.MonicSMulRegularQuotientMapC": [],
+    "Siegel.NormLogDerivLFunctionNegLogDerivZeta": [
+      "Siegel.SumLogPrimeFactors"
+    ],
+    "Siegel.NormSqReal": [
+      "Siegel.RestrictWeightSortedEquiv"
+    ],
+    "Siegel.NormalizationPresentationLocalEquiv": [
+      "Siegel.CoordinateLocalizedPrime",
+      "Siegel.ResidueTensorQuotientAlgEquiv"
+    ],
+    "Siegel.NormalizedHomogeneousChartEquation": [
+      "Siegel.ConeChartHomogeneousLocal"
+    ],
+    "Siegel.NormalizedMasterBound": [],
+    "Siegel.NotEventuallyMaster": [
+      "Siegel.NormalizedMasterBound"
+    ],
+    "Siegel.ParameterIdeal": [
+      "Siegel.GenericNormalization"
+    ],
+    "Siegel.PivotBounds": [
+      "Siegel.CharacterGlobalGreedyDeterminantMasterBounds"
+    ],
+    "Siegel.PolynomialBox": [
+      "Siegel.InvariantDerivation"
+    ],
+    "Siegel.PolynomialLaurent": [
+      "Siegel.FinrankDerivationCardTranscendenceBasis",
+      "Siegel.NormalizationPresentationLocalEquiv"
+    ],
+    "Siegel.PolynomialLinearCoefficients": [
+      "Siegel.DerivationJet"
+    ],
+    "Siegel.QuadraticAdjoinBasis": [
+      "Siegel.IntegerCharacter",
+      "Siegel.SqrtPairFrobeniusDirections"
+    ],
+    "Siegel.QuadraticEigencharacter": [
+      "Siegel.SqrtTwoField"
+    ],
+    "Siegel.QuadraticEigencharacterAutCongr": [
+      "Siegel.QuadraticGroupCharacterFrobenius"
+    ],
+    "Siegel.QuadraticGroupCharacterFrobenius": [
+      "Siegel.ArithFrobIntegerGlobalCongruence",
+      "Siegel.QuadraticEigencharacter"
+    ],
+    "Siegel.RealLogDerivConductorCompletedLDivisorTsum": [
+      "Siegel.ConductorCompletedL"
+    ],
+    "Siegel.RealZeroUniformMasterBound": [
+      "Siegel.CharacterGlobalGreedyDeterminantMasterBounds",
+      "Siegel.GlobalWeightSortedJetEquiv",
+      "Siegel.NotEventuallyMaster",
+      "Siegel.QuadraticEigencharacter"
+    ],
+    "Siegel.RectangleThreshold": [
+      "Siegel.NormalizationPresentationLocalEquiv",
+      "Siegel.TorusEvalOne"
+    ],
+    "Siegel.RectangularGradedPieceGeneratedByDegreeOne": [
+      "Siegel.TorusQuotientDimensionPosCotangentFinrankThree"
+    ],
+    "Siegel.ResidueTensorQuotientAlgEquiv": [
+      "Siegel.LocalFractionAlgebra"
+    ],
+    "Siegel.RestrictWeightSortedEquiv": [
+      "Siegel.BiquadraticArithmeticFull",
+      "Siegel.WeightedJetIndices"
+    ],
+    "Siegel.SqrtPairFrobeniusDirections": [
+      "Siegel.BiquadraticBasis"
+    ],
+    "Siegel.SqrtTwoField": [
+      "Siegel.QuadraticAdjoinBasis"
+    ],
+    "Siegel.SumCardFilterSumMin": [
+      "Siegel.GreedyPivots"
+    ],
+    "Siegel.SumCharacterPeriodZero": [
+      "Siegel.DirichletRealZeroBound"
+    ],
+    "Siegel.SumLogDivFilterDvdTwoMul": [
+      "Siegel.IntegerCharacter",
+      "Siegel.SumLogPrimeFactors"
+    ],
+    "Siegel.SumLogPrimeFactors": [
+      "Siegel.E",
+      "Siegel.RealLogDerivConductorCompletedLDivisorTsum"
+    ],
+    "Siegel.TorusDerivationOverRat": [
+      "Siegel.DerivationJet"
+    ],
+    "Siegel.TorusEvalOne": [
+      "Siegel.FiniteTypeFieldModelEquiv"
+    ],
+    "Siegel.TorusImmersionGenericPointFormallySmooth": [
+      "Siegel.LogarithmicForm"
+    ],
+    "Siegel.TorusIntoProj": [
+      "Siegel.ConeProjectivePoint"
+    ],
+    "Siegel.TorusJetZeroSchemeInclusion": [
+      "Siegel.AffineZeroScheme"
+    ],
+    "Siegel.TorusQuotientDimensionPosCotangentFinrankThree": [
+      "Siegel.IdealPowLayer",
+      "Siegel.PolynomialLaurent"
+    ],
+    "Siegel.TorusRectangleJetIdealParametersProjectiveDegreeBound": [
+      "Siegel.LocalLengthMulProjectiveClosureDegree"
+    ],
+    "Siegel.WeightedJetIndices": [
+      "Siegel.GreedyPivots"
+    ],
+    "Sieve.ActualCofactorArithmetic": [
+      "Partitions.SourceDenseCellContradiction"
+    ],
+    "Sieve.ActualCofactorCellData": [
+      "Estimates.SmallModelSourceScales"
+    ],
+    "Sieve.AdmittedExponentMarginal": [
+      "Estimates.HarmonicChangeOfVariable",
+      "Paths.AdmittedHarmonicPaths",
+      "Probability.HarmonicPrefixKernel"
+    ],
+    "Sieve.AlignedCofactorSplit": [
+      "Partitions.SourceLabelCount"
+    ],
+    "Sieve.AlignedPrimeCongruence": [
+      "Estimates.FactorDividesAbscissa",
+      "Primes.PrimeHitRepresentative"
+    ],
+    "Sieve.AugmentedCRTCell": [
+      "Sieve.RealCoprimeResidueCount"
+    ],
+    "Sieve.BoxWitnessFactorization": [
+      "Estimates.HarmonicConditioning",
+      "Partitions.ActualBoxFourSum"
+    ],
+    "Sieve.BuchstabBridge": [
+      "Estimates.RoughRecursion",
+      "Renewal.LaplaceODE",
+      "Sieve.LinearSieveFunctions"
+    ],
+    "Sieve.CRTPrimeCost": [
+      "Estimates.SourceSamplePopulation"
+    ],
+    "Sieve.ClockExponentialTail": [
+      "Renewal.ClockTailReward"
+    ],
+    "Sieve.ClosedEulerIndividualUpper": [
+      "Estimates.HypotheticalIndividualUpper",
+      "Primes.ReferenceSourcePrimeSets"
+    ],
+    "Sieve.CofactorAllChoiceBounds": [
+      "Partitions.BoundedEdgeBins"
+    ],
+    "Sieve.CompactExponentialMoments": [
+      "Renewal.RegenerationDrift"
+    ],
+    "Sieve.CoprimePositionSieve": [
+      "Estimates.ActualModelTargets"
+    ],
+    "Sieve.DivisorHarmonic": [],
+    "Sieve.DivisorLogGrowth": [
+      "Estimates.UnitCyclicBounds",
+      "Primes.PrimePowerGrowth"
+    ],
+    "Sieve.EndpointCofactorSplit": [
+      "Paths.FullWordHighAlignment",
+      "Primes.SourcePrimeProductData"
+    ],
+    "Sieve.ErasedCofactorGeometry": [
+      "Partitions.SourceDenseCellContradiction",
+      "Paths.FiniteBoxWordMass"
+    ],
+    "Sieve.EulerProductRatio": [
+      "Estimates.FundamentalBlockEstimate",
+      "Sieve.RealCoprimeResidueCount"
+    ],
+    "Sieve.ExceptionalResidues": [
+      "Harmonic.PrimeFourierSieve"
+    ],
+    "Sieve.ExponentMarginals": [
+      "Estimates.ProductRestriction"
+    ],
+    "Sieve.ExponentialIntegral": [
+      "Estimates.PVIdentity"
+    ],
+    "Sieve.ExponentialMesh": [
+      "Primes.PrimeGridGeometry"
+    ],
+    "Sieve.ExponentialTailBound": [
+      "Estimates.LossBounds",
+      "Probability.OrderedAffineMoment"
+    ],
+    "Sieve.FrozenSieveMean": [
+      "Estimates.SmallModelSourceScales",
+      "Primes.PrimeExceptionalMean"
+    ],
+    "Sieve.FullPatternCongruences": [
+      "Partitions.FullPatternCoordinates"
+    ],
+    "Sieve.HypotheticalCofactorHit": [
+      "Estimates.EffectiveProgression"
+    ],
+    "Sieve.HypotheticalResidues": [
+      "Estimates.RationalCandidateSets"
+    ],
+    "Sieve.IntegerLaw": [
+      "Estimates.ProductRestriction"
+    ],
+    "Sieve.IntegerResidueVariance": [
+      "Estimates.ReducedFractions",
+      "Harmonic.FourierDerivative",
+      "Harmonic.HyperbolaFourier"
+    ],
+    "Sieve.IntegerRichLine": [
+      "Estimates.RichLineHeights"
+    ],
+    "Sieve.IntegerSlopeConstruction": [
+      "Harmonic.AuxiliaryPolynomialLifting"
+    ],
+    "Sieve.IntervalBoundingSieve": [
+      "Primes.LargePrimeDeletion"
+    ],
+    "Sieve.KloostermanCRT": [
+      "Harmonic.KloostermanCRTCharacter"
+    ],
+    "Sieve.KloostermanPrimeExponent": [
+      "Primes.KloostermanPrimeBound"
+    ],
+    "Sieve.LargeModulusSiegelWalfisz": [
+      "Estimates.SiegelWalfisz"
+    ],
+    "Sieve.LargePrimeDivisors": [],
+    "Sieve.LastPrimeModulusCount": [
+      "Paths.ActualSampleWitness"
+    ],
+    "Sieve.LineCongruenceConstruction": [
+      "Estimates.LineSubstitution",
+      "Partitions.CoefficientBoxCollision"
+    ],
+    "Sieve.LinearSieveFunctions": [
+      "Renewal.DickmanFiniteDecay"
+    ],
+    "Sieve.LiteralModulusEnvelope": [
+      "Sieve.ResidueCountDifference"
+    ],
+    "Sieve.MarkedCycleFactorization": [
+      "Probability.MarkedCostSublaws"
+    ],
+    "Sieve.MobiusCoprimeExpansion": [],
+    "Sieve.OddEulerCorrection": [],
+    "Sieve.OriginalCofactorPoints": [
+      "Estimates.NonstructuredCounts",
+      "Partitions.SourceLabelCount",
+      "Paths.ActualSampleWitness"
+    ],
+    "Sieve.OriginalCofactorSums": [
+      "Partitions.TwoSingletonBins"
+    ],
+    "Sieve.OriginalPairSieve": [
+      "Estimates.HarmonicLevelBound",
+      "Estimates.OriginalPairMembership",
+      "Estimates.PatternMainTerm"
+    ],
+    "Sieve.PrimeExponentialTail": [
+      "Partitions.SourceAllInverseBins"
+    ],
+    "Sieve.PrimeFibreBrunBound": [
+      "Partitions.RealProgressionCoordinates",
+      "Primes.PrimeFibreInterval"
+    ],
+    "Sieve.PrincipalEulerCorrection": [
+      "Estimates.NonquadraticZeroFree"
+    ],
+    "Sieve.RealCoprimeResidueCount": [
+      "Estimates.PositionDensities",
+      "Sieve.MobiusCoprimeExpansion"
+    ],
+    "Sieve.ReferenceEulerRecurrence": [
+      "Primes.ReferenceSourcePrimeSets"
+    ],
+    "Sieve.ReferenceExponentialTail": [
+      "Estimates.StrongSourceFamilies"
+    ],
+    "Sieve.RefinementPrimeCongruences": [
+      "Estimates.ActualPointSlopes"
+    ],
+    "Sieve.ResidueCountDifference": [
+      "Sieve.EulerProductRatio"
+    ],
+    "Sieve.ResidueFibres": [
+      "Primes.PrimePowerStationarity"
+    ],
+    "Sieve.ResidueGCDBounds": [
+      "Estimates.UnitCyclicBounds"
+    ],
+    "Sieve.ResidueProjection": [
+      "Primes.PrimeEventCounting"
+    ],
+    "Sieve.ResidueSqrtSplit": [
+      "Harmonic.AllCharacterLogPower",
+      "Primes.IntervalPrimesDefinition",
+      "Primes.PrimeCountAbel"
+    ],
+    "Sieve.ResidueTailUpper": [
+      "Sieve.ResidueCountDifference"
+    ],
+    "Sieve.SieveScale": [
+      "Primes.PrimeProductOmissions"
+    ],
+    "Sieve.SourcePairSieve": [
+      "Estimates.SourcePairRemainder"
+    ],
+    "Sieve.SurvivorResidueShift": [
+      "Paths.ActualTagFreezing",
+      "Primes.LargePrimeDeletion"
+    ],
+    "Sieve.TagCRTPeriodicity": [
+      "Primes.TagSmallPrimeData"
+    ],
+    "Sieve.TagPrimeSieveLower": [
+      "Paths.TagAffineConditions"
+    ],
+    "Sieve.TagUnitSieveLower": [
+      "Paths.TagIntersectionError",
+      "Paths.TagRelativeAlgebra",
+      "Primes.TagSubbinPrimeLower",
+      "Sieve.EulerProductRatio"
+    ],
+    "Sieve.UniformExponentialOccupation": [
+      "Analysis.UncappedCompactMass"
+    ]
+  },
+  "external": {
+    "Analysis.ActualLossDensity": [],
+    "Analysis.BonferroniDensity": [
+      "Mathlib.Algebra.Order.Ring.Pow",
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Analysis.BoundaryProductLimit": [],
+    "Analysis.CanonicalBadCompact": [],
+    "Analysis.CompactCorrectionLimit": [],
+    "Analysis.CompactSmallCountErrors": [],
+    "Analysis.CompactTestMeasurable": [
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+    ],
+    "Analysis.ContinuousCorrectionLimit": [],
+    "Analysis.ContinuousHighRemoval": [],
+    "Analysis.ContinuousQRecurrence": [],
+    "Analysis.ContinuousReference": [],
+    "Analysis.CorrectedCompactTransfer": [
+      "Mathlib.Analysis.Normed.Group.Bounded",
+      "Mathlib.Topology.UniformSpace.HeineCantor"
+    ],
+    "Analysis.CorrectionWeightedIntegral": [],
+    "Analysis.DeficitIntegralValues": [
+      "Mathlib.MeasureTheory.Group.Integral"
+    ],
+    "Analysis.DensityComparison": [],
+    "Analysis.DensityConservation": [
+      "Mathlib.Probability.Kernel.Composition.MeasureComp"
+    ],
+    "Analysis.HarmonicReferenceMeasure": [],
+    "Analysis.ImplicitDerivatives": [],
+    "Analysis.IntegralDifferenceBound": [
+      "Mathlib"
+    ],
+    "Analysis.JointModelDensity": [],
+    "Analysis.LipschitzMeasureQuadrature": [],
+    "Analysis.LiteralCompactRemoval": [],
+    "Analysis.LocalZeroLogDerivative": [],
+    "Analysis.NormalizedCollisionSmallness": [
+      "Mathlib"
+    ],
+    "Analysis.OmissionForceIntegral": [],
+    "Analysis.OrderedTriangleFubini": [],
+    "Analysis.PairDensityExpansion": [],
+    "Analysis.PaperContinuousCorrection": [],
+    "Analysis.PatternErrorNormalization": [],
+    "Analysis.RawCompactPlacement": [],
+    "Analysis.RealCoefficientNormalization": [],
+    "Analysis.RetainedNormalizedReward": [],
+    "Analysis.RieszIntegralRepresentation": [],
+    "Analysis.RieszMajorantIntegrals": [],
+    "Analysis.ScalarMassContinuity": [],
+    "Analysis.SmallModelMeasure": [],
+    "Analysis.SourceBadCompactOccurrence": [],
+    "Analysis.SourceCompactErrorMass": [],
+    "Analysis.SourceCompactSingletons": [],
+    "Analysis.SourceProductLimit": [],
+    "Analysis.SourceReferenceLimit": [],
+    "Analysis.TerminalForceIntegral": [],
+    "Analysis.ThirdMovingIntegrals": [],
+    "Analysis.ThresholdFubini": [],
+    "Analysis.TripleWeightDensity": [],
+    "Analysis.UncappedCompactMass": [],
+    "Analysis.VariableUpperIntegral": [
+      "Mathlib"
+    ],
+    "Analysis.WeightFutureIntegrals": [
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+    ],
+    "Analysis.WeightIntegrals": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic"
+    ],
+    "Conclusions.IteratedLogBound": [],
+    "Conclusions.IteratedLogBudget": [],
+    "Conclusions.IteratedLogFinite": [],
+    "Conclusions.IteratedLogModel": [],
+    "Conclusions.IteratedLogScales": [],
+    "Conclusions.JacobsthalBudgetSeparation": [],
+    "Conclusions.JacobsthalDeletionBudget": [],
+    "Conclusions.JacobsthalFinite": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Int.Basic",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Data.Nat.Prime.Int",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.WLOG"
+    ],
+    "Conclusions.JacobsthalFromRootLower": [],
+    "Conclusions.JacobsthalProgressionLength": [],
+    "Conclusions.JacobsthalSourceRounding": [],
+    "Conclusions.JacobsthalSourceScale": [],
+    "Conclusions.JacobsthalSurvivorScale": [],
+    "Conclusions.JacobsthalTerminalScales": [],
+    "Conclusions.QuadraticBound": [],
+    "Conclusions.SourceRootCompletion": [],
+    "Conclusions.Targets": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Data.Nat.Factors",
+      "Mathlib.Order.Filter.AtTopBot.Basic"
+    ],
+    "Estimates.ActualCollisionBound": [],
+    "Estimates.ActualModelTargets": [
+      "Mathlib"
+    ],
+    "Estimates.ActualOddPairLink": [],
+    "Estimates.ActualPatternClass": [],
+    "Estimates.ActualPointSlopes": [
+      "Mathlib"
+    ],
+    "Estimates.ActualRegularAdmission": [],
+    "Estimates.ActualSourceInverse": [],
+    "Estimates.ActualUnalignedIncidence": [],
+    "Estimates.ActualUnitClasses": [],
+    "Estimates.AdmittedHighRemoval": [],
+    "Estimates.BivariateCalculus": [
+      "Mathlib"
+    ],
+    "Estimates.BivariateMonomialIndex": [
+      "Mathlib"
+    ],
+    "Estimates.BonferroniBlocks": [
+      "Mathlib.Data.Nat.Choose.Sum",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.BoundaryGateSets": [],
+    "Estimates.BoundaryRadialCoefficient": [],
+    "Estimates.BoundaryReferenceConvergence": [],
+    "Estimates.BoundedLossTerms": [],
+    "Estimates.CandidateExceptionMass": [],
+    "Estimates.CandidateLengthBand": [],
+    "Estimates.CanonicalCorrectionSum": [],
+    "Estimates.CanonicalCoupledHistories": [],
+    "Estimates.CanonicalCrossingTail": [],
+    "Estimates.CanonicalKeyReference": [],
+    "Estimates.CanonicalPairCylinders": [],
+    "Estimates.CoefficientHeightChoice": [
+      "Mathlib"
+    ],
+    "Estimates.ConditionalPatternCounts": [],
+    "Estimates.ConsecutivePowerProjection": [],
+    "Estimates.CorrectionEnvelope": [
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.MeasureTheory.Function.JacobianOneDim"
+    ],
+    "Estimates.CorrectionFloorRemainder": [],
+    "Estimates.CorrectionStateSections": [],
+    "Estimates.CorrectionUniformTruncation": [],
+    "Estimates.CountErrorRemainder": [],
+    "Estimates.CoupledBoundaryBounds": [],
+    "Estimates.DisjointBlockExpansion": [
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.DivisibleInflection": [],
+    "Estimates.EffectiveAvoidance": [],
+    "Estimates.EffectiveNumerator": [],
+    "Estimates.EffectiveProgression": [],
+    "Estimates.EffectiveSurvivors": [],
+    "Estimates.EndpointSoftConclusion": [],
+    "Estimates.EvenInverseBands": [
+      "Mathlib.Analysis.SpecialFunctions.Exp"
+    ],
+    "Estimates.EvenThresholdVolume": [],
+    "Estimates.FactorDividesAbscissa": [
+      "Mathlib"
+    ],
+    "Estimates.FiniteMonotoneComparison": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.MeasureTheory.Integral.Layercake",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.FinitePairOccurrence": [],
+    "Estimates.FiniteSampleSpace": [
+      "Mathlib"
+    ],
+    "Estimates.FirstIsolatedPosition": [],
+    "Estimates.FirstOmissionAntichain": [],
+    "Estimates.FrozenSuffixData": [],
+    "Estimates.FullEndpointData": [],
+    "Estimates.FullPatternSurvivors": [],
+    "Estimates.FullReturnCylinders": [],
+    "Estimates.FundamentalBlockEstimate": [
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.GateIterates": [],
+    "Estimates.GrowingFarTail": [],
+    "Estimates.HarmonicChangeOfVariable": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts"
+    ],
+    "Estimates.HarmonicConditioning": [],
+    "Estimates.HarmonicLevelBound": [
+      "Mathlib.NumberTheory.Harmonic.Bounds"
+    ],
+    "Estimates.HeightBlockCount": [],
+    "Estimates.HypotheticalIndividualUpper": [],
+    "Estimates.HypotheticalPairRows": [],
+    "Estimates.HypotheticalSubbinLower": [],
+    "Estimates.InitialOddDraw": [],
+    "Estimates.InvariantFiniteness": [
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+    ],
+    "Estimates.InverseWeightGrowth": [],
+    "Estimates.IsolatedPowerOrdering": [],
+    "Estimates.IsolatedSourceScales": [],
+    "Estimates.JointModelCount": [],
+    "Estimates.JointReturnCylinder": [],
+    "Estimates.LargeGapCountErrors": [
+      "Mathlib"
+    ],
+    "Estimates.LatticeSpacing": [],
+    "Estimates.LineSubstitution": [],
+    "Estimates.LiteralSourceList": [],
+    "Estimates.LocalGraphIff": [],
+    "Estimates.LocalZeroMass": [],
+    "Estimates.LogSquaredDecay": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.LossBounds": [
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.LowStateHorizon": [],
+    "Estimates.MarginalGrowth": [],
+    "Estimates.MarginalProfiles": [],
+    "Estimates.MinorizingCostRegularity": [],
+    "Estimates.MovingLocalReference": [],
+    "Estimates.NestedDegreeBounds": [],
+    "Estimates.NestedPartials": [],
+    "Estimates.NonisolatedSelectedOccurrence": [],
+    "Estimates.NonquadraticZeroFree": [],
+    "Estimates.NonstructuredCounts": [],
+    "Estimates.OmissionSeries": [],
+    "Estimates.OmissionTiltDecay": [],
+    "Estimates.OnePairCost": [
+      "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+    ],
+    "Estimates.OriginalPairMembership": [],
+    "Estimates.PVIdentity": [
+      "Mathlib.Algebra.Order.Star.Real",
+      "Mathlib.MeasureTheory.Integral.Gamma",
+      "Mathlib.NumberTheory.Harmonic.GammaDeriv"
+    ],
+    "Estimates.PairCollisionCount": [
+      "Mathlib.Algebra.Group.Prod",
+      "Mathlib.Algebra.Group.Units.Equiv",
+      "Mathlib.Algebra.GroupWithZero.Units.Fintype",
+      "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+      "Mathlib.Data.Nat.Totient",
+      "Mathlib.Data.ZMod.Units",
+      "Mathlib.GroupTheory.Index",
+      "Mathlib.NumberTheory.GaussSum",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.PairTraceBridge": [],
+    "Estimates.PairedBlockContraction": [],
+    "Estimates.PairedCostGrouping": [],
+    "Estimates.PairedDeficitPositivity": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Tactic",
+      "Mathlib.Topology.Order.IntermediateValue",
+      "Mathlib.Topology.Order.Lattice"
+    ],
+    "Estimates.ParentProductReadout": [],
+    "Estimates.ParentProgression": [],
+    "Estimates.PatternCardGrowth": [],
+    "Estimates.PatternMainTerm": [],
+    "Estimates.PositionDensities": [
+      "Mathlib"
+    ],
+    "Estimates.PositiveGapMajorant": [
+      "Mathlib.Topology.UrysohnsLemma"
+    ],
+    "Estimates.PositiveProgression": [
+      "Mathlib"
+    ],
+    "Estimates.PrimitiveThreeQuarters": [],
+    "Estimates.PrimitiveTransfer": [],
+    "Estimates.PrincipalLogPower": [],
+    "Estimates.ProductRestriction": [
+      "Mathlib.Logic.Equiv.Prod"
+    ],
+    "Estimates.RationalCandidateSets": [],
+    "Estimates.RawInitialEven": [],
+    "Estimates.RawInitialIncreasing": [],
+    "Estimates.RawInitialPacking": [],
+    "Estimates.RawReturnBound": [],
+    "Estimates.RawSuppliedPast": [],
+    "Estimates.RealCriticalPoints": [],
+    "Estimates.RealProgressionPoints": [],
+    "Estimates.ReciprocalEnvelope": [
+      "Mathlib"
+    ],
+    "Estimates.RecoveryScale": [],
+    "Estimates.ReducedFractions": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Nat.GCD.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.ReferenceCutoffRecurrence": [],
+    "Estimates.ReferenceIsolatedExclusion": [],
+    "Estimates.ReferenceLocalResidual": [],
+    "Estimates.ReferenceProductErrors": [],
+    "Estimates.ReferenceProductsBasics": [],
+    "Estimates.ReferenceSourceDecomposition": [],
+    "Estimates.ReferenceWeightedQuadrature": [],
+    "Estimates.RefinedDiscardBound": [],
+    "Estimates.RefinementRewardMargin": [],
+    "Estimates.RegenerativeResolvent": [],
+    "Estimates.RegularImplicitArc": [
+      "Mathlib"
+    ],
+    "Estimates.RegularStripBound": [],
+    "Estimates.RepeatedPairRow": [],
+    "Estimates.RepeatedPositionNeighbors": [],
+    "Estimates.RepeatedSelectedOccurrence": [],
+    "Estimates.RepeatedStepRowBound": [],
+    "Estimates.RepresentativeAdmission": [],
+    "Estimates.ReturnCompletionAlgebra": [],
+    "Estimates.RichLineHeights": [],
+    "Estimates.RichLinearFactor": [],
+    "Estimates.RieszCauchy": [],
+    "Estimates.RieszIntegrand": [],
+    "Estimates.RieszTermCalculus": [],
+    "Estimates.RootCutoffSurvivors": [],
+    "Estimates.RoughRecursion": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Data.Rat.BigOperators",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ],
+    "Estimates.ScalarErrorBudget": [
+      "Mathlib.Data.Nat.Factorization.Induction",
+      "Mathlib.Data.Nat.GCD.Basic",
+      "Mathlib.NumberTheory.ArithmeticFunction.Misc"
+    ],
+    "Estimates.ScalarFreeGate": [],
+    "Estimates.ScalarTailRecurrence": [],
+    "Estimates.ScaledOriginalTail": [],
+    "Estimates.SecondLossIntegration": [],
+    "Estimates.SeparatedSampling": [
+      "Mathlib.MeasureTheory.Integral.Bochner.Set",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.SiegelWalfisz": [],
+    "Estimates.SignedCompletedPowers": [],
+    "Estimates.SingletonSubsetMass": [],
+    "Estimates.SmallModelSourceScales": [
+      "Mathlib.NumberTheory.Chebyshev"
+    ],
+    "Estimates.SortedRealGaps": [
+      "Mathlib"
+    ],
+    "Estimates.SourceCandidateFreezing": [],
+    "Estimates.SourceCenteredGap": [],
+    "Estimates.SourceEdgeClasses": [],
+    "Estimates.SourceExtensionScale": [],
+    "Estimates.SourceFirstCrossing": [],
+    "Estimates.SourceFullPatternDomination": [],
+    "Estimates.SourceGuardedHardCount": [],
+    "Estimates.SourceInitialDiscard": [
+      "Mathlib"
+    ],
+    "Estimates.SourceLargePairBound": [],
+    "Estimates.SourceLowRemoval": [],
+    "Estimates.SourceMarginalRate": [],
+    "Estimates.SourcePairRemainder": [
+      "Mathlib.Data.Nat.Squarefree",
+      "Mathlib.Data.Nat.Totient",
+      "Mathlib.Data.ZMod.Units",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.SourceParentBenchmark": [
+      "Mathlib.Analysis.Calculus.Deriv.Slope"
+    ],
+    "Estimates.SourceReferenceRemainders": [],
+    "Estimates.SourceRepeatedRates": [],
+    "Estimates.SourceRichPoints": [],
+    "Estimates.SourceRichSetContradiction": [],
+    "Estimates.SourceRootErrorLower": [],
+    "Estimates.SourceRootReference": [],
+    "Estimates.SourceSamplePopulation": [],
+    "Estimates.SourceSquareScale": [],
+    "Estimates.SourceValueSmallness": [
+      "Mathlib"
+    ],
+    "Estimates.SquarefreeHarmonic": [
+      "Mathlib.Analysis.PSeries",
+      "Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas",
+      "Mathlib.NumberTheory.Harmonic.Bounds",
+      "Mathlib.NumberTheory.SelbergSieve",
+      "Mathlib.Tactic"
+    ],
+    "Estimates.StandardBoundaryCoefficient": [],
+    "Estimates.StrongSourceFamilies": [],
+    "Estimates.SubbinAggregation": [],
+    "Estimates.SubbinScaleInheritance": [],
+    "Estimates.SuccessfulRewardComparison": [],
+    "Estimates.TwoPowerDivisibility": [],
+    "Estimates.TwoSidedThresholdHazard": [],
+    "Estimates.TwoSidedThresholdOccurrence": [],
+    "Estimates.TwoSidedThresholdStability": [],
+    "Estimates.UncappedHighRemoval": [],
+    "Estimates.UniformCollisionError": [
+      "Mathlib"
+    ],
+    "Estimates.UniformFailureBudget": [],
+    "Estimates.UniformJointModel": [],
+    "Estimates.UniformLower": [
+      "Mathlib.NumberTheory.Harmonic.Bounds",
+      "PrimeNumberTheoremAnd.Erdos970.MertensClassical"
+    ],
+    "Estimates.UnitCyclicBounds": [],
+    "Estimates.UnlistedLocalMass": [],
+    "Estimates.UnmarkedTransform": [
+      "Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence"
+    ],
+    "Estimates.WeightedMonotoneBound": [
+      "Mathlib"
+    ],
+    "Estimates.WeightedTwoExceptions": [
+      "Mathlib"
+    ],
+    "Harmonic.AllCharacterLogPower": [],
+    "Harmonic.AuxiliaryPolynomialLifting": [],
+    "Harmonic.BudgetPolynomialBound": [],
+    "Harmonic.CharacterChord": [
+      "Mathlib.Algebra.Ring.GeomSum",
+      "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Tactic"
+    ],
+    "Harmonic.CharacterPositivity": [],
+    "Harmonic.CharacterReduction": [
+      "Mathlib.Data.ZMod.Units"
+    ],
+    "Harmonic.CommonFrequencyLift": [],
+    "Harmonic.CompactAnomalyTest": [],
+    "Harmonic.ComplexComponentBound": [],
+    "Harmonic.ComplexSquareScaling": [],
+    "Harmonic.FourierDerivative": [
+      "Mathlib.Analysis.Fourier.AddCircle",
+      "Mathlib.Analysis.InnerProductSpace.Calculus",
+      "Mathlib.Tactic"
+    ],
+    "Harmonic.FourierL1": [],
+    "Harmonic.HyperbolaFourier": [],
+    "Harmonic.KloostermanCRTCharacter": [
+      "Mathlib.Data.Int.GCD"
+    ],
+    "Harmonic.LinearPolynomialForm": [],
+    "Harmonic.NormalizedSpectralError": [],
+    "Harmonic.OriginalSourcePolynomial": [],
+    "Harmonic.PolynomialLocalGraph": [],
+    "Harmonic.PolynomialStripPoints": [],
+    "Harmonic.PolynomialValueBound": [],
+    "Harmonic.PrimeFourierSieve": [],
+    "Harmonic.PrimitiveResultant": [
+      "Mathlib"
+    ],
+    "Harmonic.RealAlgebraicFibers": [],
+    "Harmonic.SharpCharacterLogPower": [],
+    "Harmonic.StationaryPhase": [],
+    "Harmonic.WeightedAnomalyConvergence": [
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral"
+    ],
+    "Harmonic.ZeroFrequencyBounds": [],
+    "Main": [],
+    "Model": [
+      "Mathlib"
+    ],
+    "Partitions.ActualBoxFourSum": [],
+    "Partitions.ActualBoxHarmonicInverse": [],
+    "Partitions.ActualBoxList": [],
+    "Partitions.ActualCoordinateBlocks": [
+      "Mathlib"
+    ],
+    "Partitions.ActualPatternCoordinates": [],
+    "Partitions.ActualRepeatedBinStep": [],
+    "Partitions.ActualSafeBoxMass": [],
+    "Partitions.AllLabelDiscrepancy": [],
+    "Partitions.BandShiftTransport": [],
+    "Partitions.BeginningWindowTransport": [],
+    "Partitions.BinCutGapMovement": [],
+    "Partitions.BoundedEdgeBins": [],
+    "Partitions.BoundedOrderIntervals": [
+      "Mathlib"
+    ],
+    "Partitions.BoundedRectangleFubini": [],
+    "Partitions.BoxHeightBudget": [],
+    "Partitions.BoxInflation": [
+      "Mathlib"
+    ],
+    "Partitions.CanonicalCostCoordinates": [],
+    "Partitions.CellLengthLower": [],
+    "Partitions.CoefficientBoxCollision": [
+      "Mathlib"
+    ],
+    "Partitions.CommonCellSum": [],
+    "Partitions.CommonSliceGeometry": [
+      "Mathlib"
+    ],
+    "Partitions.CompactSelectedPartition": [],
+    "Partitions.CompactTestGeometry": [],
+    "Partitions.CompletedParentInterval": [],
+    "Partitions.ContinuousHighPartition": [],
+    "Partitions.CrossingBandGeometry": [
+      "Mathlib.Algebra.Order.Group.MinMax"
+    ],
+    "Partitions.CrossingMeshRate": [],
+    "Partitions.DilationCoordinates": [
+      "Mathlib.Data.ZMod.Units"
+    ],
+    "Partitions.EdgeBinBounds": [],
+    "Partitions.EffectiveCommonInterval": [],
+    "Partitions.EffectiveCoordinateUnits": [],
+    "Partitions.EffectiveCoordinates": [],
+    "Partitions.EligibleBoxLists": [],
+    "Partitions.EvenThresholdGeometry": [
+      "Mathlib"
+    ],
+    "Partitions.FiberCardinalityConstancy": [
+      "Mathlib"
+    ],
+    "Partitions.FiniteBinIntegral": [
+      "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+      "Mathlib.Tactic"
+    ],
+    "Partitions.FiniteLabelBudget": [
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "Partitions.FiniteWeightedChoiceBox": [
+      "Mathlib"
+    ],
+    "Partitions.FullBoxTotalLength": [],
+    "Partitions.FullHypotheticalBinLower": [],
+    "Partitions.FullPatternCoordinates": [],
+    "Partitions.GeometricInverseGeometry": [],
+    "Partitions.GeometricRangeInverse": [],
+    "Partitions.GeometricSelectionHardMass": [],
+    "Partitions.GeometricTotalBoxMass": [],
+    "Partitions.GoodSampleSelection": [],
+    "Partitions.GridWeightComparison": [],
+    "Partitions.HorizonMeshSmallness": [],
+    "Partitions.InflectionTransport": [],
+    "Partitions.IntervalCuts": [
+      "Mathlib.Data.Int.Interval"
+    ],
+    "Partitions.IntervalHyperbolaAdapter": [],
+    "Partitions.IntervalPairCount": [
+      "Mathlib.Data.Int.CardIntervalMod",
+      "Mathlib.Tactic"
+    ],
+    "Partitions.IntervalSpectrumCoefficients": [],
+    "Partitions.LineCoordinateCounts": [],
+    "Partitions.MarginalTransport": [],
+    "Partitions.MeshBoundaryGeometry": [
+      "Mathlib.Algebra.Order.Group.MinMax",
+      "Mathlib.MeasureTheory.Function.Floor",
+      "Mathlib.SetTheory.Cardinal.Finite",
+      "Mathlib.Tactic"
+    ],
+    "Partitions.MeshStationary": [
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Tactic"
+    ],
+    "Partitions.NestedCoordinates": [
+      "Mathlib"
+    ],
+    "Partitions.NonlinearCoordinateDegree": [],
+    "Partitions.OmissionPartition": [],
+    "Partitions.OriginalBinWeightRange": [],
+    "Partitions.PairFibreEnumeration": [],
+    "Partitions.PaperGeometricRegularity": [],
+    "Partitions.ParentEdgeCoordinates": [],
+    "Partitions.RationalParameterInterval": [],
+    "Partitions.RealProgressionCoordinates": [],
+    "Partitions.ReferenceHighIntervals": [],
+    "Partitions.ReferenceIntervalBound": [],
+    "Partitions.RegularityDefectPartition": [],
+    "Partitions.RetainedIntervalUpper": [],
+    "Partitions.RieszRectangle": [],
+    "Partitions.SignedIntervalGeometry": [],
+    "Partitions.SlopeCellPartition": [],
+    "Partitions.SortedLabelRepetition": [],
+    "Partitions.SourceAllInverseBins": [],
+    "Partitions.SourceBlockFibreBound": [],
+    "Partitions.SourceCanonicalKeyGeometry": [],
+    "Partitions.SourceDenseCellContradiction": [],
+    "Partitions.SourceIntervalReplacement": [],
+    "Partitions.SourceLabelCount": [
+      "Mathlib"
+    ],
+    "Partitions.SourceNodeCoordinates": [],
+    "Partitions.SourceParentBin": [],
+    "Partitions.SourceRawBoxFactory": [],
+    "Partitions.SourceRefinedCell": [],
+    "Partitions.StationaryFibres": [],
+    "Partitions.StrongReferenceTransport": [],
+    "Partitions.SuccessfulTailTransport": [],
+    "Partitions.ThresholdMeshRate": [],
+    "Partitions.TwoSidedThresholdGeometry": [],
+    "Partitions.TwoSingletonBins": [],
+    "Partitions.UnitReductionFibres": [
+      "Mathlib.Data.Nat.Totient"
+    ],
+    "Paths.ActualEffectiveWitness": [],
+    "Paths.ActualFirstTagExistence": [],
+    "Paths.ActualFlaggedCompact": [],
+    "Paths.ActualNearFullStopGroup": [],
+    "Paths.ActualOwnerLocalComparison": [
+      "Mathlib"
+    ],
+    "Paths.ActualPrefixClearance": [],
+    "Paths.ActualSampleWitness": [],
+    "Paths.ActualTagFreezing": [],
+    "Paths.ActualThresholdArrival": [],
+    "Paths.ActualWordSelection": [],
+    "Paths.AdmittedHarmonicPaths": [],
+    "Paths.AffineBranch": [],
+    "Paths.BranchWordEndpoint": [],
+    "Paths.CanonicalHighRatioVisit": [],
+    "Paths.CanonicalKeyWitness": [
+      "Mathlib.Data.Finset.Option"
+    ],
+    "Paths.CanonicalPairVisitCompletion": [],
+    "Paths.CanonicalUniformMissingVisit": [],
+    "Paths.CanonicalWordPrefix": [],
+    "Paths.ConsecutivePairStop": [],
+    "Paths.ContinuousArrivalSupport": [],
+    "Paths.CorrectSearchTags": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+    ],
+    "Paths.CostPrefixTransport": [],
+    "Paths.ExpandedHardCapture": [],
+    "Paths.FiniteBoxWordMass": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Tactic"
+    ],
+    "Paths.FiniteHistorySupport": [
+      "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+      "Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj",
+      "Mathlib.Tactic"
+    ],
+    "Paths.FiniteVisitMass": [],
+    "Paths.FirstVisitRatioTail": [],
+    "Paths.FlagMeasurePartition": [],
+    "Paths.FlaggedHarmonicPaths": [],
+    "Paths.FlaggedHarmonicTransform": [],
+    "Paths.FlaggedSourceStart": [],
+    "Paths.FullBoxPrefixLower": [],
+    "Paths.FullPathCompactSelection": [],
+    "Paths.FullWordHighAlignment": [],
+    "Paths.GeometricEdgeWitness": [],
+    "Paths.GeometricRegularWords": [],
+    "Paths.GeometricWords": [],
+    "Paths.GlobalFiniteBranches": [],
+    "Paths.HighPrefixBounds": [],
+    "Paths.HighPrefixState": [
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Probability.Distributions.Bernoulli"
+    ],
+    "Paths.HistoryRestrictionAlgebra": [],
+    "Paths.MovingStopBandParameters": [],
+    "Paths.MovingStopMargins": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+    ],
+    "Paths.NearPrefixOccurrence": [],
+    "Paths.OneStepHistoryReconstruction": [],
+    "Paths.OutsideExceptionsWitness": [],
+    "Paths.PairBranchFullProjection": [],
+    "Paths.PairCaptureProjection": [],
+    "Paths.PairedHitting": [
+      "Mathlib.Probability.Kernel.Composition.KernelLemmas"
+    ],
+    "Paths.PrefixCompletions": [],
+    "Paths.QuantitativeOrdinaryHit": [],
+    "Paths.RawBoxRationalWitness": [],
+    "Paths.RawFullHitIncreasing": [],
+    "Paths.RawIncreasingPrefix": [],
+    "Paths.RawPhysicalHit": [],
+    "Paths.RawStableHistory": [],
+    "Paths.RawWordBridgeInputs": [],
+    "Paths.RawWordSpaces": [],
+    "Paths.ReferenceHistoryAdmission": [],
+    "Paths.ReferencePrefixRecurrence": [],
+    "Paths.RepeatedWordData": [],
+    "Paths.RepresentativeStopGeometry": [
+      "Mathlib.Tactic"
+    ],
+    "Paths.ResidualHistoryGeometry": [],
+    "Paths.SampleWitnessAverage": [],
+    "Paths.SourceStopWindow": [],
+    "Paths.SourceStoppedCorrection": [],
+    "Paths.SourceWitnessSeries": [],
+    "Paths.StopLengthBandGeometry": [],
+    "Paths.StoppedErrorReduction": [],
+    "Paths.StoppedReferenceFinite": [],
+    "Paths.TagAffineConditions": [],
+    "Paths.TagCutoffSeparation": [],
+    "Paths.TagIntersectionError": [],
+    "Paths.TagPairBinding": [],
+    "Paths.TagRelativeAlgebra": [],
+    "Paths.TagSubbinWidths": [],
+    "Paths.TwoSidedThresholdArrival": [],
+    "Paths.WeightedIsolatedWords": [],
+    "Paths.WeightedRepeatedWords": [],
+    "Paths.WindowHitWords": [],
+    "Paths.WordIntervalGeometry": [],
+    "Paths.WrongOwnerBoxMass": [],
+    "Primes.ActualPrimeQuadrature": [
+      "Mathlib"
+    ],
+    "Primes.ActualPrimeSelectors": [],
+    "Primes.AdjacentPrimeRecovery": [],
+    "Primes.BadPrimeProduct": [],
+    "Primes.BoundaryPrimeMass": [],
+    "Primes.BoundaryPrimeStep": [],
+    "Primes.BoundedEdgeHighPrimes": [],
+    "Primes.CanonicalTagPrimePartition": [],
+    "Primes.ConditionalPrimeBins": [],
+    "Primes.CrossingPrimeBin": [],
+    "Primes.DirichletZeroFree": [],
+    "Primes.DirichletZeroPenalty": [],
+    "Primes.FrozenPrimeGroup": [],
+    "Primes.FullHistoryPrimeOccupation": [],
+    "Primes.FullPrimeEventFibres": [],
+    "Primes.GuardedHardPrimeSets": [],
+    "Primes.HighPrimeRemoval": [
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.NumberTheory.AbelSummation",
+      "Mathlib.NumberTheory.Chebyshev",
+      "PrimeNumberTheoremAnd.Erdos970.MertensClassical",
+      "StrongPNT.Erdos970.PNT5_Strong"
+    ],
+    "Primes.IgnoredDenominatorPrimes": [],
+    "Primes.IntervalPrimesDefinition": [
+      "Mathlib"
+    ],
+    "Primes.IsolatedRealPrimeRange": [],
+    "Primes.KloostermanPrimeBound": [],
+    "Primes.LargePrimeDeletion": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Int.CardIntervalMod",
+      "Mathlib.Data.Nat.Prime.Int",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Primes.LatePrimeRatio": [],
+    "Primes.LiteralUniformPrimeTail": [],
+    "Primes.LogarithmicPrimeLength": [],
+    "Primes.OddPrimeRoots": [],
+    "Primes.OriginalPrimeBlocks": [],
+    "Primes.PaperMissingPrimeWindow": [],
+    "Primes.PrimeBinCounting": [
+      "Mathlib"
+    ],
+    "Primes.PrimeBinRationalList": [],
+    "Primes.PrimeBinRepresentatives": [],
+    "Primes.PrimeChoiceCoordinateMass": [],
+    "Primes.PrimeCompactWeights": [],
+    "Primes.PrimeCountAbel": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "PrimeNumberTheoremAnd.Erdos970.Consequences"
+    ],
+    "Primes.PrimeDensityBlocks": [
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Tactic"
+    ],
+    "Primes.PrimeEventCounting": [],
+    "Primes.PrimeExceptionalMean": [],
+    "Primes.PrimeFibreInterval": [],
+    "Primes.PrimeGridGeometry": [
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Probability.Kernel.Composition.Comp"
+    ],
+    "Primes.PrimeHistoryCompactCount": [],
+    "Primes.PrimeHitRepresentative": [],
+    "Primes.PrimeIntervalFlags": [],
+    "Primes.PrimeInverseBins": [],
+    "Primes.PrimeLaw": [
+      "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Primes.PrimeMarginalInduction": [],
+    "Primes.PrimeMarginalRecursion": [],
+    "Primes.PrimeOccupationDensity": [
+      "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+    ],
+    "Primes.PrimePartitionCounts": [],
+    "Primes.PrimePowerBound": [],
+    "Primes.PrimePowerGrowth": [
+      "Mathlib"
+    ],
+    "Primes.PrimePowerStationarity": [],
+    "Primes.PrimeProductLifting": [],
+    "Primes.PrimeProductLogCoordinates": [],
+    "Primes.PrimeProductOmissions": [
+      "Mathlib.Data.Nat.Totient"
+    ],
+    "Primes.PrimeRatioBins": [
+      "Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated"
+    ],
+    "Primes.PrimeRationalList": [],
+    "Primes.PrimeTailSplit": [],
+    "Primes.PrimeWordArithmetic": [],
+    "Primes.PrincipalPrimePowers": [],
+    "Primes.ProgressionPrimeUpper": [],
+    "Primes.ReferenceSourcePrimeSets": [],
+    "Primes.RieszMellinKernel": [],
+    "Primes.SmallEffectivePrimeSplit": [],
+    "Primes.SourcePrimeProductData": [],
+    "Primes.SourcePrimeSampleBound": [],
+    "Primes.SourceRawPrimeMass": [],
+    "Primes.StableSourceChebyshev": [],
+    "Primes.StoppedReferencePrimes": [],
+    "Primes.SubsetPrimeBoxMass": [],
+    "Primes.TagPrimePartition": [],
+    "Primes.TagSmallPrimeData": [],
+    "Primes.TagSubbinPrimeLower": [],
+    "Primes.TwoPrimeObservableSum": [],
+    "Primes.TwoPrimeRoots": [],
+    "Primes.UniformDirichletBasepoint": [
+      "StrongPNT.Erdos970.PNT5_Strong"
+    ],
+    "Primes.WeightedChebyshev": [],
+    "Primes.WeightedPrimeMultiplePairs": [],
+    "Primes.ZetaPoleBounds": [],
+    "Probability.ActualCouplingError": [],
+    "Probability.ActualCouplingUpdates": [
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Probability.Kernel.Composition.Comp",
+      "Mathlib.Probability.Kernel.Composition.MapComap",
+      "Mathlib.Probability.Kernel.Composition.Prod",
+      "Mathlib.Probability.Kernel.WithDensity",
+      "Mathlib.Tactic"
+    ],
+    "Probability.ActualUnlistedEvent": [],
+    "Probability.ArrivalKernelGeometry": [
+      "Mathlib.Probability.Kernel.Composition.Comp",
+      "Mathlib.Probability.Kernel.WithDensity"
+    ],
+    "Probability.CanonicalPairHitEvents": [],
+    "Probability.CanonicalPairVisitLaw": [],
+    "Probability.CemeteryHistoryLaw": [
+      "Mathlib.Probability.Kernel.Composition.Comp",
+      "Mathlib.Probability.Kernel.Composition.MapComap",
+      "Mathlib.Probability.Kernel.WithDensity"
+    ],
+    "Probability.CompletedMarkEvents": [],
+    "Probability.CouplingEvent": [],
+    "Probability.CouplingLabelEvents": [],
+    "Probability.EvenThresholdEvent": [],
+    "Probability.FallingFactorialProbability": [],
+    "Probability.FiniteHistoryPairLaw": [],
+    "Probability.FiniteKernelResolvent": [
+      "Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence",
+      "Mathlib.Probability.Kernel.Composition.MeasureComp",
+      "Mathlib.Tactic",
+      "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+    ],
+    "Probability.FirstHitKernels": [
+      "Mathlib.Probability.Kernel.Composition.CompProd"
+    ],
+    "Probability.FullBoxVarianceGeometry": [],
+    "Probability.FullPatternVariance": [],
+    "Probability.GenuineMarkedVisit": [],
+    "Probability.GeometricCostLaws": [],
+    "Probability.HarmonicPrefixKernel": [
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.Probability.Kernel.Composition.Comp",
+      "Mathlib.Probability.Kernel.WithDensity",
+      "Mathlib.Tactic"
+    ],
+    "Probability.HighPrefixKernel": [
+      "Mathlib.Probability.Kernel.Composition.Prod"
+    ],
+    "Probability.HorizontalBoundaryMarks": [],
+    "Probability.JointMarkedWord": [],
+    "Probability.KloostermanFourthMoment": [],
+    "Probability.MarkedBeginningKernel": [],
+    "Probability.MarkedCostHitReduction": [
+      "Mathlib.Data.List.OfFn"
+    ],
+    "Probability.MarkedCostSublaws": [],
+    "Probability.MarkedOccurrenceProbability": [],
+    "Probability.MarkedReturnKernel": [],
+    "Probability.MarkedStripTotal": [],
+    "Probability.MarkedVisitGeometry": [],
+    "Probability.MomentIndicators": [],
+    "Probability.MovingMarkedWindow": [
+      "Mathlib.Probability.Kernel.WithDensity"
+    ],
+    "Probability.OrderedAffineMoment": [],
+    "Probability.OrderedWindowKernel": [],
+    "Probability.OrdinaryMarkedWindow": [],
+    "Probability.PairedDrift": [],
+    "Probability.PaperSubsetTagEvent": [],
+    "Probability.PaperTagEventInclusion": [],
+    "Probability.PhysicalMarkedRecord": [],
+    "Probability.PreciseIncidenceMoment": [],
+    "Probability.RawEvenMarkedHit": [],
+    "Probability.RawFirstPrefixLaw": [],
+    "Probability.RawMarkedVisitGeometry": [],
+    "Probability.RawMarkedWords": [],
+    "Probability.RealExceptionalMarks": [],
+    "Probability.RegularStoppedEvent": [],
+    "Probability.RepeatedPairEvents": [],
+    "Probability.RepeatedPairProbability": [],
+    "Probability.RepeatedWordEvents": [],
+    "Probability.RetainedCompactEvent": [],
+    "Probability.RieszKernelBounds": [],
+    "Probability.SecondLossKernel": [],
+    "Probability.SigmaFamilyKernel": [],
+    "Probability.SingletonEventMass": [],
+    "Probability.SourceCompactCoupling": [],
+    "Probability.SourceFullEventCount": [],
+    "Probability.SourceIsolatedProbability": [],
+    "Probability.SourceMarkedStopping": [],
+    "Probability.SourceMarkedWords": [],
+    "Probability.SourceThresholdCoupling": [],
+    "Probability.SourceTransitionSupport": [],
+    "Probability.StableFiniteVariance": [
+      "Mathlib"
+    ],
+    "Probability.StableModelMoments": [],
+    "Probability.StableSourceVariance": [
+      "PrimeNumberTheoremAnd.Erdos970.MertensClassical"
+    ],
+    "Probability.StandardDeficitMoments": [],
+    "Probability.StateKernelInvariance": [],
+    "Probability.SubMarkovFlagPowers": [],
+    "Probability.SuccessfulMarkedCoordinates": [],
+    "Probability.ThirdInnerKernel": [],
+    "Probability.TransitionKernels": [
+      "Mathlib.Probability.Kernel.WithDensity"
+    ],
+    "Probability.TwoSidedThresholdKernel": [],
+    "Probability.UncappedCompactEvent": [],
+    "Probability.UniformMoment": [
+      "Mathlib.Analysis.PSeries"
+    ],
+    "Renewal.ClockTailReward": [],
+    "Renewal.ClockWindowPassage": [],
+    "Renewal.CompletedCycleFirstArrival": [],
+    "Renewal.ContinuousCompletedOccupation": [],
+    "Renewal.DickmanFiniteDecay": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.SpecialFunctions.Exp",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic"
+    ],
+    "Renewal.DickmanMoments": [
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.MeasureTheory.Function.JacobianOneDim"
+    ],
+    "Renewal.FiniteAdmittedOccupation": [],
+    "Renewal.FlaggedOccupationBound": [],
+    "Renewal.FullOccupationRatioTail": [],
+    "Renewal.KernelPotential": [
+      "Mathlib.Probability.Kernel.Composition.Comp"
+    ],
+    "Renewal.LaplaceODE": [],
+    "Renewal.LastCycleRecord": [],
+    "Renewal.MarkedCycleCompletion": [],
+    "Renewal.MarkedCycleWords": [],
+    "Renewal.MarkedRenewalComparison": [],
+    "Renewal.NonnegativeOriginalOccupation": [],
+    "Renewal.OccupationAge": [
+      "AbsorptionCutoff.Supercritical.RenewalApprox",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Probability.Kernel.Composition.CompMap",
+      "Mathlib.Probability.Moments.IntegrableExpMul"
+    ],
+    "Renewal.OccupationDensityIntegral": [],
+    "Renewal.OddPairCycleGrouping": [],
+    "Renewal.RawHitRegeneration": [],
+    "Renewal.RawInitialDelay": [],
+    "Renewal.RegenerationBandBounds": [],
+    "Renewal.RegenerationDrift": [
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "Mathlib.MeasureTheory.Integral.Layercake"
+    ],
+    "Renewal.RegenerationInputPotential": [],
+    "Renewal.RegenerativeOddOccupation": [],
+    "Renewal.RetainedOccupationLimit": [],
+    "Renewal.SourceCycleDuration": [],
+    "Renewal.SourceSelectedCompactOccupation": [],
+    "Renewal.UniformCycleMoments": [
+      "Mathlib.MeasureTheory.Group.Integral",
+      "Mathlib.MeasureTheory.Group.Prod",
+      "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+      "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+      "Mathlib.Probability.Moments.IntegrableExpMul"
+    ],
+    "Renewal.WeightDickmanComparison": [],
+    "Siegel.AffineProjChartPolynomialEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.AffineZeroScheme": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.AlgebraMapMemSpanImage": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ArithFrobIntegerGlobalCongruence": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.AuxiliarySqrtPairCharacterField": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.BiquadraticArithmeticFull": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.BiquadraticBasis": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.BiquadraticBasisGroupTransport": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.BiquadraticGoodPrimeUnramified": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.BiquadraticGoodPrimeUnramifiedSameWitnessEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.BiquadraticThetaMap": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.CharacterGlobalGreedyDeterminantFullLocalBounds": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.CharacterGlobalGreedyDeterminantMasterBounds": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ClosureSpecMapZeroLocus": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.CoeffPolynomialEvalMul": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.CoefficientSubspaceEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.CompletedLAnalyticOrderNeTop": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ConductorCompletedL": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ConeChartHomogeneousLocal": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ConeMap": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ConeMapEval": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ConeProjectivePoint": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.CoordinateLocalizedPrime": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.DegreeMap": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.DegreeSliceQuotientEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.DerivationJet": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.DirichletRealZeroBound": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.DirichletRealZeroBoundProof": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.Divisibility": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.DominantFunctionFieldHom": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.E": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.EvalOneInvariantJetMonomial": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FiniteTypeFieldModelEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FinrankDegreePiecePosPrimeVariableNotMem": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FinrankDerivationCardTranscendenceBasis": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FinrankSpanAlgebraMapImage": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FractionEquivAlgebra": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FractionEulerDerivation": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.FrobeniusRetainedCharacterField": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GenericNormalization": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GlobalPivotValuationExponent": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GlobalRectanglePivotBounds": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GlobalWeightSortedJetEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GradedIdealQuotient": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GreedyPivots": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GreedyPivotsRingEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.GreedyPivotsWeightLowSpan": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.HilbertSeries": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.HomogeneousDeformation": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.Homogenize": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.IdealPowLayer": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.IntegerCharacter": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.IntegralDeterminantTransport": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.InvariantDerivation": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.InvariantJetLinearMap": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.InvariantJetMonomial": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.JetRowAutCongr": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LaurentEvalOne": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LinearShearHom": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LinearVariableBasis": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LocalFractionAlgebra": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LocalLengthMulProjectiveClosureDegree": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LocalQuotientEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LocalizeInvariantDerivationLogCoordinate": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LogarithmicForm": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.LogarithmicFormLemma": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.Main": [],
+    "Siegel.MapIInfPrimesOver": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.MellinConvergentTopIndicator": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.MonicSMulRegularQuotientMapC": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.NormLogDerivLFunctionNegLogDerivZeta": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.NormSqReal": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.NormalizationPresentationLocalEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.NormalizedHomogeneousChartEquation": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.NormalizedMasterBound": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.NotEventuallyMaster": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ParameterIdeal": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.PivotBounds": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.PolynomialBox": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.PolynomialLaurent": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.PolynomialLinearCoefficients": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.QuadraticAdjoinBasis": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.QuadraticEigencharacter": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.QuadraticEigencharacterAutCongr": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.QuadraticGroupCharacterFrobenius": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.RealLogDerivConductorCompletedLDivisorTsum": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.RealZeroUniformMasterBound": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.RectangleThreshold": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.RectangularGradedPieceGeneratedByDegreeOne": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.ResidueTensorQuotientAlgEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.RestrictWeightSortedEquiv": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.SqrtPairFrobeniusDirections": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.SqrtTwoField": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.SumCardFilterSumMin": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.SumCharacterPeriodZero": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.SumLogDivFilterDvdTwoMul": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.SumLogPrimeFactors": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusDerivationOverRat": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusEvalOne": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusImmersionGenericPointFormallySmooth": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusIntoProj": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusJetZeroSchemeInclusion": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusQuotientDimensionPosCotangentFinrankThree": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.TorusRectangleJetIdealParametersProjectiveDegreeBound": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Siegel.WeightedJetIndices": [
+      "Mathlib",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport"
+    ],
+    "Sieve.ActualCofactorArithmetic": [],
+    "Sieve.ActualCofactorCellData": [
+      "Mathlib"
+    ],
+    "Sieve.AdmittedExponentMarginal": [
+      "Mathlib.MeasureTheory.Function.JacobianOneDim"
+    ],
+    "Sieve.AlignedCofactorSplit": [],
+    "Sieve.AlignedPrimeCongruence": [
+      "Mathlib",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "Sieve.AugmentedCRTCell": [],
+    "Sieve.BoxWitnessFactorization": [],
+    "Sieve.BuchstabBridge": [
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.Calculus.ParametricIntegral",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic"
+    ],
+    "Sieve.CRTPrimeCost": [],
+    "Sieve.ClockExponentialTail": [],
+    "Sieve.ClosedEulerIndividualUpper": [],
+    "Sieve.CofactorAllChoiceBounds": [],
+    "Sieve.CompactExponentialMoments": [],
+    "Sieve.CoprimePositionSieve": [],
+    "Sieve.DivisorHarmonic": [
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.NumberTheory.Divisors",
+      "Mathlib.NumberTheory.Harmonic.Bounds",
+      "Mathlib.Tactic"
+    ],
+    "Sieve.DivisorLogGrowth": [],
+    "Sieve.EndpointCofactorSplit": [],
+    "Sieve.ErasedCofactorGeometry": [],
+    "Sieve.EulerProductRatio": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic"
+    ],
+    "Sieve.ExceptionalResidues": [],
+    "Sieve.ExponentMarginals": [],
+    "Sieve.ExponentialIntegral": [
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "Mathlib.Tactic"
+    ],
+    "Sieve.ExponentialMesh": [
+      "Mathlib.Analysis.Complex.Exponential"
+    ],
+    "Sieve.ExponentialTailBound": [
+      "Mathlib.Analysis.SpecialFunctions.Exponential"
+    ],
+    "Sieve.FrozenSieveMean": [],
+    "Sieve.FullPatternCongruences": [],
+    "Sieve.HypotheticalCofactorHit": [],
+    "Sieve.HypotheticalResidues": [],
+    "Sieve.IntegerLaw": [
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.NumberTheory.SmoothNumbers"
+    ],
+    "Sieve.IntegerResidueVariance": [
+      "Mathlib"
+    ],
+    "Sieve.IntegerRichLine": [],
+    "Sieve.IntegerSlopeConstruction": [],
+    "Sieve.IntervalBoundingSieve": [
+      "Mathlib.Data.Nat.Cast.Order.Field",
+      "Mathlib.Data.Nat.ChineseRemainder",
+      "Mathlib.NumberTheory.SelbergSieve",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Sieve.KloostermanCRT": [],
+    "Sieve.KloostermanPrimeExponent": [],
+    "Sieve.LargeModulusSiegelWalfisz": [],
+    "Sieve.LargePrimeDivisors": [
+      "Mathlib"
+    ],
+    "Sieve.LastPrimeModulusCount": [],
+    "Sieve.LineCongruenceConstruction": [],
+    "Sieve.LinearSieveFunctions": [
+      "Mathlib.Tactic"
+    ],
+    "Sieve.LiteralModulusEnvelope": [],
+    "Sieve.MarkedCycleFactorization": [],
+    "Sieve.MobiusCoprimeExpansion": [
+      "Mathlib"
+    ],
+    "Sieve.OddEulerCorrection": [
+      "Mathlib"
+    ],
+    "Sieve.OriginalCofactorPoints": [],
+    "Sieve.OriginalCofactorSums": [],
+    "Sieve.OriginalPairSieve": [],
+    "Sieve.PrimeExponentialTail": [
+      "Mathlib.Algebra.Order.Field.GeomSum"
+    ],
+    "Sieve.PrimeFibreBrunBound": [],
+    "Sieve.PrincipalEulerCorrection": [],
+    "Sieve.RealCoprimeResidueCount": [
+      "Mathlib",
+      "Mathlib.Data.Int.CardIntervalMod",
+      "Mathlib.Tactic"
+    ],
+    "Sieve.ReferenceEulerRecurrence": [],
+    "Sieve.ReferenceExponentialTail": [],
+    "Sieve.RefinementPrimeCongruences": [],
+    "Sieve.ResidueCountDifference": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Data.Int.GCD",
+      "Mathlib.Tactic"
+    ],
+    "Sieve.ResidueFibres": [
+      "Mathlib.GroupTheory.Index"
+    ],
+    "Sieve.ResidueGCDBounds": [],
+    "Sieve.ResidueProjection": [],
+    "Sieve.ResidueSqrtSplit": [],
+    "Sieve.ResidueTailUpper": [],
+    "Sieve.SieveScale": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+    ],
+    "Sieve.SourcePairSieve": [],
+    "Sieve.SurvivorResidueShift": [],
+    "Sieve.TagCRTPeriodicity": [],
+    "Sieve.TagPrimeSieveLower": [],
+    "Sieve.TagUnitSieveLower": [
+      "Mathlib"
+    ],
+    "Sieve.UniformExponentialOccupation": []
+  }
+}

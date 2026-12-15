@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>Jacobsthal 函数及双向筛法 · 定理索引</title>
+<style>
+:root {
+  color-scheme:light;
+  --paper:#f8f7f1; --panel:#fffefa; --ink:#242f2b; --sub:#58665e; --accent:#09664f;
+  --fine:#dedfd4; --tint:#e6f1e9; --line:#c6d3c8; --warm:#844f24;
+  --serif:"Georgia","Cambria","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  --mono:"Cascadia Mono","Consolas","Menlo","Microsoft YaHei",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
+main,header,footer{width:min(95%,91rem);margin-inline:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+button,input,select{font:inherit;color:inherit}
+button,a,input,summary{touch-action:manipulation}
+button,a,summary{cursor:pointer}
+button{border:1px solid var(--line);background:var(--panel);padding:.42rem .83rem;border-radius:.45rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.17rem}
+button:hover,a.result:hover,a.rel:hover{background:var(--tint)}
+:focus-visible{outline:3px solid #b97529;outline-offset:3px}
+[hidden]{display:none!important}
+.mono,code,pre{font-family:var(--mono);font-variant-ligatures:none}
+.mono,code{overflow-wrap:anywhere}
+.bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:1rem 0}
+.mark{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:55% 55% 44% 55%;background:#124b3f;color:white;font:italic 1.55rem var(--serif)}
+.bar strong{font-weight:600;font-size:1rem;letter-spacing:.04em}
+.bar .info{color:var(--sub);font-size:.86rem;margin-left:auto;display:flex;gap:1.25rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.4rem;align-items:center;padding:1.8rem 0 2rem}
+h1{font:600 clamp(1.75rem,1.3rem + 1.3vw,2.55rem)/1.25 var(--serif);letter-spacing:-.025em}
+.hero p{font-size:.97rem;color:var(--sub);margin-top:.65rem}
+.hero p em{font-family:var(--serif);font-size:1.1em}
+.formula{text-align:center;overflow-x:auto;border-left:1px solid var(--line);padding:.6rem 0;color:#124b3f}
+.formula math{font-family:"Cambria Math","STIX Two Math",math;font-size:clamp(1.05rem,2.08vw,2rem)}
+.formula .caption{display:block;font-size:.8rem;color:var(--sub);margin-top:.9rem;letter-spacing:.04em}
+#workspace{display:grid;grid-template-columns:minmax(17rem,24%) minmax(0,1fr);gap:clamp(1rem,2.25vw,2.25rem);align-items:start;border-block:1px solid var(--line);padding-block:1.6rem}
+aside{position:sticky;top:.9rem;display:flex;flex-direction:column;max-height:calc(100dvh - 2rem);min-width:0}
+.find{display:flex;gap:.4rem;align-items:center}
+.find input{width:100%;background:var(--panel);border:1px solid #a9b8ac;border-radius:.5rem;font-size:.93rem;padding:.62rem .72rem}
+.find input::placeholder{color:#6b766e}
+.scope{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.scope button{padding:.27rem .62rem;border-color:transparent;color:var(--sub);background:transparent;font-size:.9rem}
+.scope button[aria-pressed=true]{background:#184d40;color:white}
+.scope span{font-size:.8rem;margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+#results{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:.42rem;padding-bottom:.65rem}
+#results h3{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--sub);margin:.85rem 0 .5rem .55rem}
+#results h3:first-child{margin-top:.15rem}
+a.result{display:flex;gap:.66rem;font-size:.9rem;align-items:baseline;color:var(--ink);text-decoration:none;padding:.52rem .52rem;border-radius:.35rem;line-height:1.5;overflow-wrap:anywhere}
+a.result.selected{color:#064f3b;background:#daebdf;font-weight:600;box-shadow:inset .18rem 0 #1d7458}
+.ref{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--sub);min-width:3rem;font-size:.8rem}
+a.result.selected .ref{color:inherit}
+a.result.normal{font: .83rem/1.5 var(--mono);display:block}
+a.result.normal small{color:var(--sub);display:block;font-size:.75rem}
+#more{width:100%;margin-top:.65rem;font-size:.83rem}
+#reader{min-width:0;scroll-margin-top:1rem}
+.rule{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--sub);margin-bottom:.67rem}
+.tag{color:var(--accent);font-size:.84rem;font-weight:600}
+.flag{color:#765023;background:#f2ebda;padding:.13rem .48rem;border-radius:.25rem;font-size:.77rem}
+h2{font:600 clamp(1.45rem,1.1rem + .9vw,2rem)/1.4 var(--serif);overflow-wrap:anywhere}
+h2.mono{font-size:1.36rem}
+#intro{font-size:1rem;line-height:1.8;margin-top:.7rem;max-width:54rem}
+#identity{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+#identity code{font-size:.88rem;color:var(--accent)}
+#copy{font-size:.78rem;padding:.18rem .63rem}
+.box{margin:1.05rem 0;background:var(--panel);border:1px solid var(--fine);border-radius:.65rem;overflow:hidden}
+.boxhead{color:#395346;display:flex;align-items:baseline;gap:.65rem;justify-content:space-between;flex-wrap:wrap;padding:.72rem 1.1rem;border-bottom:1px solid var(--fine);font-size:.87rem}
+.boxhead strong{font-weight:600}
+.boxhead small{font-size:.8rem;color:var(--sub);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.83rem,.74rem + .2vw,.98rem);line-height:1.65;margin:0;padding:1rem 1.12rem;tab-size:2}
+#state{border-left:.25rem solid #27785b}
+#state pre{color:#163c31}
+.audit{display:flex;flex-wrap:wrap;align-items:center;gap:.48rem .75rem;font-size:.88rem;padding:.2rem 0 .5rem}
+.audit strong{display:flex;gap:.5rem;align-items:center;font-weight:600;color:var(--accent)}
+.audit strong::before{display:inline-block;content:"";width:.56rem;height:.56rem;border-radius:50%;background:#237b59}
+.audit span{font: .86rem var(--mono);color:var(--sub)}
+summary{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+#source summary,.meta summary{padding:.8rem 1rem;font-size:.92rem}
+#source[open] summary{border-bottom:1px solid var(--fine)}
+#source summary span{margin-left:.6rem;color:var(--sub);font-weight:400;font-size:.79rem}
+#source pre{max-height:41rem;overflow:auto;font-size:.84rem;scrollbar-width:thin}
+#source pre span{display:block;padding-left:4.1em;position:relative}
+#source pre span::before{content:attr(data-n);position:absolute;left:0;width:3.1em;text-align:right;color:#71847b;user-select:none}
+#source pre .picked{background:var(--tint)}
+#context{margin:.5rem 1rem .95rem;font-size:.82rem}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.35rem}
+.links section{min-width:0}
+.links h3{font-size:.94rem;padding:.3rem .1rem .53rem;border-bottom:1px solid var(--line)}
+.links h3 span{font-size:.82rem;color:var(--sub);font-weight:400;margin-left:.5rem}
+.rel{display:block;color:var(--ink);font-size:.9rem;text-decoration:none;padding:.6rem .42rem;line-height:1.55;overflow-wrap:anywhere;border-bottom:1px solid var(--fine)}
+.rel code{display:block;font-size:.79rem;color:var(--sub)}
+.rel .plain{color:var(--accent);font-size:.85rem}
+.morelink{margin:.7rem 0;font-size:.84rem}
+.empty,#scope-note{color:var(--sub);font-size:.85rem;padding:.83rem .1rem}
+#route{margin:.8rem 0 0;color:var(--sub);font-size:.86rem}
+#route button{font-size:.82rem;padding:.22rem .52rem;margin:.1rem .4rem 0 0}
+#route nav{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;padding-top:.55rem}
+#route ol{padding-left:1.45rem}#route a{overflow-wrap:anywhere}
+.meta{margin:1.1rem 0;color:var(--sub);font-size:.88rem}
+.meta p{margin:.2rem 1rem .9rem;overflow-wrap:anywhere}
+.meta pre{max-height:17rem;overflow:auto;font-size:.78rem}
+#loadmsg{padding:1rem 0}
+#back{display:none}
+footer{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:space-between;font-size:.8rem;color:var(--sub);padding:.2rem 0 2rem}
+@media(max-width:52rem){
+  main,header,footer{width:92%}
+  .bar{gap:.6rem}.bar .info{margin:0;flex-wrap:wrap;gap:.5rem .9rem;font-size:.78rem}
+  .hero{grid-template-columns:1fr;gap:1.2rem;padding:1.3rem 0}
+  .formula{border-left:none;padding:.25rem 0}.formula math{font-size:clamp(.95rem,4.64vw,1.5rem)}
+  #workspace{grid-template-columns:1fr;gap:1.2rem;padding-block:1.1rem}
+  aside{position:static;max-height:unset}
+  #results{max-height:14rem;overscroll-behavior:auto}
+  #back{display:inline;padding:.08rem .5rem;margin-left:auto}
+  .links{grid-template-columns:1fr}
+  #identity{gap:.6rem}
+  #source summary span{display:block;margin:.25rem 0 0 1.1rem}
+  #source pre,pre{padding:.8rem;font-size:.81rem}
+}
+@media print{
+  .bar .info,aside,button,footer,.links,details,#route,#scope-note{display:none!important}
+  body{background:white}#workspace{display:block}.box{break-inside:avoid}
+  main,header{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="mark" aria-hidden="true">h</div>
+    <strong>形式化数学研究</strong>
+    <div class="info"><span>第 145 至 149 节</span><span>快照 9710e2a</span><span>Lean 4.34.1</span></div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Jacobsthal 函数与双向筛法</h1>
+      <p>任取至多含 <em>k</em> 个不同素因子的正整数 <em>n</em>。每段连续 <em>h(k)</em> 个整数里，都有一个与 <em>n</em> 互素。<em>h(k)</em> 是这样的最小长度。</p>
+    </div>
+    <div class="formula">
+      <math display="block" aria-label="h(k) 的上界为常数乘 k 平方除以 log k 的 3507/20000 次方及 log log k 的平方">
+        <mrow><mi>h</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><mo>≪</mo>
+        <mfrac>
+          <msup><mi>k</mi><mn>2</mn></msup>
+          <mrow>
+            <msup><mrow><mo>(</mo><mi>log</mi><mspace width=".14em"/><mi>k</mi><mo>)</mo></mrow><mrow><mn>3507</mn><mo>/</mo><mn>20000</mn></mrow></msup>
+            <mspace width=".23em"/>
+            <msup><mrow><mo>(</mo><mi>log</mi><mspace width=".2em"/><mi>log</mi><mspace width=".14em"/><mi>k</mi><mo>)</mo></mrow><mn>2</mn></msup>
+          </mrow>
+        </mfrac>
+      </math>
+      <span class="caption">推论 203 · 式 (1676) · 无条件证明</span>
+    </div>
+  </div>
+</header>
+<main>
+<p id="loadmsg" role="status">正在读取本地证明清单…</p>
+<noscript>请在浏览器中启用 JavaScript 以查看离线索引。</noscript>
+<div id="workspace" hidden>
+  <aside aria-label="定理目录">
+    <div class="find"><input type="search" id="query" aria-label="搜索公式编号、中文标题或 Lean 名称" placeholder="搜索编号、标题或 Lean 名称"></div>
+    <div class="scope" role="group" aria-label="选择显示范围">
+      <button id="focus" aria-pressed="true">重点条目</button>
+      <button id="all" aria-pressed="false">全部声明</button>
+      <span id="count" role="status"></span>
+    </div>
+    <nav id="results" aria-label="搜索结果"></nav>
+  </aside>
+  <article id="reader" tabindex="-1">
+    <div class="rule"><span class="tag" id="kind"></span><span id="origin"></span><span class="flag" id="part"></span><button id="back">返回目录</button></div>
+    <h2 id="title"></h2>
+    <p id="intro"></p>
+    <div id="identity"><code id="name"></code><button id="copy">复制名称</button></div>
+    <section class="box" id="state">
+      <div class="boxhead"><strong id="statelabel"></strong><small id="where"></small></div>
+      <pre id="statement"></pre>
+    </section>
+    <div class="audit"><strong>公理检查通过</strong><span id="axioms"></span></div>
+    <details class="box" id="source">
+      <summary>查看 Lean 源码<span id="filename" class="mono"></span></summary>
+      <pre id="snippet"></pre><button id="context">显示完整模块</button>
+    </details>
+    <div id="route"></div>
+    <div class="links">
+      <section><h3>直接使用的声明<span id="inCount"></span></h3><div id="in"></div></section>
+      <section><h3>直接使用它的声明<span id="outCount"></span></h3><div id="out"></div></section>
+    </div>
+    <p id="scope-note">依赖关系来自 Lean 读取的类型与证明项。列表限本工程和 Jacobsthal 相关模块。公理检查会继续追踪库中的依赖。</p>
+  </article>
+</div>
+<details class="meta box">
+  <summary>索引范围、固定版本及许可</summary>
+  <p id="about"></p>
+  <p>数据来自双向筛法版本的 Lean 编译环境。一般命题的前提在类型中列明。公理检查通过说明该声明仅使用许可范围内的公理。复验命令和固定参数的另一条证明见随附的复验工程。</p>
+  <p id="versions" class="mono"></p>
+  <p>形式化作者为 Astra。上游源码出自 OpenAI 的 math 仓库。标为“上游模块的推广版本”的文件由 Astra 修改，推广了分界、起始方向及长度条件。原始许可为 Apache License 2.0（Apache 许可协议 2.0 版）。</p>
+  <pre id="license"></pre>
+</details>
+</main>
+<footer><span>Astra · Jacobsthal 证明索引</span><span id="summary"></span></footer>
+<script id="payload" type="application/octet-stream">@@DATA@@</script>
+<script type="module">
+@@SCRIPT@@
+</script>
+</body>
+</html>

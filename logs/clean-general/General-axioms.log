@@ -1,0 +1,35 @@
+'JacobsthalResearch.Sieve.floor_square_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.uniform_of_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.all_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.general_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Occupation.Family.correction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Occupation.Family.reference_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.raw_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Erdos970.NumberTheoryLean.ContinuousOccupationIdentification.startResponse_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.Erdos970.NumberTheoryLean.LiteralCountErrorLedger.oriented_stopped_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.Erdos970.NumberTheoryLean.SourceRootErrorLower.source_root_lower_with_stopped_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.Erdos970.Erdos970Final.scaled_survivor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.window_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.direct_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.reference_gain_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.gain_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.gain_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.comparison_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.uniform_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.bounds_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.theorem199_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.theorem199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.lemma200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.reference_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobsthalResearch.Sieve.lemma200_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+公理检查通过，共 28 项声明

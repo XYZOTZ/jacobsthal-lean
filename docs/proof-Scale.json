@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "declarations": 16977,
+    "modulesWithDeclarations": 819,
+    "theorems": 14230,
+    "namedBySource": {
+      "上游原模块": 8451,
+      "上游模块的推广版本": 1294,
+      "本工程模块": 99
+    },
+    "edges": 82914,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "targets": {
+    "declarations": 11546,
+    "modulesWithDeclarations": 746,
+    "theorems": 9574,
+    "namedBySource": {
+      "上游原模块": 6160,
+      "上游模块的推广版本": 1030,
+      "本工程模块": 77
+    },
+    "edges": 61835,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "byName": {
+    "JacobsthalResearch.Scaled.jacobsthal_06426": {
+      "declarations": 11546,
+      "modulesWithDeclarations": 746,
+      "theorems": 9574,
+      "namedBySource": {
+        "上游原模块": 6160,
+        "上游模块的推广版本": 1030,
+        "本工程模块": 77
+      },
+      "edges": 61835,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "environment": {
+    "declarations": 16857,
+    "modulesWithDeclarations": 817,
+    "theorems": 14144,
+    "namedBySource": {
+      "上游原模块": 9780
+    },
+    "edges": 81284,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "targets": {
+    "declarations": 11481,
+    "modulesWithDeclarations": 748,
+    "theorems": 9527,
+    "namedBySource": {
+      "上游原模块": 7232
+    },
+    "edges": 60487,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "byName": {
+    "OAI.Erdos970.Erdos970Final.erdos_970_iterated_log": {
+      "declarations": 11475,
+      "modulesWithDeclarations": 747,
+      "theorems": 9522,
+      "namedBySource": {
+        "上游原模块": 7228
+      },
+      "edges": 60432,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "OAI.Erdos970.Erdos970Final.erdos_970_quadratic": {
+      "declarations": 11465,
+      "modulesWithDeclarations": 743,
+      "theorems": 9514,
+      "namedBySource": {
+        "上游原模块": 7222
+      },
+      "edges": 60393,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

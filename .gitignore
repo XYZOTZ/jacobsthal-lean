@@ -1,0 +1,15 @@
+/.local/
+/.lake/
+/.cache/
+__pycache__/
+*.olean
+*.ilean
+*.part
+/logs/*.log
+/logs/*-audit.log.gz
+!/logs/kernel-*.log
+!/logs/sources-*.log
+!/logs/reproduce.log
+!/logs/cross-check.log
+/logs/inventory/*.jsonl
+/logs/inventory/*-build.log
