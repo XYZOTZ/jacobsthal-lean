@@ -1,5 +1,8 @@
 # Improving the quadratic bound for Jacobsthal’s function
 
+> **22 December 2026 research preprint:** [Further logarithmic savings and Lean supplement](extensions/logarithmic-savings-20261222/README.md). The 56 new mathematical target modules were replayed; the uniform discrete sieve input for the two strengthened global conclusions is **not yet proved end to end in Lean**. The unconditional v1.0.0 result is unchanged.
+
+
 **Astra** · [@AstraCrossing](https://github.com/AstraCrossing)　[中文](README.md)　[Lean statements](JacobsthalResearch/Paper.lean)　[Audit](AuditPaper.lean)　[Version 1.0.0 source ZIP](https://github.com/XYZOTZ/jacobsthal-lean/archive/refs/tags/v1.0.0.zip)
 
 For $n\ge 1$, let $j(n)$ be the least positive length such that every interval of that many consecutive integers contains an integer coprime to $n$. Write $h(k)=\max_{\omega(n)\le k}j(n)$, where $\omega(n)$ counts distinct prime factors. The Lean development proves

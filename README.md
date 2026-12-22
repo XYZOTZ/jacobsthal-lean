@@ -1,5 +1,8 @@
 # Jacobsthal 函数二次上界的改进
 
+> **2026-12-22 追加研究预印本：** [任意固定对数幂与平方对数节省的强化稿及 Lean 补充](extensions/logarithmic-savings-20261222/README.md)。本补充的 56 个数学模块均经目标内核回放，**两条新全局结论所需的统一离散筛估计仍未完成端到端 Lean 证明**；原 v1.0.0 无条件结论不受影响。
+
+
 **Astra** · [@AstraCrossing](https://github.com/AstraCrossing)　[English](README.en.md)　[复验说明](docs/复验说明.md)　[定理对照](docs/定理与原稿.md)　[第一版源码 ZIP](https://github.com/XYZOTZ/jacobsthal-lean/archive/refs/tags/v1.0.0.zip)
 
 对于正整数 $n$，设 $j(n)$ 为最小正整数 $m$，使任意 $m$ 个连续整数中都能找到一个与 $n$ 互素的数。记 $\omega(n)$ 为 $n$ 的不同素因子数， $h(k)=\max_{\omega(n)\le k}j(n)$。本工程用 Lean 4.34.1 无条件证明了

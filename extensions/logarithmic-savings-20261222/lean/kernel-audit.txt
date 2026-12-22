@@ -1,0 +1,343 @@
+2026-12-22T10:41:07Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.loglogNat: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.squareScale_vs_power: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.all_powers_of_one_square: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.cutoff_absorption: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.constant_interval: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.criticalConstantEuler_interval: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.suffix_abel: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.sum_increments: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.bounded_weighted_suffix: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.primitive_step: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.sampling_path_identity: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.admissible_coefficient_iff: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.simultaneous_slack: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.survivor_to_coprime: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.per_prime_budget: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.log_one_sub_bounds: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.exact_benchmark: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.normalizedLoss_bounds: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.loss_near_two: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.cutoff_grows: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.trialLen_pos: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.deletion_separation: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_interval_of_rows: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.h970_of_interval: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.h970_square_of_rows: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.gain_deriv: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.gain_integral: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.gain_integral_lower: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.log_three_lt: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.gain_strict: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.exists_fixed_gain: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.edge_lipschitz: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.contraction: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.unique: [propext, Classical.choice, Quot.sound]
+34 named declarations passed the explicit dependency audit
+replaying ExactConstant
+replaying FlowContraction
+2026-12-22T10:47:07Z
+2026-12-22T10:49:14Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Flow.max_defect: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.oneSided: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.order_of_solution: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Prefix.next_good: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Prefix.retained_prefix: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Prefix.budget: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Prefix.product_spent: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Prefix.product_prefix: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.dFloor_integral: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.fixed_gain_from_AE: [propext, Classical.choice, Quot.sound]
+10 named declarations passed the explicit dependency audit
+replaying FlowOrder
+replaying FixedPrefix
+replaying GainAE
+2026-12-22T10:50:09Z
+2026-12-22T10:51:58Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Flow.kernel_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.smooth_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.threshold_cut: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.extend_step: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.continuous_section: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.clip_in: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.clip_eq: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.lift_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.mapped_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.part_dist: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.mapped_change: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.mapped_zero: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.half_contract: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.exists_flow: [propext, Classical.choice, Quot.sound]
+14 named declarations passed the explicit dependency audit
+replaying SmoothFlow
+replaying FixedPointFlow
+2026-12-22T10:52:42Z
+2026-12-22T10:35:26Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+replaying CriticalScales
+replaying PathAccounting
+replaying BenchmarkSlope
+replaying FixedGain158
+replaying FiniteSurvivor
+replaying StrictThreshold
+replaying SieveTransfer
+2026-12-22T10:37:34Z
+2026-12-22T10:54:05Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Flow.moment: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.flat_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.flat_step: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.freeze_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.freeze_at: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.deep_tail: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.diagonal_tail: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.compare_flat: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.odd_le_one: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.even_lower: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.odd_boundary: [propext, Classical.choice, Quot.sound]
+11 named declarations passed the explicit dependency audit
+replaying FlowTail
+replaying FlowBrackets
+2026-12-22T10:54:53Z
+2026-12-22T11:01:12Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Fixed.shift_one: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.translated_gain: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.area_lower: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.exp_envelope: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.absTail_of_flow: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.area_lower_of_flow: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.exists_unconditional_area_gain: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.gain_from_kernels: [propext, Classical.choice, Quot.sound]
+8 named declarations passed the explicit dependency audit
+replaying WeightedShift
+replaying AreaGain
+replaying FlowEnvelope
+replaying AbsoluteGain
+replaying FlowSummary
+2026-12-22T11:03:08Z
+2026-12-22T11:09:39Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Flow.even_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.odd_der_inside: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.odd_der_outside: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.scaled_ref_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.even_error_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.odd_error_der_inside: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.odd_error_der_outside: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.true_initial: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Flow.uniform_exp_envelope: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.kernels_nonneg: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.actual_gain_of_identification: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.shift_real: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cancel_four: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.flow_residual: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.clipped_residual: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.ref_residual: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.weighted_residual_integrable: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cancel_four_of_decay: [propext, Classical.choice, Quot.sound]
+18 named declarations passed the explicit dependency audit
+replaying FlowDerivative
+replaying ErrorDerivative
+replaying InitialArea
+replaying UniformTail
+replaying ActualGain
+replaying AreaCancellation
+replaying WeightTails
+replaying FullCancellation
+2026-12-22T11:13:00Z
+2026-12-22T11:13:44Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Fixed.pinned_initial_area: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.pinned_even_error_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.pinned_odd_error_inside: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.pinned_odd_error_outside: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.pinned_four_cancel: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.pinned_gain_of_leibniz: [propext, Classical.choice, Quot.sound]
+6 named declarations passed the explicit dependency audit
+replaying PinnedReference
+replaying PinnedDecay
+2026-12-22T11:14:31Z
+
+Stage 4 direct proof and targeted kernel replay:
+2026-12-22T11:31:54Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Fixed.finite_cut_estimate: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.finite_cut_integral_deriv: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.aligned_envelope: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cutE: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cutO: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.derivE: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.derivO: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.RefODE: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.weights_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.deriv_cutE: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.deriv_cutO: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cut_even_eq: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cut_odd_eq: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.quadrant: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.cut_joint_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.PointWindow: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.four_point_bounds: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.dens: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.rateD: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.rate_meas: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.strip_majorant: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.differentiable_half_integral: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.half_integral_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.restrict_cut: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.area_two_halves: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.area_cont: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.two_rates_eq: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.weight_terms: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.moving_area_hasDerivAt: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.increase_on_interval: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.primFloor_deriv: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.continuous_gain_comparison: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.sieveRef: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.sieveRef_reg: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.sieveRef_decay: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.full_pinned_gain: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Fixed.exists_pinned_gain: [propext, Classical.choice, Quot.sound]
+37 named declarations passed the explicit dependency audit
+MODULE-REPLAY FiniteCutLipschitz (target module only, dependencies previously compiled)
+MODULE-REPLAY FiniteCutIntegral (target module only, dependencies previously compiled)
+MODULE-REPLAY AlignedEnvelope (target module only, dependencies previously compiled)
+MODULE-REPLAY LocalLeibniz (target module only, dependencies previously compiled)
+MODULE-REPLAY CutContinuity (target module only, dependencies previously compiled)
+MODULE-REPLAY PointBounds (target module only, dependencies previously compiled)
+MODULE-REPLAY ImproperLeibniz (target module only, dependencies previously compiled)
+MODULE-REPLAY MovingArea (target module only, dependencies previously compiled)
+MODULE-REPLAY RateIntegration (target module only, dependencies previously compiled)
+MODULE-REPLAY ReadyGain (target module only, dependencies previously compiled)
+MODULE-REPLAY Pinned215 (target module only, dependencies previously compiled)
+2026-12-22T11:43:58Z
+
+Stage 5 pinned transfer targeted replay:
+2026-12-22T11:45:14Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalResearch.Sieve.Lower212: [propext, Classical.choice, Quot.sound]
+JacobsthalResearch.Sieve.all_critical_of_lower212: [propext, Classical.choice, Quot.sound]
+JacobsthalResearch.Sieve.fixed_power_of_lower212: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.j970_eq_pinned: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.h970_eq_pinned: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.pinned_square_of_rows: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.squareLength: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.squareRate: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_length_bounds: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_log_gap: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_slope_scale: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.full_square_deletion: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.SquareSurplus: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_of_surplus: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Lower226: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_growth: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.square_benchmark: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.surplus_of_lower226: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.strong_of_lower226: [propext, Classical.choice, Quot.sound]
+19 named declarations passed the explicit dependency audit
+MODULE-REPLAY SquareLengths (target module only, dependencies previously compiled)
+replaying SquareLengths
+MODULE-REPLAY SquareDeletion (target module only, dependencies previously compiled)
+replaying SquareDeletion
+MODULE-REPLAY StrongTransfer226 (target module only, dependencies previously compiled)
+replaying StrongTransfer226
+MODULE-REPLAY CanonicalStrong (target module only, dependencies previously compiled)
+replaying CanonicalStrong
+MODULE-REPLAY FixedPowers212 (target module only, dependencies previously compiled)
+replaying FixedPowers212
+2026-12-22T11:46:12Z
+EXIT=0
+
+Stage 6 prime-layer sampling targeted replay:
+2026-12-22T11:51:35Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Sampling.tuple_kernel_sum: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.pairK: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.W: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.V: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.pair_sums: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.row_covariance_bound: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.difference_bound: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.Pick: []
+JacobsthalQueue.Sampling.coin: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.activation: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.factor: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.law: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.score: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.avg: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.one_coin: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.probability_law: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.expected_score: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.expected_pair: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.avg_sum: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.avg_scale: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.center: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.pathWeight: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.sample: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.total: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.sample_unbiased: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.sample_raw_second: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.true_variance_bound: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.Chebyshev_fin: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.normalized_variance: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.sample_probability: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.total_univ: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.one_step_replacement: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Sampling.prime_sample_probability: [propext, Classical.choice, Quot.sound]
+33 named declarations passed the explicit dependency audit
+MODULE-REPLAY SampleKernel (target module only, dependencies previously compiled)
+replaying SampleKernel
+MODULE-REPLAY SampleLaw (target module only, dependencies previously compiled)
+replaying SampleLaw
+MODULE-REPLAY SampleVariance (target module only, dependencies previously compiled)
+replaying SampleVariance
+MODULE-REPLAY SampleTest (target module only, dependencies previously compiled)
+replaying SampleTest
+MODULE-REPLAY PrimeSampling (target module only, dependencies previously compiled)
+replaying PrimeSampling
+2026-12-22T11:53:02Z
+
+Stage 7 exact signed-prime cell/mesh targeted replay:
+2026-12-22T12:04:42Z
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+JacobsthalQueue.Cell.next: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.next_pos: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.next_ge: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.next_mass: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.reciprocal_primitive: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.prime_integral: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.one_cell: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.mesh_sum: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.extendedEven: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.even_formula: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.even_mass: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.odd_mass: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.C: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.even_cell_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.odd_cell_der: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.improved_ratio: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.lower_order: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.upper_order: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.retained_even: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.retained_odd: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.omitted_odd: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.productV: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.beta: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.product_pos: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.actual_next: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.lower_mesh: [propext, Classical.choice, Quot.sound]
+JacobsthalQueue.Cell.upper_mesh: [propext, Classical.choice, Quot.sound]
+27 named declarations passed the explicit dependency audit
+MODULE-REPLAY PrimeCell170 (target module only, dependencies previously compiled)
+replaying PrimeCell170
+MODULE-REPLAY PinnedCell170 (target module only, dependencies previously compiled)
+replaying PinnedCell170
+MODULE-REPLAY SignedCell170 (target module only, dependencies previously compiled)
+replaying SignedCell170
+MODULE-REPLAY SieveMesh170 (target module only, dependencies previously compiled)
+replaying SieveMesh170
+2026-12-22T12:07:39Z
