@@ -1,0 +1,12 @@
+Actual independent audit excerpt (machine-local repository warnings omitted; raw log SHA in original-workspace-receipt.json).
+DotJac20261227.DayActualCandidateCoverage177.actual_global_decimal {c : ℝ} (hc : c < 1.4994651597155250443) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, ↑(JacobsthalResearch.h k) ≤ JacobsthalQueue.squareScale c ↑k
+'DotJac20261227.DayActualCandidateCoverage177.actual_candidate_coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DotJac20261227.DayActualCandidateCoverage177.actual_remaining_coverage_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DotJac20261227.DayActualCandidateCoverage177.actual_global_decimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

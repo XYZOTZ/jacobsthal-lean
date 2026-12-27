@@ -1,6 +1,8 @@
 # Improving the quadratic bound for Jacobsthal’s function
 
-> **22 December 2026 research preprint:** [Further logarithmic savings and Lean supplement](extensions/logarithmic-savings-20261222/README.md). The 56 new mathematical target modules were replayed; the uniform discrete sieve input for the two strengthened global conclusions is **not yet proved end to end in Lean**. The unconditional v1.0.0 result is unchanged.
+> **27 December 2026 · v1.1.0:** For each fixed real $c<1.4994651597155250443$, the unconditional Lean theorem proves $h(k)\le k^2\exp(-c(\log\log k)^2)$ for sufficiently large natural $k$. Full-dependency fresh kernel replay passed (14,811 modules; 31m17s). [Human-readable paper (PDF)](extensions/square-log-endpoint-20261227/paper/paper.pdf) · [Independent Lean extension and verification](extensions/square-log-endpoint-20261227/README.en.md) · [Prior work](extensions/square-log-endpoint-20261227/PRIOR-WORK.md). This closes (1882), not the other upper-side or two-sided claims. The square-logarithmic order itself was previously reported; the advance is quantitative in the explicit coefficient.
+
+> **22 December 2026 research preprint (status at publication):** [Further logarithmic savings and Lean supplement](extensions/logarithmic-savings-20261222/README.md). The 56 new mathematical target modules were replayed; the uniform discrete sieve input for the two strengthened global conclusions is **not yet proved end to end in Lean**. The unconditional v1.0.0 result is unchanged.
 
 
 **Astra** · [@AstraCrossing](https://github.com/AstraCrossing)　[中文](README.md)　[Lean statements](JacobsthalResearch/Paper.lean)　[Audit](AuditPaper.lean)　[Version 1.0.0 source ZIP](https://github.com/XYZOTZ/jacobsthal-lean/archive/refs/tags/v1.0.0.zip)

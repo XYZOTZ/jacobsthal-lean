@@ -1,0 +1,26 @@
+# Prior-work check (December 27, 2026)
+
+The prior literature already contains square-logarithmic-order results. This project's endpoint is an explicit stronger coefficient compared with an earlier tiny quantified coefficient; we do not claim global priority, novelty of asymptotic order, or improvement over every uniform survivor theorem.
+
+## Hoonseok Yoon, December 18, 2026
+
+*Arbitrary logarithmic savings for prime coverings and Jacobsthal’s function*, [DOI 10.5281/zenodo.25373124](https://doi.org/10.5281/zenodo.25373124), [aiXiv 2612.07162](https://aixiv.online/abs/2612.07162). The author's [pinned original statement file](https://github.com/hoonseokyoon/prime-coverings/blob/169633a04d66f84de6bec4fbcf1285be6b6850ad/Solution.lean) and [README at 169633a04d66f84de6bec4fbcf1285be6b6850ad](https://raw.githubusercontent.com/hoonseokyoon/prime-coverings/169633a04d66f84de6bec4fbcf1285be6b6850ad/README.md) establish:
+
+- **Theorem 1.1** (`AllLogPowers.logarithmic_powers`): for each fixed real A>0, both Y(x)=O_A(x²/(log x)^A) and h(k)=O_A(k²/(log k)^A). The two constants and eventual thresholds may depend on A. Therefore this does not directly allow A=A(k).
+- **Theorem 1.2** (`AllLogPowers.many_survivors`): one absolute c>0 works for every fixed A≥2, all sufficiently large real z (threshold may depend on A), and every residue assignment. Put L=log z, w=L/(log L)², B=L/log w, V₀=∏_{p≤w}(1−1/p), N=⌊z²/L^A⌋. The survivor count is at least c N V₀/B². The pinned README specifies the survivor prefactor 313e^γ/10000 in the supporting proof, which is not a coefficient in exp(−c(loglog k)²).
+
+The author reports the original Zenodo companion as Lean 4.34.1, with successful transitive replay, subsequently ported at the cited public source to v4.35.0-rc2. It explicitly excludes §§9–10 and varying A from the scope of the formal results. Method overlap (two sieve lengths, sampling, rational alignment and early stopping) is substantial. The public Lean statements and README were read directly. The full original PDF and its §§9–10 were not retrieved (Zenodo URL inaccessible); claims about their exact prose are not made here.
+
+## xiao-qiu-qiu, December 14–15, 2026
+
+*An effective superlogarithmic saving for Jacobsthal's function*, [v2.0.0 release, December 15](https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/releases/tag/v2.0.0), exact commit [48cf4ece9f334a68ddf817efcdada2e2bf14b989](https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/commit/48cf4ece9f334a68ddf817efcdada2e2bf14b989). The release reports the explicit coefficient c=2^(−10^140) in a square-logarithmic saving, including all-k statements and an eventual threshold which remains existential in Lean. It notes the independent third-party verification reports for v1 apply to v1 only, rather than automatically covering the v2 effective quantitative upgrade. Our coefficient is far larger than this explicit c; the asymptotic order is not new.
+
+## Rahil Banthia, December 4 and December 21, 2026
+
+*A logarithmic gain for unrestricted prime coverings*, [original Palomar proof entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000091&version=1), [pinned source commit 448df91424da4b0908348bfaa4b92a6275d7cfb0](https://github.com/anotb/erdos-687-palomar/blob/448df91424da4b0908348bfaa4b92a6275d7cfb0/Solution.lean): fixed 1/8 power logarithmic gain for h(k) and 2+1/8 power for the denominator of Y(x).
+
+*A quantitative lower bound for the interval sieve of Banks, Ford and Tao*, December 21, [author's quantitative paper source](https://github.com/anotb/erdos-687-log-gain/blob/main/survivors/quantitative/paper/rate.tex), [pinned theorem file commit 9fa949f377dd460c9d3e25fa50845940d933f036](https://github.com/anotb/erdos-687-palomar/blob/9fa949f377dd460c9d3e25fa50845940d933f036/Solution.lean#L72-L84), PALOMAR-2026-12-21-000097, [Formal Conjectures PR #11070](https://github.com/google-deepmind/formal-conjectures/pull/11070). Its theorem `IntervalRate.arbitrary_primes` proves some absolute c>0 such that eventually k, for every length m≥k² exp(−c(loglog k)²), every finite set of ≤k primes and every residue assignment, at least c m(loglog m)²/(log m)² integers survive; it also supplies existential positive c Jacobsthal and covering-rate conclusions. The paper's §4 takes c=δ/2, where §3 defines δ=min(1,τ/(1+2C)) and C=60e log 4, with τ>0 supplied by its earlier rational-centre estimate. Since no numeric τ is specified there, we do not compare against its unspecified c. This is a *uniform survivor count*, not simply positivity, and we do not assert that our endpoint improves that theorem in full.
+
+## Correct comparison
+
+For any fixed c>0 and arbitrary fixed A>0, exp(−c(loglog k)²)=o((log k)^(−A)), because c(loglog k)²−A loglog k→∞. This separates the present decay from any individually fixed-log-power asymptotic bound. However, the independent square-log results above precede this formalization. The mathematically validated contribution is the explicit admissible coefficient approaching 1.4994651597155250443 from below, along with an actual machine proof of the earlier manuscript's claim (1882). This is neither a proof of optimal order, nor a fixed k-power saving, nor a priority determination.

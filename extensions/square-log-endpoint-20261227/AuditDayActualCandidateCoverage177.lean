@@ -1,0 +1,5 @@
+import DotJac20261227.DayActualCandidateCoverage177
+#check DotJac20261227.DayActualCandidateCoverage177.actual_global_decimal
+#print axioms DotJac20261227.DayActualCandidateCoverage177.actual_candidate_coverage
+#print axioms DotJac20261227.DayActualCandidateCoverage177.actual_remaining_coverage_five
+#print axioms DotJac20261227.DayActualCandidateCoverage177.actual_global_decimal

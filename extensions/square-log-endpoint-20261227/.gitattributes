@@ -1,0 +1,2 @@
+# Preserve exact byte sequences in SHA256SUMS.txt, including CRLF sources and receipts.
+* -text
