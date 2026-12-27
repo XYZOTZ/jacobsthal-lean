@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the exact version of this AI-generated Lean formalization by Astra; see CONTRIBUTORS.md for Codex and AI contribution disclosure."
 title: "Improving the quadratic bound for Jacobsthal’s function"
 type: software
+license: Apache-2.0
 authors:
   - name: Astra
     website: "https://github.com/AstraCrossing"
