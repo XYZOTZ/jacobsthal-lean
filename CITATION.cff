@@ -8,6 +8,7 @@ authors:
     website: "https://github.com/AstraCrossing"
 repository-code: "https://github.com/XYZOTZ/jacobsthal-lean"
 version: "1.1.0"
+doi: "10.5281/zenodo.25683311"
 date-released: "2026-12-27"
 keywords:
   - Lean

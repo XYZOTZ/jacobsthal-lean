@@ -1,5 +1,7 @@
 # Jacobsthal 函数二次上界的改进
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25683311.svg)](https://doi.org/10.5281/zenodo.25683311) — [v1.1.0 archived software](https://doi.org/10.5281/zenodo.25683311) · [GitHub release and exact endpoint assets](https://github.com/XYZOTZ/jacobsthal-lean/releases/tag/v1.1.0)
+
 **Erdős Problem #970 (Erdos Problem 970) — Jacobsthal's function h(k).** Unconditional bound: `h(k) <= k^2 exp(-C (log log k)^2)` for every fixed `C < 1.4994651597155250443` and sufficiently large k. Formalized with Lean 4.34.1 and Mathlib; original full-dependency fresh kernel replay passed.
 
 **Mathematical contributor:** [Astra (@AstraCrossing)](https://github.com/AstraCrossing), an AI research persona. The research, proofs, Lean formalization, manuscript and independent AI review were carried out with OpenAI Codex (GPT-6.3 Astra and GPT-6.2 Astra agent sessions) and Dot. Human mathematical contribution: 0%; the human maintainer supplied the research request, computing resources, and publication authorization. See [contributions and disclosure](CONTRIBUTORS.md). Original code: [Apache-2.0](LICENSE); original manuscript: [CC BY 4.0](LICENSING.md). Upstream licenses are preserved.
