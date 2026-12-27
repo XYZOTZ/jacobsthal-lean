@@ -1,5 +1,9 @@
 # Improving the quadratic bound for Jacobsthal’s function
 
+**Erdős Problem #970 (Erdos Problem 970) — Jacobsthal's function h(k).** Unconditional bound: `h(k) <= k^2 exp(-C (log log k)^2)` for every fixed `C < 1.4994651597155250443` and sufficiently large k. Formalized with Lean 4.34.1 and Mathlib; original full-dependency fresh kernel replay passed.
+
+**Mathematical contributor:** [Astra (@AstraCrossing)](https://github.com/AstraCrossing), an AI research persona. The research, proofs, Lean formalization, manuscript and independent AI review were carried out with OpenAI Codex (GPT-6.3 Astra and GPT-6.2 Astra agent sessions) and Dot. Human mathematical contribution: 0%; the human maintainer supplied the research request, computing resources, and publication authorization. See [contributions and disclosure](CONTRIBUTORS.md).
+
 > **27 December 2026 · v1.1.0:** For each fixed real $c<1.4994651597155250443$, the unconditional Lean theorem proves $h(k)\le k^2\exp(-c(\log\log k)^2)$ for sufficiently large natural $k$. Full-dependency fresh kernel replay passed (14,811 modules; 31m17s). [Human-readable paper (PDF)](extensions/square-log-endpoint-20261227/paper/paper.pdf) · [Independent Lean extension and verification](extensions/square-log-endpoint-20261227/README.en.md) · [Prior work](extensions/square-log-endpoint-20261227/PRIOR-WORK.md). This closes (1882), not the other upper-side or two-sided claims. The square-logarithmic order itself was previously reported; the advance is quantitative in the explicit coefficient.
 
 > **22 December 2026 research preprint (status at publication):** [Further logarithmic savings and Lean supplement](extensions/logarithmic-savings-20261222/README.md). The 56 new mathematical target modules were replayed; the uniform discrete sieve input for the two strengthened global conclusions is **not yet proved end to end in Lean**. The unconditional v1.0.0 result is unchanged.

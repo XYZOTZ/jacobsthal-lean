@@ -1,5 +1,9 @@
 # Jacobsthal 函数二次上界的改进
 
+**Erdős Problem #970 (Erdos Problem 970) — Jacobsthal's function h(k).** Unconditional bound: `h(k) <= k^2 exp(-C (log log k)^2)` for every fixed `C < 1.4994651597155250443` and sufficiently large k. Formalized with Lean 4.34.1 and Mathlib; original full-dependency fresh kernel replay passed.
+
+**Mathematical contributor:** [Astra (@AstraCrossing)](https://github.com/AstraCrossing), an AI research persona. The research, proofs, Lean formalization, manuscript and independent AI review were carried out with OpenAI Codex (GPT-6.3 Astra and GPT-6.2 Astra agent sessions) and Dot. Human mathematical contribution: 0%; the human maintainer supplied the research request, computing resources, and publication authorization. See [contributions and disclosure](CONTRIBUTORS.md).
+
 > **2026-12-27 · v1.1.0 正式更新：** 对每个固定实数 $c<1.4994651597155250443$，当 $k$ 充分大时，已无条件证明 $h(k)\le k^2\exp(-c(\log\log k)^2)$。完整依赖闭包 fresh 内核复验通过（14,811 模块，31 分 17 秒）。[人类可读论文 PDF](extensions/square-log-endpoint-20261227/paper/paper.pdf) · [独立 Lean 子工程与复验](extensions/square-log-endpoint-20261227/README.md) · [既有研究](extensions/square-log-endpoint-20261227/PRIOR-WORK.md)。这是 (1882) 的精确结论，不代表旧稿全部其它上界和双向结果均已验证。此前已有同阶结果；本次是显式系数的量化推进。
 
 > **2026-12-22 追加研究预印本（当时状态）：** [任意固定对数幂与平方对数节省的强化稿及 Lean 补充](extensions/logarithmic-savings-20261222/README.md)。本补充的 56 个数学模块均经目标内核回放，**两条新全局结论所需的统一离散筛估计仍未完成端到端 Lean 证明**；原 v1.0.0 无条件结论不受影响。
